@@ -101,3 +101,36 @@ Four headless numerical studies were executed on CPU using `src/engine/` to cali
 
 ### Pre-Exp 4: Procedural Ground-Truth Benchmark (`experiments/benchmarks/sheaf_gauge_bench_v1.jsonl`)
 Generated **120 unmemorized, machine-verifiable problems** (30 each across `frustrated_cycle_floor`, `gauge_invariance_transform`, `dirichlet_energy`, and `spectral_fission_threshold`) with exact numerical ground truth computed directly by `src/engine/`, ready for Experiment 1 (`NNsight` tension monitor) and Experiment 4 (neuro-symbolic verifier).
+
+---
+
+## 2026-12-18 — Pre-LLM Experiments Part 2 (`scripts/pre_llm_experiments_part2.ts`)
+
+### Pre-Exp 5: High-D ($\mathbb{R}^{64} \to \mathbb{C}^2$) PCA Holonomy Survival Test (Validates Exp. 3 Pipeline)
+Embedded a 4D frustrated $U(2)$ recurrent loop ($H = -I_2$) inside $\mathbb{R}^{64}$ with 60 dimensions of isotropic background noise, then ran unsupervised PCA ($\mathbb{R}^{64} \to \mathbb{C}^2$) + time-lagged `inferLinearTransportSheaf` (10 Monte Carlo trials per noise level, $T = 96$):
+
+| Background Noise $\sigma_{\text{bg}}$ (SNR) | Top-4 PCA Var Explained | Mean $R^2$ | Mean Non-Unitarity | Mean $\lambda_0$ | Mean Curvature $\mathcal{C}$ | Passes 3-Gate Check? |
+| --- | --- | --- | --- | --- | --- | --- |
+| `0.00` ($\infty$) | `100.0%` | `0.995` | `0.009` | `0.4014` | `3.7156` | Pass |
+| `0.10` (`100.0`) | `96.4%` | `0.990` | `0.015` | `0.3976` | `3.7125` | Pass |
+| `0.25` (`16.0`) | `81.5%` | `0.965` | `0.036` | `0.3930` | `3.7211` | Pass |
+| `0.50` (`4.0`) | `53.6%` | `0.881` | `0.130` | `0.3514` | `3.7216` | Pass |
+| `0.85` (`1.38`) | `31.4%` | `0.719` | `0.234` | `0.2770` | `3.6986` | Pass |
+
+**Conclusion:** Unsupervised PCA projection from high-dimensional hidden states into $\mathbb{C}^2$ preserves rotational holonomy with $< 0.5\%$ error in $\mathcal{C}$ and cleanly passes all three validity gates even down to $\text{SNR} = 1.38$ (only 31% variance in top-4 PCs). This validates the exact projection pipeline for `Huginn-3.5B` in Experiment 3.
+
+### Pre-Exp 6: Linear vs. Nonlinear Self-Model Decomposition of Apparent Agency (Validates Exp. 2 Probe Design)
+Compared a standard linear one-step predictor against a cubic-augmented predictor (`[m, ||x_v||^2 x_v, 1]`) on zero-drive deterministic cortical flow ($T = 260$, 75/25 causal train/test split):
+
+| $|S_{\text{meta}}| / |S^*|$ | Linear Self-Model Agency | Cubic Self-Model Agency | Model-Class Mismatch ($\Delta$) |
+| --- | --- | --- | --- |
+| `1/16` | `0.2873` | `0.2981` | `0.0000` |
+| `4/16` | `0.1418` | `0.1502` | `0.0000` |
+| `8/16` | `0.1196` | `0.1262` | `0.0000` |
+| `12/16` | `0.1316` | `0.1516` | `0.0000` |
+| `16/16` | `0.1497` | `0.0843` | **`0.0655`** |
+
+**Conclusion:** At $|S_{\text{meta}}| = 100\%$, nonlinear features cut the agency residual nearly in half (isolating the `0.0655` model-class mismatch). For all strict sub-networks ($|S_{\text{meta}}| \le 75\%$), nonlinear features yield no improvement—confirming that apparent agency in strict sub-networks is genuinely dominated by hidden external degrees of freedom in $\ker(\mu)$, validating regularized linear probes for Experiment 2.
+
+### Benchmark Grader Verified (`experiments/benchmarks/evaluate_bench.py`)
+Added zero-dependency Python 3 grader for `sheaf_gauge_bench_v1.jsonl` (`--self-test` verified `120/120 = 100.0%` across all 4 categories).
