@@ -39,3 +39,65 @@ Before moving into Python / PyTorch experiments, four structural weaknesses were
 ## Verification Summary
 - **Vitest Suite:** `9/9` mathematical proofs passing (`src/engine/__tests__/engine.test.ts`).
 - **Production Build:** `tsc -b && vite build` clean with zero errors.
+
+---
+
+## 2026-12-18 — Pre-LLM CPU Experiment Suite Results (`scripts/pre_llm_experiments.ts`)
+
+Four headless numerical studies were executed on CPU using `src/engine/` to calibrate thresholds, test theoretical phase diagrams, and generate the ground-truth benchmark before running PyTorch experiments on the RTX 4090.
+
+### Pre-Exp 1: Non-Unitary / Dissipative Holonomy Null-Model Calibration ($d = 2$, 4-Cycle, 25 Monte Carlo trials)
+
+| Regime ($T = 128$) | Mean $R^2$ | Mean Non-Unitarity | Mean $\lambda_0$ (p95) | Mean Curvature $\mathcal{C}$ | Diagnostic Verdict |
+| --- | --- | --- | --- | --- | --- |
+| **Null A:** Flat Unitary + Noise ($\sigma = 0.08$) | `0.965` | `0.013` | `0.0000` (`0.0000`) | `0.0000` | Clean flat baseline |
+| **Null B:** Dissipative Stretch ($\kappa = 20$) + LayerNorm (Flat) | `0.831` | **`0.624`** | `0.0110` (`0.0488`) | `0.7101` | False-positive curvature caught by `NonU > 0.30` |
+| **Null C:** Uncorrelated Random Walk | **`0.016`** | `0.441` | `0.0011` (`0.0027`) | `2.1211` | Spurious curvature caught by `R^2 < 0.50` |
+| **Signal B (Pitfall):** Simultaneous chord `L3[t] -> L0[t]` | `0.939` | `0.017` | `0.0000` (`0.0000`) | `0.0000` | **Critical catch:** simultaneous inversion cancels holonomy! |
+| **Signal C (Valid):** Time-Lagged chord `L3[t] -> L0[t+1]` ($H = -I$) | `0.958` | `0.013` | **`0.3893`** (`0.3952`) | **`3.7212`** | Clean recovery ($> 35\times$ Null B mean $\lambda_0$) |
+
+**Key Methodological Discovery for Experiment 3 (`Huginn-3.5B`):**
+1. Fitting a closing edge at the **same index $t$** (`L3[t] -> L0[t]`) algebraically forces $T_{3\to 0} = (T_{2\to 3} T_{1\to 2} T_{0\to 1})^{-1}$, cancelling genuine holonomy to `0.0000`. Real recurrent holonomy **must** be measured on **time-lagged causal chords** ($h^{(K)}(t) \to h^{(0)}(t+1)$) or **multi-path diamond skips** (residual skip vs. attention/MLP path).
+2. **Three-Gate Holonomy Validity Criterion for Exp. 3:** Accept measured holonomy as genuine rotational curvature only if: (a) edge $R^2 > 0.50$, (b) `NonUnitarity < 0.30`, and (c) $\lambda_0 > 0.05$ (above p95 of extreme $\kappa = 20$ dissipative flat null models).
+
+---
+
+### Pre-Exp 2: Apparent Agency vs. $\ker(\mu)$ Scaling Phase Diagram (16-Node Cortical Loop, $d = 1$)
+
+| $|S_{\text{meta}}| / |S^*|$ | Weak Coupling ($\kappa = 0.35$): $\ker(\mu)$ | Weak Coupling: Apparent Agency | Strong Coupling ($\kappa = 1.10$): $\ker(\mu)$ | Strong Coupling: Apparent Agency |
+| --- | --- | --- | --- | --- |
+| `1/16` (6%) | `0.8580` | `0.2541` | `0.8643` | `0.4643` |
+| `2/16` (13%) | `0.7615` | `0.1064` | `0.7361` | `0.2626` |
+| `4/16` (25%) | `0.5628` | `0.0535` | `0.5508` | `0.1859` |
+| `8/16` (50%) | `0.1888` | `0.0593` | `0.2344` | `0.1090` |
+| `12/16` (75%) | `0.0300` | `0.0577` | `0.1022` | `0.1044` |
+| `16/16` (100%) | `0.0000` | `0.0477` | `0.0000` | `0.0810` |
+
+**Key Theoretical Finding (for Experiment 2):**
+- $\ker(\mu)$ decays monotonically to `0.0000` as $|S_{\text{meta}}| \to |S^*|$ regardless of coupling strength.
+- **Apparent Agency** decomposes cleanly into **two distinct components**:
+  1. **Structural $\ker(\mu)$ Blind-Spot Surprise:** Dominates at small $|S_{\text{meta}}|$ (1–4 nodes) and scales strongly with physical coupling $\kappa$ (`0.464` at $\kappa=1.10$ vs `0.254` at $\kappa=0.35$).
+  2. **Model-Class Mismatch Floor:** Even at $|S_{\text{meta}}| = 100\%$, a *linear* self-model retains a small irreducible surprise floor (`0.048`–`0.081`) due to the underlying Kerr nonlinearity $-i\beta\|x_v\|^2 x_v$.
+
+---
+
+### Pre-Exp 3: Split-Brain Fission Phase Diagram ($U(1)$ & $U(2)$, $\tau_{\text{iso}} = 8.0$, $\tau = 0.55$)
+
+| $w_{\text{bridge}}$ | $\beta_0$ (Manifolds) | Min $\lambda_2 / \Phi$ | $U(1)$ $\lambda_0$ | $U(1)$ $d_{\text{inter}} / d_{\text{intra}}$ | $U(2)$ $\lambda_0$ | $U(2)$ $d_{\text{inter}} / d_{\text{intra}}$ |
+| --- | --- | --- | --- | --- | --- | --- |
+| `0.00` | `2` (Split) | `∞` | `0.7991` | `2.039` | `0.2317` | `2.351` |
+| `0.40` | `2` (Split) | `21.49` | `0.8175` | `1.891` | `0.2420` | `2.156` |
+| `0.80` | `2` (Split) | `11.09` | `0.8303` | `1.754` | `0.2489` | `1.975` |
+| `1.10` | `2` (Split) | `8.25` | `0.8376` | `1.670` | `0.2529` | `1.861` |
+| `1.20` | **`1` (Unified)** | `∞` (Single) | `0.8397` | `1.645` | `0.2540` | `1.827` |
+| `1.60` | `1` (Unified) | `∞` (Single) | `0.8470` | `1.561` | `0.2580` | `1.714` |
+| `2.00` | `1` (Unified) | `∞` (Single) | `0.8528` | `1.497` | `0.2611` | `1.628` |
+
+**Key Theoretical Finding:**
+- The topological boundary count $\beta_0$ undergoes a sharp discrete transition ($2 \to 1$) at critical bridge coupling $w_c \approx 1.13$, while the **gauge-invariant heat-kernel diffusion separation ratio** $d_{\text{inter}} / d_{\text{intra}}$ varies **smoothly and continuously** across $w_c$ (second-order geometric crossover beneath a discrete topological partition).
+- Increasing stalk dimension from $U(1)$ to $U(2)$ lowers the internal frustration floor ($\lambda_0: 0.84 \to 0.25$) while *increasing* inter-hemispheric geometric separation (`2.04 -> 2.35`).
+
+---
+
+### Pre-Exp 4: Procedural Ground-Truth Benchmark (`experiments/benchmarks/sheaf_gauge_bench_v1.jsonl`)
+Generated **120 unmemorized, machine-verifiable problems** (30 each across `frustrated_cycle_floor`, `gauge_invariance_transform`, `dirichlet_energy`, and `spectral_fission_threshold`) with exact numerical ground truth computed directly by `src/engine/`, ready for Experiment 1 (`NNsight` tension monitor) and Experiment 4 (neuro-symbolic verifier).
