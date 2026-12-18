@@ -24,9 +24,17 @@ export interface DiffusionGeometryResult {
 }
 
 /**
- * Compute pairwise spectral diffusion distances:
- *   d_tau^2(u, v) = sum_k exp(-2 * tau * lambda_k) * || psi_k(u) - psi_k(v) ||^2
- * where psi_k(u) in C^d is the stalk slice of eigenvector k at node u.
+ * Compute strictly gauge-invariant pairwise spectral diffusion distances via the
+ * quotient Sheaf Heat Kernel K_{2*tau}(u, v) = sum_k exp(-2 * tau * lambda_k) * psi_k(u) psi_k(v)^dagger:
+ *
+ *   d_{tau,inv}^2(u, v) = min_{W in U(d)} sum_k exp(-2 * tau * lambda_k) || psi_k(u) - W psi_k(v) ||^2
+ *                       = Tr(K_{2*tau}(u, u)) + Tr(K_{2*tau}(v, v)) - 2 * || K_{2*tau}(u, v) ||_*
+ *
+ * where || . ||_* is the nuclear norm (sum of singular values).
+ * - For d = 1: ||M||_* = |M| (reduces identically to classical diffusion distance when U = I).
+ * - For d = 2: ||M||_* = sqrt(||M||_F^2 + 2 |det(M)|) (exact closed form).
+ * Because singular values are invariant under K(u, v) -> g_u K(u, v) g_v^dagger,
+ * the resulting 3D MDS manifold is strictly invariant under arbitrary local U(d) gauge transforms.
  */
 export function computeDiffusionDistanceMatrix(
   nodeCount: number,
@@ -51,26 +59,99 @@ export function computeDiffusionDistanceMatrix(
     weights[k] = Math.exp(-2 * tau * lam);
   }
 
+  // Precompute diagonal traces Tr(K_{2*tau}(u, u)) = sum_k w_k * || psi_k(u) ||^2
+  const diagTrace = new Float64Array(n);
+  for (let u = 0; u < n; u++) {
+    const uOff = u * d;
+    let tr = 0;
+    for (let k = 0; k < N; k++) {
+      const w = weights[k];
+      if (w < 1e-15) continue;
+      const psi = eigen.eigenvectors[k];
+      let norm2 = 0;
+      for (let a = 0; a < d; a++) {
+        const re = psi.re[uOff + a];
+        const im = psi.im[uOff + a];
+        norm2 += re * re + im * im;
+      }
+      tr += w * norm2;
+    }
+    diagTrace[u] = tr;
+  }
+
   for (let u = 0; u < n; u++) {
     const uOff = u * d;
     for (let v = u + 1; v < n; v++) {
       const vOff = v * d;
-      let sum = 0;
-      for (let k = 0; k < N; k++) {
-        const w = weights[k];
-        if (w < 1e-15) continue;
-        const psi = eigen.eigenvectors[k];
-        let diff2 = 0;
-        for (let a = 0; a < d; a++) {
-          const dRe = psi.re[uOff + a] - psi.re[vOff + a];
-          const dIm = psi.im[uOff + a] - psi.im[vOff + a];
-          diff2 += dRe * dRe + dIm * dIm;
+      let nuclearNorm = 0;
+
+      if (d === 1) {
+        // 1x1 block K(u, v) = sum_k w_k * psi_k(u) * conj(psi_k(v))
+        let kRe = 0;
+        let kIm = 0;
+        for (let k = 0; k < N; k++) {
+          const w = weights[k];
+          if (w < 1e-15) continue;
+          const psi = eigen.eigenvectors[k];
+          const uRe = psi.re[uOff];
+          const uIm = psi.im[uOff];
+          const vRe = psi.re[vOff];
+          const vIm = psi.im[vOff];
+          // (uRe + i uIm)(vRe - i vIm)
+          kRe += w * (uRe * vRe + uIm * vIm);
+          kIm += w * (uIm * vRe - uRe * vIm);
         }
-        sum += w * diff2;
+        nuclearNorm = Math.hypot(kRe, kIm);
+      } else {
+        // 2x2 block K(u, v)[a, b] = sum_k w_k * psi_k(u)[a] * conj(psi_k(v)[b])
+        let m00Re = 0, m00Im = 0;
+        let m01Re = 0, m01Im = 0;
+        let m10Re = 0, m10Im = 0;
+        let m11Re = 0, m11Im = 0;
+
+        for (let k = 0; k < N; k++) {
+          const w = weights[k];
+          if (w < 1e-15) continue;
+          const psi = eigen.eigenvectors[k];
+          const u0Re = psi.re[uOff], u0Im = psi.im[uOff];
+          const u1Re = psi.re[uOff + 1], u1Im = psi.im[uOff + 1];
+          const v0Re = psi.re[vOff], v0Im = psi.im[vOff];
+          const v1Re = psi.re[vOff + 1], v1Im = psi.im[vOff + 1];
+
+          m00Re += w * (u0Re * v0Re + u0Im * v0Im);
+          m00Im += w * (u0Im * v0Re - u0Re * v0Im);
+
+          m01Re += w * (u0Re * v1Re + u0Im * v1Im);
+          m01Im += w * (u0Im * v1Re - u0Re * v1Im);
+
+          m10Re += w * (u1Re * v0Re + u1Im * v0Im);
+          m10Im += w * (u1Im * v0Re - u1Re * v0Im);
+
+          m11Re += w * (u1Re * v1Re + u1Im * v1Im);
+          m11Im += w * (u1Im * v1Re - u1Re * v1Im);
+        }
+
+        const frob2 =
+          m00Re * m00Re + m00Im * m00Im +
+          m01Re * m01Re + m01Im * m01Im +
+          m10Re * m10Re + m10Im * m10Im +
+          m11Re * m11Re + m11Im * m11Im;
+
+        // det(M) = m00*m11 - m01*m10
+        const detRe =
+          (m00Re * m11Re - m00Im * m11Im) - (m01Re * m10Re - m01Im * m10Im);
+        const detIm =
+          (m00Re * m11Im + m00Im * m11Re) - (m01Re * m10Im + m01Im * m10Re);
+        const absDet = Math.hypot(detRe, detIm);
+
+        // Exact 2x2 nuclear norm: sigma_1 + sigma_2 = sqrt(||M||_F^2 + 2 |det(M)|)
+        nuclearNorm = Math.sqrt(Math.max(0, frob2 + 2 * absDet));
       }
-      distSq[u * n + v] = sum;
-      distSq[v * n + u] = sum;
-      const dVal = Math.sqrt(Math.max(0, sum));
+
+      const dSq = Math.max(0, diagTrace[u] + diagTrace[v] - 2 * nuclearNorm);
+      distSq[u * n + v] = dSq;
+      distSq[v * n + u] = dSq;
+      const dVal = Math.sqrt(dSq);
       dist[u * n + v] = dVal;
       dist[v * n + u] = dVal;
     }

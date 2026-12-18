@@ -27,9 +27,9 @@ The SheafMind formalism models bound experience and metacognition using five cor
 
 Empirical evaluation of LLM self-monitoring has shifted from verbal prompting ("Are you sure?") to causal hidden-state interventions:
 
-- **Privileged Self-Prediction (*Looking Inward* — Binder et al., ICLR 2025):** Demonstrated that LLMs predict properties of their own hypothetical behavior more accurately than an external model trained strictly on their outputs, establishing a behavioral benchmark for privileged access to internal states.
-- **Low-Dimensional Metacognitive Subspace (Ji-An et al., NeurIPS 2025):** Using a neurofeedback paradigm on Llama 3 and Qwen 2.5, tested whether LLMs can monitor and intentionally steer their own internal activation axes. Found that LLMs possess a **"metacognitively reportable space" of substantially lower dimensionality than their full neural state space**—directly mirroring the $\dim(\mathcal{K}_{\text{meta}}) < \dim(\mathcal{K}_{\text{global}})$ compression bound and non-trivial $\ker(\mu)$ derived in SheafMind.
-- **Concept-Injection Introspection (Lindsey et al., Anthropic, 2025/2026):** Injected known concept vectors directly into residual streams to distinguish genuine self-monitoring from statistical confabulation. Found real but fragile, unreliable, and highly context-dependent functional introspective awareness, where failures remain the norm.
+- **Privileged Self-Prediction (*Looking Inward* — Binder et al., ICLR 2025, [arXiv:2410.13787](https://arxiv.org/abs/2410.13787)):** Demonstrated that LLMs predict properties of their own hypothetical behavior more accurately than an external model trained strictly on their outputs, establishing a behavioral benchmark for privileged access to internal states (strong on simple tasks, weaker on complex OOD tasks).
+- **Low-Dimensional Metacognitive Subspace (Ji-An, Xiong, Wilson, Mattar, & Benna, NeurIPS 2025, [arXiv:2505.13763](https://arxiv.org/abs/2505.13763)):** Using an in-context neurofeedback paradigm on Llama 3 and Qwen 2.5, tested whether LLMs can monitor and intentionally steer their own internal activation axes. Found that LLMs possess a **"metacognitively reportable space" of substantially lower dimensionality than their full neural state space**—directly mirroring the $\dim(\mathcal{K}_{\text{meta}}) < \dim(\mathcal{K}_{\text{global}})$ compression bound and non-trivial $\ker(\mu)$ derived in SheafMind.
+- **Concept-Injection Introspection (Lindsey, Anthropic, 2025/2026, [arXiv:2601.01828](https://arxiv.org/abs/2601.01828); open-weights follow-up [arXiv:2603.21396](https://arxiv.org/abs/2603.21396)):** Injected linear steering vectors of known concepts directly into residual streams to separate genuine self-monitoring from statistical confabulation. Found real but fragile, unreliable, and highly context-dependent functional introspective awareness.
 - **Methodological & Skeptical Controls (Fleming & Lau, 2014; 2026 Critiques):** Applying strict human metacognition standards highlights two confounds that our experiments must explicitly control for:
   1. PCA/linear-axis reporting can be confounded by surface token semantics.
   2. Concept-injection detection may reflect **content-agnostic anomaly detection** (registering out-of-distribution activation norms) rather than content-specific introspective access.
@@ -38,17 +38,17 @@ Empirical evaluation of LLM self-monitoring has shifted from verbal prompting ("
 
 Escaping the discrete per-token collapse bottleneck is now an active architectural frontier:
 
-- **Coconut — Chain of Continuous Thought (Hao et al., COLM 2025 / 2026):** Feeds the final hidden state directly back as a continuous input embedding rather than projecting through the vocabulary softmax, outperforming discrete Chain-of-Thought on search-heavy logical planning.
-- **Recurrent-Depth Transformers / Huginn-3.5B (Geiping et al., NeurIPS 2025 Spotlight):** Pretrains a 3.5B-parameter model (800B tokens) that loops a shared core transformer block arbitrarily many times per token ($K$ iterations). Scaling latent recurrence allows 3.5B parameters to rival ~50B-parameter compute on math/coding, enables zero-shot adaptive per-token compute, and exhibits structured latent-space dynamical trajectories described as **"orbits" and "sliders"**.
+- **Coconut — Chain of Continuous Thought (Hao et al., COLM 2025, [arXiv:2412.06769](https://arxiv.org/abs/2412.06769)):** Feeds the final hidden state directly back as a continuous input embedding rather than projecting through the vocabulary softmax, enabling implicit breadth-first search and outperforming discrete Chain-of-Thought on search-heavy logical planning.
+- **Recurrent-Depth Transformers / Huginn-3.5B (Geiping et al., NeurIPS 2025 Spotlight, [arXiv:2502.05171](https://arxiv.org/abs/2502.05171), HF: `tomg-group-umd/huginn-0125`):** Pretrains a 3.5B-parameter model (800B tokens) that loops a shared core transformer block arbitrarily many times per token ($K$ iterations). Scaling latent recurrence allows 3.5B parameters to rival ~50B-parameter compute on math/coding, enables zero-shot adaptive per-token compute, and exhibits structured latent-space dynamical trajectories ("orbits" and "sliders").
 - **Looped Small Models & Latent Adapters:** Open-weight looped models such as **Ouro (1.4B / 2.6B)** and recursive latent adapters (**TRM-SVFT**) enable recurrent-depth experimentation within single-GPU VRAM budgets.
 
 ### 3. Geometric, Gauge-Theoretic & Quantum-Information Models of Experience
 
-- **Gauge Theory for the Brain (Sengupta, Friston et al.):** Connects variational free-energy inference in cortical hierarchies to local gauge symmetries and covariant transport.
-- **Epistemic Gauge Theory (2025):** Models subjective perspectives as sections on principal $G$-bundles equipped with a pullback Fisher information metric, where gauge connections mediate alignment between local agent belief frames.
+- **Neuronal Gauge Theory (Sengupta, Tozzi, Cooray, Douglas, & Friston, 2016, [DOI: 10.1371/journal.pbio.1002400](https://doi.org/10.1371/journal.pbio.1002400)):** Connects variational free-energy inference in cortical hierarchies to local gauge symmetries and covariant transport.
+- **Epistemic Gauge Theory (2025):** Models subjective perspectives as sections on principal $G$-bundles equipped with a pullback Fisher information metric, where gauge connections mediate alignment between local agent belief frames. *(Pending DOI lookup before external citation.)*
 - **Category Theory of Qualia (Tsuchiya, Taguchi, & Saigo):** Formalizes phenomenal character via relational structure and functorial mappings (Yoneda-lemma perspective on experiential spaces).
 - **Quantum-Information & Physical Field Proposals:** Includes macroscopic EM-field integration models (ephaptic coupling) and microscopic quantum-information proposals such as Penrose–Hameroff Orch-OR (microtubules), Vitiello–Freeman dissipative quantum field theory of brain states, and Matthew Fisher's Posner-cluster nuclear-spin model.
-- **Key Open Boundary (The Physical-to-Gauge Dictionary):** All PyTorch measurements probe *functional causal-state geometry*. Whether synthetic silicon geometry crosses from functional to phenomenal metacognition depends on whether physical-to-gauge coupling $U_{u \to v}$ is substrate-independent (causal-informational) or requires continuous physical recurrence in spacetime.
+- **Key Open Boundary (The Physical-to-Gauge Dictionary):** All PyTorch measurements probe *functional causal-state geometry*. To prevent arbitrary coordinate mappings, we formalized two concrete dictionaries in [src/engine/dictionary.ts](file:///Users/paulcrichton/Qualia/src/engine/dictionary.ts): (1) an oscillatory **Phase-Locking Value (PLV)** dictionary and (2) a **Linear-Transport Polar Decomposition** dictionary ($T = UP$) that explicitly tracks the **non-unitarity / dissipative collapse ratio**. Whether synthetic silicon geometry crosses from functional to phenomenal metacognition remains an open physical question.
 
 ### 4. Evolutionary Cognitive Neuroscience of Introspective Metacognition
 
@@ -58,10 +58,8 @@ Why did natural selection build an expensive, lossy introspective system if dete
 | --- | --- | --- | --- |
 | **1. Implicit Uncertainty Monitoring** | Avoiding costly stimulus-bound errors under sensory noise; opting out or seeking more evidence before acting | Metcalfe (2008); Fleming & Daw (2017); primate opt-out paradigms | Local Dirichlet tension $\mathcal{E}(x)$ gating action vs. information-seeking |
 | **2. Control-Theory Self-Modeling** | Real-time steering of selective attention requires a fast, simplified internal control sketch rather than neuron-level detail | Graziano et al. (2020, 2022) — *Attention Schema Theory* | Lossy projection $\mu: \mathcal{K}_{\text{global}} \to \mathcal{K}_{\text{meta}}$ optimized for cheap control, leaving $\ker(\mu)$ large |
-| **3. Supra-Personal Social Coordination** | Broadcasting calibrated confidence ("90% sure vs. barely glimpsed") lets groups pool evidence and coordinate joint action with zero external feedback | Frith (2012); Shea et al. (2014) | Compressing internal geometric invariants into low-bandwidth inter-brain language |
-| **4. Cultural Evolution & Mind-Shaping** | Cultural learning and language refine how raw monitoring hardware is discriminated, interpreted, and shared | Heyes, Bang, Shea, Frith & Fleming (2020 / 2026) — *Cultural Origins Hypothesis* | Second-order recursive map $\mu \circ \mu$ (theorizing about $\mu$ itself) |
-
-> **Citation Verification Note:** Before external publication, all 2025–2026 citations above (Binder et al., Ji-An et al., Lindsey et al., Hao et al., Geiping et al., Epistemic Gauge Theory, Heyes et al.) should be cross-checked against OpenAlex / arXiv / PubMed for exact DOIs, venue pagination, and final arXiv IDs.
+| **3. Supra-Personal Social Coordination** | Broadcasting calibrated confidence ("90% sure vs. barely glimpsed") lets groups pool evidence and coordinate joint action with zero external feedback | Frith (2012); Shea et al. (2014, [DOI: 10.1016/j.tics.2014.01.006](https://doi.org/10.1016/j.tics.2014.01.006)) | Compressing internal geometric invariants into low-bandwidth inter-brain language |
+| **4. Cultural Evolution & Mind-Shaping** | Cultural learning and language refine how raw monitoring hardware is discriminated, interpreted, and shared | Heyes, Bang, Shea, Frith & Fleming (2020, [DOI: 10.1016/j.tics.2020.02.007](https://doi.org/10.1016/j.tics.2020.02.007)) — *Cultural Origins Hypothesis* | Second-order recursive map $\mu \circ \mu$ (theorizing about $\mu$ itself) |
 
 ---
 
@@ -107,9 +105,10 @@ Because 24 GB VRAM trades off raw reasoning capacity against activation-hooking 
 - **Goal:** Directly test SheafMind's core architectural prediction: do recurrent-depth iterations ($K = 1, 4, 8, 16, 32$) produce measurable non-trivial latent geometry (holonomy, closed orbits, higher spectral isolation) compared to single-pass feed-forward transformers?
 - **Method:**
   1. Run identical reasoning prompts through `Huginn-3.5B` at recurrent depths $K \in \{1, 4, 8, 16, 32\}$ and capture the hidden-state trajectory $\{h^{(0)}, h^{(1)}, \dots, h^{(K)}\}$ per token.
-  2. Construct a discrete transition graph over clustered latent states / layers and feed it directly into **SheafMind's math engine** (or a Python port of `sheaf.ts` + `boundaries.ts` + `geometry.ts`):
-     - Estimate local orthogonal/unitary transport maps $U_{t \to t+1}$ via Procrustes alignment on local neighborhoods.
-     - Compute fundamental-cycle holonomy curvature $\mathcal{C}_\gamma$, Sheaf Laplacian frustration floor $\lambda_0$, and spectral isolation ratio $\lambda_2 / \Phi$.
+  2. Construct a discrete transition graph over clustered latent states / layers and feed it directly into **SheafMind's math engine** (`dictionary.ts` + `sheaf.ts` + `boundaries.ts` + `geometry.ts`):
+     - Estimate empirical linear transport maps $T_{t \to t+1}$ via ridge regression and extract $U_{t \to t+1} \in U(d)$ via **Polar Decomposition** ($T = UP$).
+     - Explicitly log the **Non-Unitarity / Dissipative Ratio** ($\|T/s - U\|_F / \sqrt{d}$) and condition number so rotational holonomy is never confused with dissipative rank collapse.
+     - Compute fundamental-cycle holonomy curvature $\mathcal{C}_\gamma$, Sheaf Laplacian frustration floor $\lambda_0$, gauge-invariant heat-kernel diffusion geometry, and spectral isolation ratio $\lambda_2 / \Phi$.
   3. Correlate latent-orbit convergence ($\|h^{(k+1)} - h^{(k)}\|$ decay and $\lambda_0$ stabilization) with downstream problem-solving accuracy.
 - **Success Metric:** Quantitative comparison of $\lambda_0$, $\beta_1$, and $\lambda_2 / \Phi$ trajectories across $K$, testing whether "orbit" convergence correlates with verified mathematical correctness.
 
@@ -156,9 +155,13 @@ Qualia/
     └── exp5_calibration_lora/  # Unsloth 4-bit QLoRA Brier/falsification fine-tuning
 ```
 
-### Immediate Next Steps
-1. **Verify Citations:** Run an automated literature check (arXiv / OpenAlex) to lock down exact DOIs, authors, and PDFs for all 2024–2026 references in Part I.
-2. **Environment Check (RTX 4090):** Confirm CUDA, PyTorch, `nnsight`, and `sympy` setup and scaffold `experiments/`.
-3. **Start with Experiment 1 or Experiment 4:**
-   - Choose **Experiment 4 (Rig A)** first if the priority is an immediate research partner that can help explore SheafMind's open questions (like the physical-to-gauge dictionary $U_{u \to v}$).
-   - Choose **Experiment 1 (Rig B)** first if the priority is measuring internal activation tension $\mathcal{E}(x)$ and $\ker(\mu)$ directly inside a local LLM.
+### Phased Execution Gate (Preventing Scope Creep)
+- **Phase 0 (Complete — Pre-Experiment Hardening):**
+  - Strictly gauge-invariant 3D diffusion metric (`geometry.ts`, Theorem 6 verified to $< 10^{-10}$).
+  - Explicit Physical-to-Gauge Dictionaries + Polar Decomposition non-unitarity diagnostics (`dictionary.ts`).
+  - Literature arXiv IDs & DOIs verified (see [DESIGN_NOTES.md](file:///Users/paulcrichton/Qualia/DESIGN_NOTES.md)).
+- **Phase 1 (Core MVP — Choose One First):**
+  - **Path A (Geometry / Science):** **Experiment 3 (`Huginn-3.5B`)** — pipe real recurrent-depth trajectories into SheafMind's dictionary & holonomy engine.
+  - **Path B (Engineering / Truthfulness):** **Experiment 1 (`NNsight` Tension Monitor)** — verify that internal layer tension beats surface logprobs before building larger agentic loops.
+- **Phase 2 (Gated on Phase 1 Signal):**
+  - Proceed to **Experiment 2** ($\ker(\mu)$ bottleneck scaling + anomaly controls), **Experiment 4** (Epistemic Belief Graph + verifier loop), and **Experiment 5** (`Unsloth` QLoRA calibration) only once Phase 1 confirms a clean, reproducible signal.

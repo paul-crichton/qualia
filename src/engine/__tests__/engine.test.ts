@@ -30,6 +30,11 @@ import {
 import { detectIsolatedManifolds } from '../boundaries';
 import { computeDiffusionGeometry } from '../geometry';
 import {
+  inferLinearTransportSheaf,
+  inferPhaseLockingSheaf,
+  polarDecomposeUnitary,
+} from '../dictionary';
+import {
   DEFAULT_DYNAMICS_CONFIG,
   createMetacognitionTracker,
   recordMetacognitionSnapshot,
@@ -397,5 +402,147 @@ describe('SheafMind Mathematical Verification Suite', () => {
       if (dist > maxShift) maxShift = dist;
     }
     expect(maxShift).toBeLessThan(0.25);
+  });
+
+  it('Theorem 6 (Gauge-Invariant Emergent 3D Geometry): Diffusion distances & 3D MDS stay invariant under random local U(d) gauge transforms', () => {
+    for (const stalkDim of [1, 2] as const) {
+      const rng = createRng(600 + stalkDim);
+      const n = 9;
+      const nodes: SheafNode[] = Array.from({ length: n }, (_, i) => ({
+        id: `g${i}`,
+        x: i,
+        y: 0,
+        state: randomState(stalkDim, rng),
+        isMeta: false,
+      }));
+      const edges: SheafEdge[] = [];
+      let eid = 0;
+      for (let i = 0; i < n; i++) {
+        edges.push({
+          id: `ge${eid++}`,
+          source: `g${i}`,
+          target: `g${(i + 1) % n}`,
+          weight: 0.7 + rng(),
+          transport: randomUnitary(stalkDim, rng),
+        });
+        if (i % 2 === 0) {
+          edges.push({
+            id: `ge${eid++}`,
+            source: `g${i}`,
+            target: `g${(i + 3) % n}`,
+            weight: 0.5 + rng(),
+            transport: randomUnitary(stalkDim, rng),
+          });
+        }
+      }
+
+      const netOrig: SheafNetwork = { stalkDim, nodes, edges };
+      const netGauge = applyRandomGaugeTransform(netOrig, rng);
+
+      const specOrig = analyzeSheaf(netOrig);
+      const specGauge = analyzeSheaf(netGauge);
+
+      const geomOrig = computeDiffusionGeometry(netOrig, specOrig.eigen, 0.5);
+      const geomGauge = computeDiffusionGeometry(
+        netGauge,
+        specGauge.eigen,
+        0.5,
+        geomOrig.positions
+      );
+
+      // Every pairwise diffusion distance must be strictly gauge-invariant (< 1e-10)
+      for (let i = 0; i < geomOrig.distanceMatrix.length; i++) {
+        expect(
+          Math.abs(geomOrig.distanceMatrix[i] - geomGauge.distanceMatrix[i])
+        ).toBeLessThan(1e-10);
+      }
+
+      // Procrustes-aligned 3D coordinates must stay frozen (< 1e-8)
+      for (const [id, p1] of geomOrig.positions) {
+        const p2 = geomGauge.positions.get(id)!;
+        const shift = Math.hypot(p1[0] - p2[0], p1[1] - p2[1], p1[2] - p2[2]);
+        expect(shift).toBeLessThan(1e-8);
+      }
+    }
+  });
+
+  it('Physical-to-Gauge Dictionaries: PLV covariance and Polar Decomposition non-unitarity diagnostics', () => {
+    // 1. PLV Dictionary: 3 phase-locked oscillators with known phase lags
+    const T = 64;
+    const lag01 = 0.7;
+    const lag12 = -1.1;
+    const sig0: Complex[] = [];
+    const sig1: Complex[] = [];
+    const sig2: Complex[] = [];
+    for (let t = 0; t < T; t++) {
+      const base = 0.31 * t;
+      sig0.push({ re: Math.cos(base), im: Math.sin(base) });
+      sig1.push({ re: Math.cos(base + lag01), im: Math.sin(base + lag01) });
+      sig2.push({ re: Math.cos(base + lag01 + lag12), im: Math.sin(base + lag01 + lag12) });
+    }
+    const plvNet = inferPhaseLockingSheaf(['a', 'b', 'c'], [sig0, sig1, sig2], 0.5);
+    expect(plvNet.edges.length).toBe(3);
+    const e01 = plvNet.edges.find((e) => e.source === 'a' && e.target === 'b')!;
+    expect(e01.weight).toBeCloseTo(1.0, 10);
+    expect(Math.atan2(e01.transport.im[0], e01.transport.re[0])).toBeCloseTo(lag01, 10);
+
+    // 2. Polar Decomposition: Pure scaled unitary vs dissipative stretch
+    const rng = createRng(808);
+    const Utrue = randomUnitary(2, rng);
+    const scaledU = {
+      rows: 2,
+      cols: 2,
+      re: Float64Array.from(Utrue.re, (x) => x * 2.5),
+      im: Float64Array.from(Utrue.im, (x) => x * 2.5),
+    };
+    const polarClean = polarDecomposeUnitary(scaledU);
+    expect(polarClean.nonUnitarityRatio).toBeLessThan(1e-12);
+    expect(matFrobeniusNorm(matSub(polarClean.unitary, Utrue))).toBeLessThan(1e-12);
+
+    // Dissipative / anisotropic stretch (singular values 3.0 and 0.15)
+    const stretch = {
+      rows: 2,
+      cols: 2,
+      re: new Float64Array([3.0, 0, 0, 0.15]),
+      im: new Float64Array([0, 0, 0, 0]),
+    };
+    const dissipative = matMul(Utrue, stretch);
+    const polarDiss = polarDecomposeUnitary(dissipative);
+    expect(polarDiss.nonUnitarityRatio).toBeGreaterThan(0.35);
+    expect(polarDiss.conditionNumber).toBeCloseTo(20, 6);
+    expect(matFrobeniusNorm(matSub(polarDiss.unitary, Utrue))).toBeLessThan(1e-10);
+
+    // 3. Linear-Transport Sheaf recovery on U(2) trajectories
+    const trajA: Complex[][] = [];
+    const trajB: Complex[][] = [];
+    for (let t = 0; t < 40; t++) {
+      const x = randomState(2, rng);
+      trajA.push(x);
+      // y = Utrue * x
+      const y: Complex[] = [0, 1].map((a) => ({
+        re:
+          Utrue.re[a * 2] * x[0].re -
+          Utrue.im[a * 2] * x[0].im +
+          Utrue.re[a * 2 + 1] * x[1].re -
+          Utrue.im[a * 2 + 1] * x[1].im,
+        im:
+          Utrue.re[a * 2] * x[0].im +
+          Utrue.im[a * 2] * x[0].re +
+          Utrue.re[a * 2 + 1] * x[1].im +
+          Utrue.im[a * 2 + 1] * x[1].re,
+      }));
+      trajB.push(y);
+    }
+    const inferred = inferLinearTransportSheaf(
+      ['layer0', 'layer1'],
+      [trajA, trajB],
+      [['layer0', 'layer1']],
+      2
+    );
+    expect(inferred.diagnostics[0].rSquared).toBeGreaterThan(0.999);
+    expect(inferred.meanNonUnitarity).toBeLessThan(1e-5);
+    expect(
+      matFrobeniusNorm(matSub(inferred.network.edges[0].transport, Utrue))
+    ).toBeLessThan(1e-5);
   });
 });
