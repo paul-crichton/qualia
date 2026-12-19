@@ -168,3 +168,29 @@ Ran [run_exp1.py](file:///Users/paulcrichton/Qualia/experiments/exp1_tension_pro
    - When the model struggles during multi-step calculation (`holonomy_exact`, `fission_binary`), errors show **high** mid-to-late residual Dirichlet tension (`resDir`).
    - When the model commits a systematic sign-flip misconception (`gauge_phase_single`, `23.3%` accuracy), errors show **low** answer-span residual change (`-ansResDir = 0.609`) and **low** logit-lens disagreement (`-js`), matching **premature representation collapse** into a confident wrong rule.
    - Combining both tension and collapse features in a lightweight 6-feature internal probe yields **`0.8485` out-of-fold AUROC** (+0.129 over surface logprobs) and catches **68.4%** of all errors while only verifying the top 30% of generations.
+
+---
+
+## 2026-12-18 — Experiment 3 Results (RTX 4090 · `Huginn-3.5B` vs. `Qwen2.5-7B-Instruct` FF Control)
+
+Ran [run_exp3.py](file:///Users/paulcrichton/Qualia/experiments/exp3_huginn_holonomy/run_exp3.py) on `PaulPC` (`RTX 4090`, `bfloat16`) comparing **24 prompts** (12 SheafMind reasoning + 12 simple factual controls) across:
+- **Recurrent-Depth Model:** `tomg-group-umd/huginn-0125` (`K = 32` recurrent iterations of `model.transformer.core_block`)
+- **Feed-Forward Control:** `Qwen/Qwen2.5-7B-Instruct` (`L = 28` distinct feed-forward layers)
+
+Evaluated under the pre-registered **3-Gate Holonomy Validity Criterion** (Gate 1: $R^2 > 0.50$; Gate 2: `NonUnitarity < 0.30`; Gate 3: $\lambda_0 > 0.05$).
+
+### Quantitative Comparison
+
+| Model & Prompt Group | Top-4 PCA Var | Mean $R^2$ (G1 >0.5) | Mean Non-U (G2 <0.3) | Mean $\lambda_0$ (G3 >0.05) | Mean $\mathcal{C}_\gamma$ | Orbit Step Decay | 3-Gate Pass |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| **Huginn-3.5B (All, $K=32$)** | `88.8%` | `0.2555` (Fail) | `0.2499` (Pass) | **`0.00185`** (Fail) | `2.044` | **`0.0339`** (30× decay!) | **0 / 24** |
+| — Huginn Reasoning ($n=12$) | `87.2%` | `0.2884` | `0.2555` | `0.00148` | `1.971` | `0.0313` | 0 / 12 |
+| — Huginn Control ($n=12$) | `90.4%` | `0.2225` | `0.2442` | `0.00222` | `2.116` | `0.0365` | 0 / 12 |
+| **Qwen2.5-7B FF (All, $L=28$)** | `93.9%` | `0.8609` (Pass) | `0.2167` (Pass) | **`0.03167`** (Fail) | `1.365` | **`1.0863`** (No decay) | **0 / 24** |
+| — Qwen FF Reasoning ($n=12$) | `94.8%` | `0.8605` | `0.2313` | `0.03614` | `1.501` | `1.0897` | 0 / 12 |
+| — Qwen FF Control ($n=12$) | `93.0%` | `0.8613` | `0.2020` | `0.02721` | `1.229` | `1.0829` | 0 / 12 |
+
+### Key Scientific Conclusions (Falsification of Naive Recurrence Assumption)
+1. **Huginn-3.5B Is a Contractive Fixed-Point Attractor, Not a Frustrated Unitary Oscillator:** Across 32 recurrent steps, Huginn's relative step size collapses by **~30×** (`orbit_decay = 0.0339`), settling rapidly onto a flat fixed point ($\lambda_0 = 0.00185$, `0/24` passing the 3-gate holonomy test).
+2. **Feed-Forward Qwen2.5-7B Stays Below the Frustration Null Floor:** Consistent with Theorem 1, feed-forward layers fail Gate 3 (`0/24` pass; $\lambda_0 = 0.0317 < 0.05$), though reasoning prompts induce `+33%` higher $\lambda_0$ (`0.0361` vs `0.0272`) than simple factual completions.
+3. **Architectural Prediction:** Standard gradient descent with residual LayerNorm trains recurrent-depth transformer blocks to be **contractive** (collapsing to flat fixed points) rather than **unitary/oscillatory**. Sustaining genuine frustrated sheaf holonomy ($\lambda_0 > 0.05$) in silicon requires explicit architectural bias toward unitary / skew-Hermitian / Hamiltonian recurrence rather than unconstrained contractive loops.
