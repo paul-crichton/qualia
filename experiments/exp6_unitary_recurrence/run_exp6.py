@@ -221,8 +221,8 @@ def main() -> None:
     device = "cuda" if torch.cuda.is_available() else "cpu"
     print(f"[Exp 6] Running on {device}...")
 
-    res_contractive = train_and_eval(ContractiveRecurrentModel(d_model=64), "Contractive-MLP (Huginn)", device=device)
-    res_unitary = train_and_eval(UnitaryCayleyRecurrentModel(d_model=64), "Unitary-Cayley (SheafMind)", device=device)
+    res_contractive = train_and_eval(ContractiveRecurrentModel(d_model=16), "Contractive-MLP (Huginn)", device=device, epochs=120, lr=5e-3)
+    res_unitary = train_and_eval(UnitaryCayleyRecurrentModel(d_model=16), "Unitary-Cayley (SheafMind)", device=device, epochs=120, lr=5e-3)
 
     summary = {
         "device": device,
