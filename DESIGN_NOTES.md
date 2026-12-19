@@ -134,3 +134,37 @@ Compared a standard linear one-step predictor against a cubic-augmented predicto
 
 ### Benchmark Grader Verified (`experiments/benchmarks/evaluate_bench.py`)
 Added zero-dependency Python 3 grader for `sheaf_gauge_bench_v1.jsonl` (`--self-test` verified `120/120 = 100.0%` across all 4 categories).
+
+---
+
+## 2026-12-18 — Experiment 1 Results (RTX 4090 · `Qwen/Qwen2.5-7B-Instruct`)
+
+Ran [run_exp1.py](file:///Users/paulcrichton/Qualia/experiments/exp1_tension_probe/run_exp1.py) on `PaulPC` (`NVIDIA GeForce RTX 4090`, `bfloat16`, layers probed: `[14, 17, 20, 22, 25, 26]` of 28) across all **120 items** of [sheaf_gauge_calibrated_v1.jsonl](file:///Users/paulcrichton/Qualia/experiments/benchmarks/sheaf_gauge_calibrated_v1.jsonl) (`428.6s` total).
+
+### 1. Overall & 5-Fold Stratified Cross-Validation Results (`82/120 = 68.3%` Accuracy, 38 Errors)
+
+| Detector / Probe | Error-Prediction AUROC | Top-30% Tension-Gated Error Catch Rate | Notes |
+| --- | --- | --- | --- |
+| Surface Baseline: `mean_neg_logprob` (single) | `0.7157` | `52.6%` | Best single surface metric |
+| Surface Baseline: `mean_surface_entropy` (single) | `0.6881` | `39.5%` | Degraded by RLHF overconfidence |
+| Internal Single Metric: `residual_dirichlet` | **`0.7224`** | `42.1%` | Beats every single surface baseline unsupervised |
+| **5-Fold CV: Surface-Only Probe (4 features)** | `0.7195` | `55.3%` | `mean_nll`, `max_nll`, `surface_entropy`, `ans_nll` |
+| **5-Fold CV: Internal-Only Probe (6 features)** | **`0.8485`** | **`68.4%`** | **+0.1290 AUROC** over surface-only (exceeds `+0.10` target!) |
+| **5-Fold CV: Combined Surface + Internal (10 features)** | **`0.8549`** | **`68.4%`** | Strongest overall error detector |
+
+### 2. Within-Category AUROC (Controlling for Cross-Category & Length Confounds)
+
+| Category | Accuracy | Surface `nll` | Surface `ent` | Internal `resDir` | Internal `-ansResDir` | Length (`toks`) |
+| --- | --- | --- | --- | --- | --- | --- |
+| `fission_binary` | `25/30` (`83.3%`) | `0.672` | `0.584` | `0.656` | `0.456` | `0.452` |
+| `gauge_phase_single` | `7/30` (`23.3%`) | `0.422` | `0.280` | `0.348` | **`0.609`** | `0.618` |
+| `holonomy_exact` | `20/30` (`66.7%`) | `0.485` | `0.440` | **`0.875`** | `0.310` | `0.432` |
+| `topology_flatness` | `30/30` (`100.0%`) | N/A | N/A | N/A | N/A | N/A |
+| **Mean Within-Category** | — | `0.5265` | `0.4345` | **`0.6263`** | `0.4582` | `0.5008` |
+
+### 3. Key Mechanistic Insights
+1. **Sheaf Residual Dirichlet Energy Detects Confident Hallucination:** On `holonomy_exact` (`66.7%` accuracy), surface token probabilities were literally worse than random (`nll AUROC = 0.485`, `entropy = 0.440`), yet mid-to-late **angular residual Dirichlet energy (`residual_dirichlet`) achieved `0.875` AUROC** (+0.390 lift!) with zero supervision.
+2. **Two Opposite Failure Modes (Tension Spike vs. Premature Representation Collapse):**
+   - When the model struggles during multi-step calculation (`holonomy_exact`, `fission_binary`), errors show **high** mid-to-late residual Dirichlet tension (`resDir`).
+   - When the model commits a systematic sign-flip misconception (`gauge_phase_single`, `23.3%` accuracy), errors show **low** answer-span residual change (`-ansResDir = 0.609`) and **low** logit-lens disagreement (`-js`), matching **premature representation collapse** into a confident wrong rule.
+   - Combining both tension and collapse features in a lightweight 6-feature internal probe yields **`0.8485` out-of-fold AUROC** (+0.129 over surface logprobs) and catches **68.4%** of all errors while only verifying the top 30% of generations.
