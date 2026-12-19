@@ -1,0 +1,114 @@
+{
+  "device": "cuda",
+  "exp16_factorized_z8_d4": {
+    "results": [
+      {
+        "arch": "Contractive-DualHead",
+        "params": 4192,
+        "sec": 16.0,
+        "joint_acc_len_8": 0.018,
+        "joint_acc_len_16": 0.02,
+        "joint_acc_len_32": 0.008,
+        "joint_acc_len_64": 0.016
+      },
+      {
+        "arch": "Hybrid-Sheaf-DualHead",
+        "params": 1536,
+        "sec": 27.9,
+        "joint_acc_len_8": 0.994,
+        "joint_acc_len_16": 0.97,
+        "joint_acc_len_32": 0.874,
+        "joint_acc_len_64": 0.72
+      }
+    ]
+  },
+  "exp17_continuous_su2": {
+    "results": [
+      {
+        "arch": "Contractive-MLP",
+        "params": 4513,
+        "sec": 9.7,
+        "r2_len_8": 0.7686,
+        "r2_len_16": 0.1822,
+        "r2_len_32": -0.5514,
+        "r2_len_64": -0.5012
+      },
+      {
+        "arch": "Continuous-SU2-Cayley",
+        "params": 170,
+        "sec": 25.6,
+        "r2_len_8": 0.9962,
+        "r2_len_16": 0.9942,
+        "r2_len_32": 0.9914,
+        "r2_len_64": 0.9789
+      }
+    ]
+  },
+  "exp18_engineered_3gate_holonomy": {
+    "final_train_loss": 0.0,
+    "mean_r2": 0.0,
+    "mean_non_unitarity": 0.0223,
+    "mean_lambda0": 0.0,
+    "mean_curvature": 3.9973,
+    "pass_3_gates": "0/24"
+  },
+  "exp19_neural_split_brain": {
+    "sweep": [
+      {
+        "w_bridge": 1.0,
+        "isolation_ratio": 19.2,
+        "local_hemisphere_acc": 1.0,
+        "cross_hemisphere_bound_acc": 1.0
+      },
+      {
+        "w_bridge": 0.7,
+        "isolation_ratio": 26.91,
+        "local_hemisphere_acc": 1.0,
+        "cross_hemisphere_bound_acc": 0.908
+      },
+      {
+        "w_bridge": 0.5,
+        "isolation_ratio": 37.2,
+        "local_hemisphere_acc": 0.993,
+        "cross_hemisphere_bound_acc": 0.5
+      },
+      {
+        "w_bridge": 0.35,
+        "isolation_ratio": 52.63,
+        "local_hemisphere_acc": 0.945,
+        "cross_hemisphere_bound_acc": 0.231
+      },
+      {
+        "w_bridge": 0.25,
+        "isolation_ratio": 73.2,
+        "local_hemisphere_acc": 0.779,
+        "cross_hemisphere_bound_acc": 0.182
+      },
+      {
+        "w_bridge": 0.15,
+        "isolation_ratio": 121.2,
+        "local_hemisphere_acc": 0.717,
+        "cross_hemisphere_bound_acc": 0.164
+      },
+      {
+        "w_bridge": 0.08,
+        "isolation_ratio": 226.2,
+        "local_hemisphere_acc": 0.706,
+        "cross_hemisphere_bound_acc": 0.167
+      },
+      {
+        "w_bridge": 0.03,
+        "isolation_ratio": 601.2,
+        "local_hemisphere_acc": 0.695,
+        "cross_hemisphere_bound_acc": 0.148
+      },
+      {
+        "w_bridge": 0.0,
+        "isolation_ratio": "Inf",
+        "local_hemisphere_acc": 0.651,
+        "cross_hemisphere_bound_acc": 0.118
+      }
+    ]
+  },
+  "elapsed_sec": 81.8
+}

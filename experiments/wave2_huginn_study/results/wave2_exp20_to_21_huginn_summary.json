@@ -1,0 +1,86 @@
+{
+  "model": "tomg-group-umd/huginn-0125",
+  "elapsed_sec": 45.4,
+  "exp20_and_21_k_sweep": [
+    {
+      "K": 1,
+      "accuracy": 0.2667,
+      "correct": 16,
+      "total": 60,
+      "mean_surf_ent": 1.4995,
+      "mean_rec_dir": 0.0,
+      "mean_late_drift": 0.0,
+      "error_auroc": {
+        "pred_nll": 0.6051,
+        "surf_ent": 0.5994,
+        "rec_dir": 0.5,
+        "neg_rec_dir": 0.5,
+        "late_drift": 0.5
+      }
+    },
+    {
+      "K": 4,
+      "accuracy": 0.2667,
+      "correct": 16,
+      "total": 60,
+      "mean_surf_ent": 2.093,
+      "mean_rec_dir": 0.6896,
+      "mean_late_drift": 0.75867,
+      "error_auroc": {
+        "pred_nll": 0.5724,
+        "surf_ent": 0.5256,
+        "rec_dir": 0.4332,
+        "neg_rec_dir": 0.5668,
+        "late_drift": 0.5241
+      }
+    },
+    {
+      "K": 8,
+      "accuracy": 0.2833,
+      "correct": 17,
+      "total": 60,
+      "mean_surf_ent": 2.1276,
+      "mean_rec_dir": 0.45098,
+      "mean_late_drift": 0.36897,
+      "error_auroc": {
+        "pred_nll": 0.5431,
+        "surf_ent": 0.5253,
+        "rec_dir": 0.3338,
+        "neg_rec_dir": 0.6662,
+        "late_drift": 0.3912
+      }
+    },
+    {
+      "K": 16,
+      "accuracy": 0.2833,
+      "correct": 17,
+      "total": 60,
+      "mean_surf_ent": 2.1703,
+      "mean_rec_dir": 0.23192,
+      "mean_late_drift": 0.12908,
+      "error_auroc": {
+        "pred_nll": 0.5513,
+        "surf_ent": 0.4309,
+        "rec_dir": 0.42,
+        "neg_rec_dir": 0.58,
+        "late_drift": 0.5185
+      }
+    },
+    {
+      "K": 32,
+      "accuracy": 0.3,
+      "correct": 18,
+      "total": 60,
+      "mean_surf_ent": 2.1644,
+      "mean_rec_dir": 0.1134,
+      "mean_late_drift": 0.0262,
+      "error_auroc": {
+        "pred_nll": 0.5251,
+        "surf_ent": 0.5093,
+        "rec_dir": 0.381,
+        "neg_rec_dir": 0.619,
+        "late_drift": 0.4749
+      }
+    }
+  ]
+}
