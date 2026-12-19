@@ -1,0 +1,75 @@
+{
+  "model": "Qwen/Qwen2.5-7B-Instruct",
+  "total_items": 120,
+  "pass1_accuracy": 0.6833,
+  "pass1_errors": 38,
+  "total_recovered": 26,
+  "recovery_rate": 0.6842,
+  "full_closed_loop_accuracy": 0.9,
+  "by_category_recovery": {
+    "fission_binary": {
+      "pass1_errors": 5,
+      "recovered": 4,
+      "recovery_rate": 0.8
+    },
+    "gauge_phase_single": {
+      "pass1_errors": 23,
+      "recovered": 12,
+      "recovery_rate": 0.5217
+    },
+    "holonomy_exact": {
+      "pass1_errors": 10,
+      "recovered": 10,
+      "recovery_rate": 1.0
+    },
+    "topology_flatness": {
+      "pass1_errors": 0,
+      "recovered": 0,
+      "recovery_rate": 1.0
+    }
+  },
+  "pareto_accuracy_vs_budget": [
+    {
+      "budget_pct": 0,
+      "gated_items": 0,
+      "random_gating_acc": 0.6833,
+      "surface_nll_gating_acc": 0.6833,
+      "internal_tension_gating_acc": 0.6833
+    },
+    {
+      "budget_pct": 15,
+      "gated_items": 18,
+      "random_gating_acc": 0.7158,
+      "surface_nll_gating_acc": 0.725,
+      "internal_tension_gating_acc": 0.7417
+    },
+    {
+      "budget_pct": 30,
+      "gated_items": 36,
+      "random_gating_acc": 0.7485,
+      "surface_nll_gating_acc": 0.7833,
+      "internal_tension_gating_acc": 0.8083
+    },
+    {
+      "budget_pct": 50,
+      "gated_items": 60,
+      "random_gating_acc": 0.79,
+      "surface_nll_gating_acc": 0.8167,
+      "internal_tension_gating_acc": 0.85
+    },
+    {
+      "budget_pct": 100,
+      "gated_items": 120,
+      "random_gating_acc": 0.9,
+      "surface_nll_gating_acc": 0.9,
+      "internal_tension_gating_acc": 0.9
+    }
+  ],
+  "graph_stats": {
+    "Axiom": 4,
+    "VerifiedTheorem": 108,
+    "FalsifiedDeadEnd": 38,
+    "OpenAnomaly": 12,
+    "edges": 184
+  }
+}

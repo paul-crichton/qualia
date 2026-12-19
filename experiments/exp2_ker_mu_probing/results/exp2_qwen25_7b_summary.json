@@ -1,0 +1,98 @@
+{
+  "model": "Qwen/Qwen2.5-7B-Instruct",
+  "elapsed_sec": 113.1,
+  "part_a_ker_mu_scaling": {
+    "target_layer": 20,
+    "d_eff": 256,
+    "top_d_eff_var_ratio": 0.9413,
+    "scaling": [
+      {
+        "k": 4,
+        "frac_of_global": 0.0156,
+        "pca_ker_mu": 0.776,
+        "pca_agency": 0.8076,
+        "rand_ker_mu": 0.9814,
+        "rand_agency": 0.8081
+      },
+      {
+        "k": 8,
+        "frac_of_global": 0.0312,
+        "pca_ker_mu": 0.6556,
+        "pca_agency": 0.8165,
+        "rand_ker_mu": 0.8953,
+        "rand_agency": 0.83
+      },
+      {
+        "k": 16,
+        "frac_of_global": 0.0625,
+        "pca_ker_mu": 0.5067,
+        "pca_agency": 0.7931,
+        "rand_ker_mu": 0.8098,
+        "rand_agency": 0.8239
+      },
+      {
+        "k": 32,
+        "frac_of_global": 0.125,
+        "pca_ker_mu": 0.3784,
+        "pca_agency": 0.7712,
+        "rand_ker_mu": 0.6432,
+        "rand_agency": 0.8164
+      },
+      {
+        "k": 64,
+        "frac_of_global": 0.25,
+        "pca_ker_mu": 0.2499,
+        "pca_agency": 0.7421,
+        "rand_ker_mu": 0.4458,
+        "rand_agency": 0.8095
+      },
+      {
+        "k": 128,
+        "frac_of_global": 0.5,
+        "pca_ker_mu": 0.1233,
+        "pca_agency": 0.7296,
+        "rand_ker_mu": 0.2325,
+        "rand_agency": 0.7954
+      },
+      {
+        "k": 256,
+        "frac_of_global": 1.0,
+        "pca_ker_mu": 0.0,
+        "pca_agency": 0.7708,
+        "rand_ker_mu": 0.0,
+        "rand_agency": 0.7708
+      }
+    ]
+  },
+  "part_b_concept_injection_control": {
+    "inject_layer": 18,
+    "read_layer": 24,
+    "inject_scale": 12.0,
+    "mean_residual_norm": 87.74,
+    "relative_inject_pct": 13.68,
+    "scalar_norm_baseline": {
+      "detect_any_auroc": 0.513,
+      "concept_vs_random_auroc": 0.6671
+    },
+    "bottleneck_probes": [
+      {
+        "k": 4,
+        "detect_any_auroc": 0.2092,
+        "concept_vs_random_auroc": 0.3312,
+        "concept_4way_acc": 0.0208
+      },
+      {
+        "k": 16,
+        "detect_any_auroc": 0.1107,
+        "concept_vs_random_auroc": 1.0,
+        "concept_4way_acc": 0.0208
+      },
+      {
+        "k": 64,
+        "detect_any_auroc": 0.454,
+        "concept_vs_random_auroc": 1.0,
+        "concept_4way_acc": 0.3542
+      }
+    ]
+  }
+}
