@@ -1,0 +1,156 @@
+{
+  "exp67_matrixexp_1024x": {
+    "horizons": [
+      8,
+      64,
+      128,
+      256,
+      512,
+      1024,
+      2048,
+      4096,
+      8192
+    ],
+    "models": [
+      {
+        "name": "SheafLM-v4.5 MatrixExp-SO(12) (120-State Non-Solvable S5)",
+        "n_params": 8893,
+        "rms_path_spread": 0.000108,
+        "orth_err": 4.54e-06,
+        "acc_by_N": {
+          "8": 1.0,
+          "64": 1.0,
+          "128": 1.0,
+          "256": 1.0,
+          "512": 1.0,
+          "1024": 1.0,
+          "2048": 1.0,
+          "4096": 1.0,
+          "8192": 1.0
+        }
+      },
+      {
+        "name": "SheafLM-v4.5 Cayley+DetachedPolish (Dual-Reg D4xD4 + 20% NOOP)",
+        "n_params": 27511,
+        "rms_path_spread": 0.108878,
+        "acc_by_N": {
+          "8": 1.0,
+          "64": 0.9925,
+          "128": 0.87,
+          "256": 0.835,
+          "512": 0.7075,
+          "1024": 0.415,
+          "2048": 0.3,
+          "4096": 0.1812,
+          "8192": 0.15
+        }
+      }
+    ]
+  },
+  "exp68_qwen7b_english_3d": {
+    "task": "Plain-English 3D Spatial Navigation (24 SO(3) orientations + 30% English distractor sentences)",
+    "zero_shot_qwen7b_6step_6face": 0.2,
+    "contractive_gru_adapter": {
+      "n_params": 263128,
+      "seen_acc_by_N": {
+        "8": 0.8833,
+        "32": 0.1433,
+        "64": 0.0633,
+        "256": 0.07
+      },
+      "unseen_paraphrase_acc_by_N": {
+        "8": 0.2667,
+        "32": 0.09,
+        "64": 0.07,
+        "256": 0.0767
+      }
+    },
+    "qwen7b_exact_so6_sidefiber": {
+      "n_params": 239099,
+      "pct_of_7b": 0.00315,
+      "rms_path_spread": 0.478051,
+      "seen_acc_by_N": {
+        "8": 0.99,
+        "32": 0.7267,
+        "64": 0.4833,
+        "256": 0.15,
+        "1024": 0.0312,
+        "4096": 0.0156
+      },
+      "unseen_paraphrase_acc_by_N": {
+        "8": 0.0533,
+        "32": 0.03,
+        "64": 0.0133,
+        "256": 0.0467,
+        "1024": 0.0312,
+        "4096": 0.0625
+      }
+    }
+  },
+  "elapsed_sec": 440.6,
+  "elapsed_sec_fix": 295.7,
+  "exp68d_qwen7b_l14_english_3d": {
+    "l14_paraphrase_centroid_match": 0.4286,
+    "contractive_gru_l14": {
+      "seen_acc_by_N": {
+        "8": 0.8167,
+        "32": 0.25,
+        "64": 0.1867,
+        "256": 0.1667
+      },
+      "unseen_paraphrase_acc_by_N": {
+        "8": 0.0867,
+        "32": 0.0833,
+        "64": 0.0767,
+        "256": 0.0733
+      }
+    },
+    "qwen7b_l14_cayley_so6": {
+      "n_params": 239099,
+      "pct_of_7b": 0.00315,
+      "rms_path_spread": 0.539791,
+      "seen_acc_by_N": {
+        "8": 0.8633,
+        "32": 0.53,
+        "64": 0.35,
+        "256": 0.0967,
+        "1024": 0.0234,
+        "4096": 0.0156
+      },
+      "unseen_paraphrase_acc_by_N": {
+        "8": 0.0333,
+        "32": 0.0567,
+        "64": 0.05,
+        "256": 0.0333,
+        "1024": 0.0625,
+        "4096": 0.0469
+      }
+    },
+    "elapsed_sec": 90.6
+  },
+  "exp68e_qwen7b_so6_coprocessor": {
+    "qwen_zero_shot_router_seen": 0.9167,
+    "qwen_zero_shot_router_unseen": 1.0,
+    "coprocessor_params": 2540,
+    "coprocessor_rms_spread": 0.002799,
+    "seen_acc_by_N": {
+      "8": 0.5867,
+      "32": 0.16,
+      "64": 0.0933,
+      "256": 0.0633,
+      "1024": 0.04,
+      "4096": 0.075,
+      "8192": 0.075
+    },
+    "unseen_paraphrase_acc_by_N": {
+      "8": 1.0,
+      "32": 1.0,
+      "64": 1.0,
+      "256": 1.0,
+      "1024": 1.0,
+      "4096": 1.0,
+      "8192": 1.0
+    },
+    "elapsed_sec": 89.3
+  }
+}

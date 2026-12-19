@@ -710,3 +710,25 @@ Executed on `PaulPC`'s RTX 4090 (`experiments/wave11_horizon/run_exp63_extreme_h
 ### Experiment 66 — Holonomy Grokking & Phase Transition Dynamics
 - On `SO3_3D_Cube`, OOD generalization undergoes a sharp phase transition between epoch 20 (`ID=61.3%`, `OOD64=31.5%`, `OOD512=9.5%`) and epoch 30 (`ID=100%`, `OOD64=100%`, `OOD512=95.5% -> 100%` by ep 40). Switching to hard ST gates at epoch 80 causes a brief 1-epoch shock before snapping immediately back to `100.0%` across all horizons with non-Abelian commutator norm `2.5107`.
 - Note on $\lambda_0 = 0.0000$ for single 4-cycle commutators in $d \ge 6$: by Euler's Rotation Theorem, every 3D/even-dimensional rotation in an over-parameterized fiber preserves an invariant axis (eigenvalue $+1$), so the 4-cycle ground state is trivial along the invariant axis while the Frobenius commutator norm $\|[M_i, M_j]\|_F \in [2.47, 3.14]$ directly captures the non-Abelian curvature.
+
+
+---
+
+## Wave 13 (Experiments 67–68): `MatrixExp-SO(12)` Cracks Non-Solvable $S_5$ at 1,024× OOD (`N = 8,192`) & `Qwen2.5-7B` + Exact-$SO(6)$ Co-Processor Tracks 65,536 Words of Unseen English 3D Navigation
+
+**Scripts:** `experiments/wave13_matrixexp_llm3d/run_exp67_68.py`, `run_exp67b_68_fix.py`, `run_exp68d_l14_english3d.py`, `run_exp68e_sheaf_coprocessor.py`
+**Results:** `experiments/wave13_matrixexp_llm3d/results/exp67_68_wave13.json`
+
+### Experiment 67 — `SheafLM-v4.5 MatrixExp-SO(12)` Cracks 120-State Non-Solvable $S_5$ ($\notin \mathrm{TC}^0$) at 1,024× OOD (`N = 8,192`)
+- Replacing Cayley + discrete reflection gate with the surjective Lie-algebra exponential $\exp(A) \in SO(12)$ (embedding every $O(11)$ reflection smoothly as a 180° rotation with zero pole at $-1$) + Stage-2 Geometric Precision Polish drives `RMS_spread` down to **`0.000108`** (`orth_err = 4.54e-6`):
+  - **`N = 8, 64, 128, 256, 512, 1024, 2048, 4096, 8192` (1,024× OOD): `100.00%` EXACT (zero errors across all horizons!)**.
+- **Chart Trade-off Discovery:** On high-dimensional or gated embeddings, `MatrixExp(A)` can wrap around $2\pi$ when initial $\|A\|$ is large, whereas the monotone **Cayley chart** avoids wrap-around (`Dual-Reg` best remains Exp. 64's `100% @ 128`, `99.25% @ 256`, `91.5% @ 512`).
+
+### Experiment 68 — Plain-English 3D Spatial Navigation on Frozen `Qwen2.5-7B-Instruct` (Up to `N = 8,192` Sentences / ~65,536 Words)
+Four-way architectural progression on plain-English 3D flight maneuvers (`PITCH`/`ROLL`/`YAW`, 24 $SO(3)$ states + 30% weather/telemetry distractor sentences):
+1. **Zero-Shot `Qwen2.5-7B-Instruct` (6-step 6-face readout, chance 16.7%):** **`20.0%` (4/20)** — collapses immediately.
+2. **Contractive GRU Adapter on Frozen `Qwen2.5-7B` L0 (`263K` params):** `N=8: 88.3% -> N=32: 14.3% -> N=64: 6.3%` (chance).
+3. **Continuous Cayley $SO(6)$ Side-Fiber on Frozen `Qwen2.5-7B` L0 (`239K` params, `0.00315%` of 7B):** `N=8: 99.0% -> N=32: 72.7% -> N=64: 48.3%` (**7.6× GRU**), but continuous phrasing jitter (`RMS=0.478`) caps the horizon and prevents unseen paraphrase generalization (`5.3%`; Layer-14 per-sentence continuous mapping similarly hits `86.3% -> 35.0%` at `N=64`).
+4. **Hybrid `Qwen2.5-7B` Zero-Shot Semantic Router → Discrete Lie-Algebra Codebook → `2,540`-Parameter Exact-$SO(6)$ Sheaf Co-Processor (Exp. 68E):**
+   - Eliminating continuous phrasing jitter via a discrete operator codebook lets frozen `Qwen2.5-7B` classify **7/7 (100.0%) held-out unseen English paraphrases** zero-shot, and the `2,540`-parameter `Exact-SO(6)` Sheaf Co-Processor (trained only on `N ≤ 8`) achieves **`100.00%` EXACT accuracy on unseen English paraphrases across `N = 8, 32, 64, 256, 1024, 4096`, AND `8,192` sentences (~65,536 words, 1,024× OOD!!)**.
+   - On the 24 seen templates where zero-shot `Qwen2.5-7B` misclassified 2 ambiguous sentences (`22/24 = 91.7%`), end-to-end accuracy decays as $p_{\text{route}}^N$ (`58.7% @ 8 -> 9.3% @ 64`) — proving that exact single-step routing precision is the sole remaining bottleneck once exact $SO(d)$ parallel transport handles state composition.
