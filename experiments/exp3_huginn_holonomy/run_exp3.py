@@ -310,7 +310,7 @@ def run_huginn(prompts: List[Dict[str, str]], num_steps: int, hf_home: str) -> L
             print(
                 f"  [Huginn {idx+1:>2}/{len(prompts)}] {item['id']:<14} ({item['group']:<9}) | "
                 f"K={metrics.get('K')} | R2={metrics.get('mean_r2',0):.3f} | "
-                f"NonU={metrics.get('mean_non_unitarity',0):.3f} | λ0={metrics.get('lambda0',0):.4f} | "
+                f"NonU={metrics.get('mean_non_unitarity',0):.3f} | lam0={metrics.get('lambda0',0):.4f} | "
                 f"C={metrics.get('curvature',0):.3f} | decay={metrics.get('orbit_decay_ratio',0):.3f} | "
                 f"3-gate={'PASS' if metrics.get('passes_all_3_gates') else 'FAIL'}"
             )
@@ -359,7 +359,7 @@ def run_qwen_ff_control(prompts: List[Dict[str, str]]) -> List[Dict[str, Any]]:
         print(
             f"  [QwenFF {idx+1:>2}/{len(prompts)}] {item['id']:<14} ({item['group']:<9}) | "
             f"L={metrics.get('K')} | R2={metrics.get('mean_r2',0):.3f} | "
-            f"NonU={metrics.get('mean_non_unitarity',0):.3f} | λ0={metrics.get('lambda0',0):.4f} | "
+            f"NonU={metrics.get('mean_non_unitarity',0):.3f} | lam0={metrics.get('lambda0',0):.4f} | "
             f"C={metrics.get('curvature',0):.3f} | decay={metrics.get('orbit_decay_ratio',0):.3f} | "
             f"3-gate={'PASS' if metrics.get('passes_all_3_gates') else 'FAIL'}"
         )
