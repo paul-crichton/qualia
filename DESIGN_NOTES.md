@@ -665,3 +665,18 @@ Executed on `PaulPC`'s RTX 4090 (`experiments/wave10_finale62/run_exp59_to_62.py
   - **`SheafLM-v3 (Dual-Fiber, 248K)`**: **`ID(8)=100.0% | OOD(16)=100.0% | OOD(32)=100.0% | OOD(64)=100.0%`**!!
 - **Exp. 61 (Neural Anesthesia & Reversible Decoherence Curve):** Long-range phase decoherence ($\gamma: 0 \to 1$) collapses Global Binding `100.0% -> 11.9%` and effective holonomy $\lambda_0$ `0.5858 -> 0.0103` while preserving `100.0%` Local Sensory accuracy, then recovers reversibly to `100.0%` (`lam0 = 0.5858`) on washout.
 - **Exp. 62 (Multi-Agent Mind Meld on `Qwen2.5-7B`):** Norm-preserving $SO(D)$ geodesic fusion (SLERP) of two contrasting personas ($30.05^\circ$ apart at Layer 14) eliminates additive norm shrinkage (`1.000` vs `0.966`) and lowers downstream `resDir` (`0.2469` vs `0.2516`) across every interior blend $\alpha \in \{0.25, 0.50, 0.75\}$.
+
+
+---
+
+## Wave 11 Extreme Horizon Stress Test (Experiment 63: Up to 512× OOD, $N = 4{,}096$)
+
+Executed on `PaulPC`'s RTX 4090 (`experiments/wave11_horizon/run_exp63_extreme_horizon.py`; results saved to `experiments/wave11_horizon/results/exp63_extreme_horizon_4096.json`):
+
+| Model (Trained on $N \le 8$) | `8 (1×)` | `64 (8×)` | `128 (16×)` | `256 (32×)` | `512 (64×)` | `1024 (128×)` | `2048 (256×)` | `4096 (512×)` |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| `SheafLM-v3` (Dual-Reg $D_4 \times D_4$) | `100.0%` | **`100.0%`** | `75.25%` | `8.50%` | `17.00%` | `17.75%` | `13.13%` | `19.38%` |
+| **`SheafLM-v2` (40% Noisy $D_4$)** | `100.0%` | `99.75%` | **`99.75%`** | **`98.50%`** | **`92.00%`** | `24.50%` | `15.62%` | `10.62%` |
+| **`Unitary-Trf` (120-State $S_5$)** | `100.0%` | `99.25%` | **`96.75%`** | **`87.75%`** | **`49.25%`** | `8.50%` | `1.87%` | `1.87%` |
+
+- **Physical Diagnosis of the Fall-Off:** Soft-sigmoid reflection blending `(1 - g_r) U + g_r (H U)` introduces tiny sub-unitary singular values `~0.996` when $g_r \notin \{0, 1\}$, plus tiny `~0.002`-radian learned generator errors that accumulate linearly over $N \approx 512\text{--}1{,}024$ steps. Hard-thresholding $g_r \in \{0, 1\}$ (straight-through) is the direct path to pushing the coherence horizon past `1,000×`!
