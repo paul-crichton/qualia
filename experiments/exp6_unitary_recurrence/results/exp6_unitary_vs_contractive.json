@@ -1,0 +1,33 @@
+{
+  "device": "cuda",
+  "contractive_baseline": {
+    "model": "Contractive-MLP (Huginn)",
+    "params": 1896,
+    "train_sec": 21.7,
+    "acc_len_8": 0.13,
+    "acc_len_16": 0.136,
+    "acc_len_32": 0.14,
+    "mean_r2": 0.3485,
+    "mean_non_unitarity": 0.3699,
+    "mean_lambda0": 0.00241,
+    "mean_curvature": 2.0135,
+    "mean_orbit_decay": 0.5884,
+    "pass_3_gates_count": 0,
+    "pass_3_gates_rate": 0.0
+  },
+  "unitary_cayley_sheafmind": {
+    "model": "Unitary-Cayley (SheafMind)",
+    "params": 2200,
+    "train_sec": 14.7,
+    "acc_len_8": 0.814,
+    "acc_len_16": 0.024,
+    "acc_len_32": 0.002,
+    "mean_r2": 0.1095,
+    "mean_non_unitarity": 0.087,
+    "mean_lambda0": 0.00107,
+    "mean_curvature": 2.3691,
+    "mean_orbit_decay": 1.0084,
+    "pass_3_gates_count": 0,
+    "pass_3_gates_rate": 0.0
+  }
+}

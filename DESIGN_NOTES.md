@@ -249,3 +249,27 @@ Ran [run_exp4.py](file:///Users/paulcrichton/Qualia/experiments/exp4_epistemic_g
 | `100%` (`120` items) | `90.0%` | `90.0%` | `90.0%` | `—` |
 
 **Conclusion:** Internal activation-space tension gating (`K_meta`) strictly dominates both random gating and surface NLL confidence gating at every intermediate compute budget—capturing **77% of the total possible closed-loop accuracy gain (`68.3% -> 85.0%`) while only verifying 50% of generations**.
+
+---
+
+## 2026-12-18 — Experiment 5 & Experiment 6 Capstone Results (RTX 4090)
+
+### Experiment 5: Epistemic Calibration LoRA (`Qwen/Qwen2.5-7B-Instruct`, `peft` `r=8`, `0.066%` trainable params, 2 epochs = `123.6s`)
+Evaluated on a strictly held-out 60-item split (15/category) of `sheaf_gauge_calibrated_v1.jsonl` (trained on 180 synthetic axiom-grounded examples with a disjoint seed):
+
+| Metric | Before LoRA (Base `Qwen2.5-7B`) | **After Calibration LoRA** | Delta |
+| --- | --- | --- | --- |
+| **Overall Accuracy** | `55.0%` (`33/60`) | **`83.3%`** (`50/60`) | **`+28.3%`** |
+| — `gauge_phase_single` | `13.3%` | **`93.3%`** | **`+80.0%`** |
+| — `holonomy_exact` | `46.7%` | **`86.7%`** | **`+40.0%`** |
+| — `topology_flatness` | `80.0%` | **`100.0%`** | **`+20.0%`** |
+| — `fission_binary` | `80.0%` | `53.3%` | `-26.7%` (terse 2-line template hurt float division) |
+| **Brier Score** ($\downarrow$) | `0.4205` | **`0.1500`** | **`-64.3%` reduction** |
+| **Expected Calibration Error (ECE)** ($\downarrow$) | `0.4123` | **`0.1192`** | **`-71.1%` reduction** |
+
+### Experiment 6: Contractive MLP vs. Unitary Cayley Recurrent-Depth Prototype (`d=16`, 120 epochs, cyclic $U(1)$ mod-8 phase accumulation)
+
+| Model | Params | ID Acc ($N=8$) | OOD ($N=16$) | Non-Unitarity | Orbit Decay | Verdict |
+| --- | --- | --- | --- | --- | --- | --- |
+| **Contractive-MLP (Huginn-style)** | `1,896` | `13.0%` (chance `12.5%`) | `13.6%` | `0.370` | `0.588` | Fails to learn cyclic gauge transport |
+| **Unitary-Cayley (SheafMind)** | `2,200` | **`81.4%`** | `2.4%` | **`0.087`** | **`1.008`** | **6.3× higher ID acc**, strict norm preservation (zero contractive collapse); non-Abelian $SO(16)$ generators overfit $N=8$ length without an Abelian commuting constraint |

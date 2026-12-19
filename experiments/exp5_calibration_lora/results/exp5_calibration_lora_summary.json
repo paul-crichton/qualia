@@ -1,0 +1,40 @@
+{
+  "model": "Qwen/Qwen2.5-7B-Instruct",
+  "lora_r": 8,
+  "train_examples": 180,
+  "epochs": 2,
+  "elapsed_sec": 646.3,
+  "before_lora": {
+    "accuracy": 0.55,
+    "correct": 33,
+    "total": 60,
+    "mean_confidence": 0.9623,
+    "brier_score": 0.4205,
+    "ece": 0.4123,
+    "by_category_accuracy": {
+      "fission_binary": 0.8,
+      "gauge_phase_single": 0.1333,
+      "holonomy_exact": 0.4667,
+      "topology_flatness": 0.8
+    }
+  },
+  "after_lora": {
+    "accuracy": 0.8333,
+    "correct": 50,
+    "total": 60,
+    "mean_confidence": 0.9525,
+    "brier_score": 0.15,
+    "ece": 0.1192,
+    "by_category_accuracy": {
+      "fission_binary": 0.5333,
+      "gauge_phase_single": 0.9333,
+      "holonomy_exact": 0.8667,
+      "topology_flatness": 1.0
+    }
+  },
+  "deltas": {
+    "accuracy_delta": 0.2833,
+    "brier_delta": -0.2705,
+    "ece_delta": -0.2931
+  }
+}
