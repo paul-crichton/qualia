@@ -347,7 +347,7 @@ def run_exp48_close_strange_loop(model, tokenizer) -> Dict[str, Any]:
         h = out[0] if isinstance(out, tuple) else out
         captured_h[23] = h[0, inj_pos[0], :].detach().float()
 
-    def hook_l24_alarm(_m, _i, out):
+    def hook_l27_alarm(_m, _i, out):
         if not strange_loop_on[0]:
             return out
         # Compute live geometric kink kappa_22 right inside the forward pass!
@@ -358,16 +358,16 @@ def run_exp48_close_strange_loop(model, tokenizer) -> Dict[str, Any]:
         if kappa > kink_threshold[0]:
             is_tup = isinstance(out, tuple)
             h = out[0].clone() if is_tup else out.clone()
-            # Modulate ONLY the last token with the 1D YES-NO alarm vector (proportional to excess kink)
-            gain = 32.0
-            h[:, -1, :] = h[:, -1, :] + (gain * alarm_dir).to(h.dtype)
+            # Scale 1D YES-NO alarm vector relative to final-layer residual norm so RMSNorm preserves the logit shift!
+            h_norm = float(h[0, -1, :].float().norm().item())
+            h[:, -1, :] = h[:, -1, :] + (0.65 * h_norm * alarm_dir).to(h.dtype)
             return (h,) + out[1:] if is_tup else h
         return out
 
     h21_hd = model.model.layers[21].register_forward_hook(hook_l21)
     h22_hd = model.model.layers[22].register_forward_hook(hook_l22)
     h23_hd = model.model.layers[23].register_forward_hook(hook_l23)
-    h24_hd = model.model.layers[24].register_forward_hook(hook_l24_alarm)
+    h24_hd = model.model.layers[27].register_forward_hook(hook_l27_alarm)
 
     try:
         # Calibrate clean kappa distribution on NEUTRAL_PROMPTS[:6] (completely unsupervised, clean only!)
