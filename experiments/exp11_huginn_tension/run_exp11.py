@@ -98,31 +98,32 @@ def main() -> None:
             step_norms = (H[1:] - H[:-1]).norm(dim=-1) / (H[:-1].norm(dim=-1) + 1e-9)
             late_drift = float(step_norms[-4:].mean().item())
 
-            # 2. Generate short JSON answer
+            # 2. Clean manual greedy decode (use_cache=False) for transformers 5.x compat with Huginn
             handle.remove()
+            cur_ids = inp["input_ids"]
+            nll_list = []
             with torch.no_grad():
-                gen_ids = model.generate(
-                    **inp,
-                    max_new_tokens=64,
-                    do_sample=False,
-                    pad_token_id=tokenizer.eos_token_id,
-                )
+                for _ in range(36):
+                    step_out = model(input_ids=cur_ids, num_steps=args.num_steps, use_cache=False)
+                    next_logits = step_out.logits[0, -1, :].float()
+                    lp = F.log_softmax(next_logits, dim=-1)
+                    next_tok = int(next_logits.argmax().item())
+                    nll_list.append(float(-lp[next_tok].item()))
+                    cur_ids = torch.cat(
+                        [cur_ids, torch.tensor([[next_tok]], device="cuda", dtype=cur_ids.dtype)],
+                        dim=1,
+                    )
+                    if next_tok == tokenizer.eos_token_id:
+                        break
+                    decoded_so_far = tokenizer.decode(cur_ids[0, p_len:], skip_special_tokens=True)
+                    if "}" in decoded_so_far:
+                        break
             handle = target_hook.register_forward_hook(hook_fn)
 
-            gen_text = tokenizer.decode(gen_ids[0, p_len:], skip_special_tokens=True)
+            gen_text = tokenizer.decode(cur_ids[0, p_len:], skip_special_tokens=True)
             pred = extract_json_object(gen_text)
             ok, reason = grade_item(item, pred)
-
-            # Surface NLL on generated tokens
-            with torch.no_grad():
-                step_states.clear()
-                out_full = model(input_ids=gen_ids, num_steps=args.num_steps, use_cache=False)
-            if gen_ids.shape[1] > p_len + 1:
-                lp = F.log_softmax(out_full.logits[0, p_len - 1 : -1, :].float(), dim=-1)
-                tgt = gen_ids[0, p_len:]
-                mean_nll = float((-lp.gather(1, tgt.unsqueeze(1)).squeeze(1)).mean().item())
-            else:
-                mean_nll = first_ent
+            mean_nll = float(np.mean(nll_list)) if nll_list else first_ent
 
             records.append({
                 "id": item["id"],
