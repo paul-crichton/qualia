@@ -118,7 +118,11 @@ def run_exp33_and_34(model, tokenizer) -> Tuple[Dict[str, Any], Dict[str, Any]]:
 
     records = []
     for idx, item in enumerate(items):
-        prompt = build_prompt(tokenizer, item)
+        prompt = tokenizer.apply_chat_template(
+            [{"role": "user", "content": build_prompt(item)}],
+            tokenize=False,
+            add_generation_prompt=True,
+        )
         inp = tokenizer(prompt, return_tensors="pt").to("cuda")
         p_len = inp["input_ids"].shape[1]
 
@@ -148,7 +152,11 @@ def run_exp33_and_34(model, tokenizer) -> Tuple[Dict[str, Any], Dict[str, Any]]:
         # Stage 2 Axiom Critic reroute pass
         item_critic = dict(item)
         item_critic["prompt"] = item["prompt"] + AXIOM_CRITIC_HINT
-        prompt2 = build_prompt(tokenizer, item_critic)
+        prompt2 = tokenizer.apply_chat_template(
+            [{"role": "user", "content": build_prompt(item_critic)}],
+            tokenize=False,
+            add_generation_prompt=True,
+        )
         inp2 = tokenizer(prompt2, return_tensors="pt").to("cuda")
         p_len2 = inp2["input_ids"].shape[1]
         gen2 = model.generate(

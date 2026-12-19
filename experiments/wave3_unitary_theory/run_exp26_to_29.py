@@ -215,17 +215,15 @@ class ContinuousSU3GaugeNet(nn.Module):
     def __init__(self):
         super().__init__()
         self.register_buffer("gm", torch.tensor(GELL_MANN_NP, dtype=torch.complex64))
-        # Learnable 8x8 mixing matrix in the Lie algebra + learnable bias
-        self.mix = nn.Linear(8, 8)
-        self.scale = nn.Parameter(torch.tensor(0.5))
-        # Readout from gauge-invariant Re Tr(W) and Im Tr(W)
+        # Learnable 8x8 linear map (bias=False, small init to avoid periodic wrap-around local minima)
+        self.mix = nn.Linear(8, 8, bias=False)
+        nn.init.normal_(self.mix.weight, mean=0.0, std=0.08)
         self.head = nn.Linear(2, 1)
 
     def forward(self, x: torch.Tensor) -> torch.Tensor:
         B, T, _ = x.shape
-        c = self.mix(x) * self.scale  # [B, T, 8]
+        c = self.mix(x)  # [B, T, 8]
         H = 1j * torch.einsum("bta,aij->btij", c.to(torch.complex64), self.gm)
-        # Exact Cayley approximation or matrix_exp (use exact matrix_exp for SU(3) closure)
         U = torch.linalg.matrix_exp(H)
         W = torch.eye(3, dtype=torch.complex64, device=x.device).unsqueeze(0).expand(B, -1, -1).clone()
         for t in range(T):
@@ -269,18 +267,21 @@ def run_exp27(device: str) -> Dict[str, Any]:
     for name, cls in [("Contractive-MLP-SU3", ContinuousContractiveSU3Net), ("Continuous-SU3-Gauge", ContinuousSU3GaugeNet)]:
         torch.manual_seed(27)
         model = cls().to(device)
-        opt = torch.optim.AdamW(model.parameters(), lr=8e-3, weight_decay=1e-4)
+        lr = 2e-2 if "Gauge" in name else 5e-3
+        opt = torch.optim.AdamW(model.parameters(), lr=lr, weight_decay=1e-4)
+        sched = torch.optim.lr_scheduler.CosineAnnealingLR(opt, T_max=320)
         n_params = sum(p.numel() for p in model.parameters())
 
-        for epoch in range(280):
+        for epoch in range(320):
             perm = torch.randperm(len(x_tr), device=device)
-            for i in range(0, len(x_tr), 256):
-                idx = perm[i : i + 256]
+            for i in range(0, len(x_tr), 128):
+                idx = perm[i : i + 128]
                 pred = model(x_tr[idx])
                 loss = F.mse_loss(pred, y_tr[idx])
                 opt.zero_grad()
                 loss.backward()
                 opt.step()
+            sched.step()
 
         model.eval()
         with torch.no_grad():
@@ -367,8 +368,9 @@ class UnitaryTransportTransformer(nn.Module):
 
     def forward(self, x: torch.Tensor) -> torch.Tensor:
         B, T = x.shape
-        # No absolute positional embedding needed -> length-invariant!
-        ctx = self.attn(self.emb(x), mask=torch.triu(torch.ones(T, T, device=x.device, dtype=torch.bool), diagonal=1))
+        # Residual mix of local token embedding + causal attention (so model can preserve Markov group generators!)
+        e = self.emb(x)
+        ctx = e + 0.1 * self.attn(e, mask=torch.triu(torch.ones(T, T, device=x.device, dtype=torch.bool), diagonal=1))
         G = self.to_gen(ctx).view(B, T, self.d_fiber, self.d_fiber)
         A = 0.5 * (G - G.transpose(-1, -2))
         I = torch.eye(self.d_fiber, device=x.device, dtype=ctx.dtype).view(1, 1, self.d_fiber, self.d_fiber)
@@ -388,7 +390,7 @@ class UnitaryTransportTransformer(nn.Module):
 
 def run_exp28(device: str) -> Dict[str, Any]:
     print("\n=== EXP 28: Unitary-Residual Transformer vs. Standard Transformer on D_4 OOD ===")
-    x_tr, y_tr = make_d4_seq(4000, 8, seed=2801)
+    x_tr, y_tr = make_d4_seq(6000, 8, seed=2801)
     x_id, y_id = make_d4_seq(600, 8, seed=2802)
     x_16, y_16 = make_d4_seq(600, 16, seed=2803)
     x_32, y_32 = make_d4_seq(600, 32, seed=2804)
@@ -405,7 +407,8 @@ def run_exp28(device: str) -> Dict[str, Any]:
     for name, cls in [("Standard-LayerNorm-Transformer", StandardCausalTransformer), ("Unitary-Residual-Transformer", UnitaryTransportTransformer)]:
         torch.manual_seed(28)
         model = cls().to(device)
-        opt = torch.optim.AdamW(model.parameters(), lr=4e-3, weight_decay=1e-4)
+        opt = torch.optim.AdamW(model.parameters(), lr=2e-3, weight_decay=1e-4)
+        sched = torch.optim.lr_scheduler.CosineAnnealingLR(opt, T_max=220)
         n_params = sum(p.numel() for p in model.parameters())
 
         for epoch in range(220):
@@ -415,7 +418,9 @@ def run_exp28(device: str) -> Dict[str, Any]:
                 loss = F.cross_entropy(model(x_tr[idx]), y_tr[idx])
                 opt.zero_grad()
                 loss.backward()
+                torch.nn.utils.clip_grad_norm_(model.parameters(), 1.0)
                 opt.step()
+            sched.step()
 
         model.eval()
         accs = {}
@@ -496,16 +501,19 @@ def run_exp29(device: str) -> Dict[str, Any]:
     yR_te = tokR_te.sum(dim=1) % 8
     yJ_te = (yL_te + yR_te) % 8
 
-    # Phase 1: Train two COMPLETELY SEPARATE hemispheres (M_1 and M_2)
+    # Phase 1: Train two COMPLETELY SEPARATE hemispheres (M_1 and M_2) with mini-batches
     torch.manual_seed(29)
     base_net = TwoHemisphereFusionNet().to(device)
-    opt_pre = torch.optim.AdamW(base_net.parameters(), lr=1e-2)
-    for ep in range(180):
-        lL, lR = base_net.forward_separate(tokL_tr, tokR_tr)
-        loss = F.cross_entropy(lL, yL_tr) + F.cross_entropy(lR, yR_tr)
-        opt_pre.zero_grad()
-        loss.backward()
-        opt_pre.step()
+    opt_pre = torch.optim.AdamW(base_net.parameters(), lr=2e-2)
+    for ep in range(200):
+        perm = torch.randperm(n_tr, device=device)
+        for i in range(0, n_tr, 256):
+            idx = perm[i : i + 256]
+            lL, lR = base_net.forward_separate(tokL_tr[idx], tokR_tr[idx])
+            loss = F.cross_entropy(lL, yL_tr[idx]) + F.cross_entropy(lR, yR_tr[idx])
+            opt_pre.zero_grad()
+            loss.backward()
+            opt_pre.step()
     with torch.no_grad():
         lL, lR = base_net.forward_separate(tokL_te, tokR_te)
         pre_acc_L = float((lL.argmax(-1) == yL_te).float().mean().item())
@@ -521,23 +529,28 @@ def run_exp29(device: str) -> Dict[str, Any]:
         # Freeze internal hemisphere weights so ONLY the corpus callosum bridge + fused head adapt!
         for p in [net.ang_L, net.ang_R, net.h0_L, net.h0_R]:
             p.requires_grad_(False)
-        opt_f = torch.optim.AdamW([p for p in net.parameters() if p.requires_grad], lr=1.5e-2)
+        opt_f = torch.optim.AdamW([p for p in net.parameters() if p.requires_grad], lr=2e-2)
 
         steps_to_80 = None
         steps_to_95 = None
-        for step in range(1, 301):
-            logits = net.forward_fused(tokL_tr, tokR_tr, w_bridge=wb)
-            loss = F.cross_entropy(logits, yJ_tr)
-            opt_f.zero_grad()
-            loss.backward()
-            opt_f.step()
-            if step % 10 == 0:
-                with torch.no_grad():
-                    acc = float((net.forward_fused(tokL_te, tokR_te, w_bridge=wb).argmax(-1) == yJ_te).float().mean().item())
-                if steps_to_80 is None and acc >= 0.80:
-                    steps_to_80 = step
-                if steps_to_95 is None and acc >= 0.95:
-                    steps_to_95 = step
+        gstep = 0
+        for ep in range(80):
+            perm = torch.randperm(n_tr, device=device)
+            for i in range(0, n_tr, 256):
+                idx = perm[i : i + 256]
+                gstep += 1
+                logits = net.forward_fused(tokL_tr[idx], tokR_tr[idx], w_bridge=wb)
+                loss = F.cross_entropy(logits, yJ_tr[idx])
+                opt_f.zero_grad()
+                loss.backward()
+                opt_f.step()
+                if gstep % 10 == 0:
+                    with torch.no_grad():
+                        acc = float((net.forward_fused(tokL_te, tokR_te, w_bridge=wb).argmax(-1) == yJ_te).float().mean().item())
+                    if steps_to_80 is None and acc >= 0.80:
+                        steps_to_80 = gstep
+                    if steps_to_95 is None and acc >= 0.95:
+                        steps_to_95 = gstep
 
         with torch.no_grad():
             final_acc = float((net.forward_fused(tokL_te, tokR_te, w_bridge=wb).argmax(-1) == yJ_te).float().mean().item())
