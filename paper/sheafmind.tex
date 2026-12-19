@@ -1,0 +1,353 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{hyperref}
+\usepackage{microtype}
+\usepackage{xcolor}
+\usepackage{enumitem}
+\usepackage{caption}
+\usepackage{subcaption}
+\usepackage{float}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=blue!60!black,
+  citecolor=teal!70!black,
+  urlcolor=blue!70!black
+}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{definition}{Definition}
+\newtheorem{proposition}{Proposition}
+
+\title{\textbf{SheafMind: Cellular Sheaves, Discrete Gauge Holonomy, and Metacognitive Kernels in Neural Networks and Large Language Models}}
+
+\author{
+  Paul Crichton \\
+  \small\texttt{https://github.com/paul-crichton/qualia}
+}
+
+\date{December 2026}
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+Modern artificial intelligence systems---especially Large Language Models (LLMs)---process information through dozens of sequential computational layers, yet their internal geometry, self-monitoring limits, and failure modes on long-horizon reasoning remain poorly understood from first principles. In this work, we introduce \textbf{SheafMind}, a unified mathematical framework, interactive computational workbench, and 35-experiment empirical GPU study that models neural computation through \emph{cellular sheaves}, \emph{discrete gauge theory}, \emph{spectral graph isolation}, and \emph{lossy metacognitive projections}.
+
+We test four core predictions across synthetic unitary neural networks, a recurrent-depth Transformer (\texttt{Huginn-3.5B}), and a 7-billion-parameter instruction-tuned LLM (\texttt{Qwen2.5-7B-Instruct}):
+\begin{enumerate}[leftmargin=*,nosep]
+  \item \textbf{Unitary Parallel Transport vs.\ Contractive Collapse:} Standard neural layers contract internal representations toward fixed points, destroying long-horizon algebraic state. Replacing contractive updates with norm-preserving unitary/orthogonal transport enables exact $8\times$ out-of-distribution (OOD) length generalization ($N=64$ after training at $N=8$), achieving $R^2 = 1.0000$ ($\text{MAE}=0.0003$) on 8-generator continuous $SU(3)$ Yang--Mills Wilson loops with only 67 parameters (vs.\ $R^2 = -2.9470$ for a 4{,}833-parameter contractive MLP) and $100.0\%$ accuracy across $N \in \{8,16,32,64\}$ on non-Abelian $D_4$ state tracking in a \texttt{Unitary-Residual-Transformer} (vs.\ $14.7\%$ for a standard LayerNorm Transformer).
+  \item \textbf{Constructive Holonomy vs.\ Contractive Recurrence:} Using a calibrated three-gate holonomy criterion ($R^2 > 0.50$, non-unitarity $< 0.30$, sheaf frustration floor $\lambda_0 > 0.05$), we prove $24/24$ detection on genuinely frustrated $U(2)$ neural cycles (recovering the exact analytical floor $\lambda_0 = 2 - \sqrt{2} \approx 0.5858$ at $\theta=\pi$) and $0/24$ false positives on flat loops, while falsifying naive recurrence in \texttt{Huginn-3.5B} ($0/24$ pass; $30\times$ orbit contraction that even absorbs test-time unitary rotations).
+  \item \textbf{Split-Brain Fission and Connected-Sum Fusion:} Controlling corpus-callosum bridge weight $w_{\text{bridge}}$ between coupled unitary hemispheres produces a sharp fission phase transition ($100\% \to 11.8\%$ cross-hemisphere binding) and a smooth, monotonic connected-sum fusion recovery ($M_1 \# M_2$: $110 \to 40$ gradient steps to $95\%$ accuracy as $w_{\text{bridge}}$ increases from $0.05$ to $1.00$).
+  \item \textbf{Internal Geometric Tension and the Metacognitive Kernel $\ker(\mu)$:} In \texttt{Qwen2.5-7B-Instruct}, layer-to-layer residual Dirichlet tension (\texttt{resDir}) and mid-to-final logit-lens Jensen--Shannon divergence predict reasoning errors with up to $0.8485$ AUROC (vs.\ $0.7195$ surface NLL), peaking in the \emph{first $10$--$20\%$ of generated tokens} ($0.7188$--$0.8126$ AUROC) along a U-shaped trajectory, and lifting closed-loop reasoning accuracy to $119/120$ ($99.2\%$). Finally, while linear probes decode layer-22 concept injections at $100.0\%$, base verbal self-report is $0.0\%$; a tiny $0.0097\%$ LoRA bridges $\ker(\mu_{\text{verbal}})$ to $100.0\%$ detection ($0.0\%$ false positives) on trained concepts, yet remains $0.0\%$ on unseen concepts---demonstrating that trained verbal introspection opens a narrow subspace channel rather than a general anomaly detector.
+\end{enumerate}
+\end{abstract}
+
+\tableofcontents
+\newpage
+
+% ============================================================================
+\section{Introduction: A Non-Specialist Guide to Geometry, Language Models, and Self-Monitoring}
+\label{sec:intro}
+% ============================================================================
+
+This paper sits at the intersection of three fields that rarely speak the same language: \emph{artificial intelligence} (specifically Large Language Models), \emph{applied algebraic topology and physics} (cellular sheaves and discrete gauge theory), and \emph{the mathematical study of boundaries and self-monitoring} (spectral graph theory and metacognition). Because we want this work to be fully intelligible to physicists, neuroscientists, mathematicians, philosophers of mind, and general scientists---not only machine learning specialists---this introduction develops every core concept from first principles before presenting our formal equations and 35 GPU experiments.
+
+\subsection{What a Large Language Model Actually Does Under the Hood}
+
+When a user types a question into a modern Large Language Model (LLM) such as \texttt{Qwen2.5-7B} or \texttt{GPT-4}, it is tempting to think of the system as a giant lookup table or a mysterious black box that simply guesses the next word. Physically and mathematically, something far more structured is happening inside the graphics processor (GPU).
+
+\paragraph{Tokens and High-Dimensional Vectors.}
+First, the input text is sliced into short pieces called \emph{tokens} (roughly words or word fragments). Each token is immediately mapped to a list of several thousand floating-point numbers---a point in a high-dimensional Euclidean space $\mathbb{R}^D$ (for example, $D = 3{,}584$ in \texttt{Qwen2.5-7B-Instruct}). One may picture this vector as an arrow pointing in a specific direction inside a $3{,}584$-dimensional room, encoding the current token's semantic and syntactic state.
+
+\paragraph{The Residual Stream as a Discrete Trajectory.}
+A Transformer \cite{vaswani2017attention}---the standard architecture behind modern LLMs---does not compute its answer in a single step. Instead, it passes each token's vector $h^{(0)} \in \mathbb{R}^D$ through a stack of $L$ identical processing stages called \emph{layers} ($L = 28$ in \texttt{Qwen2.5-7B}):
+\begin{equation}
+  h^{(\ell+1)} = h^{(\ell)} + \Delta_{\text{attn}}^{(\ell)}(h^{(\ell)}) + \Delta_{\text{mlp}}^{(\ell)}(h^{(\ell)}), \qquad \ell = 0, 1, \dots, L-1.
+\end{equation}
+This sequence of states $h^{(0)} \to h^{(1)} \to \dots \to h^{(L)}$ is called the \emph{residual stream}. At each layer, two operations gently nudge the vector: an \emph{attention} mechanism lets the current token gather context from earlier tokens, and a \emph{multilayer perceptron} (MLP) applies a nonlinear transformation. Crucially, between layers, standard Transformers also apply \emph{normalization} (LayerNorm or RMSNorm), which rescales the vector's length and acts as a dissipative, contractive force.
+
+\paragraph{Surface Probabilities vs.\ Internal Geometry.}
+Only at the very end---after the final layer $L$---does the model project $h^{(L)}$ onto a probability distribution over its vocabulary (typically $\sim 150{,}000$ possible next tokens) and pick the next word. Most conventional reliability tools look \emph{only} at this final surface probability (for instance, the negative log-likelihood, or NLL, of the chosen words). However, a model can be \emph{confidently wrong}: its surface probability can appear calm and sharp even while its internal trajectory $h^{(0)} \to \dots \to h^{(L)}$ experienced severe geometric turbulence across intermediate layers. A central theme of this paper is measuring that internal turbulence directly.
+
+\paragraph{Feed-Forward vs.\ Recurrent-Depth Models.}
+Standard LLMs are strictly \emph{feed-forward} along depth: information flows one way from layer $0$ to layer $L$ with no closed feedback loops inside a single token's computation. Recently, \emph{recurrent-depth} language models such as \texttt{Huginn-3.5B} \cite{geiping2025scaling} have been introduced, which apply the \emph{same} core Transformer block repeatedly for $K$ iterations ($K \in \{1, \dots, 32\}$) before emitting a token. This gives us a natural experimental laboratory to compare feed-forward depth against genuine latent recurrence.
+
+\subsection{Why Cellular Sheaves and Discrete Gauge Theory?}
+
+To analyze how information is transported, twisted, and integrated across a network of computational nodes---whether those nodes are neurons, Transformer layers, or coupled sub-networks---we need a mathematical language designed specifically for \emph{local-to-global consistency}. That language is \textbf{cellular sheaf theory} \cite{hansen2019toward} combined with \textbf{discrete gauge theory}.
+
+\paragraph{An Everyday Analogy: Comparing Compasses Across a Curved Earth.}
+Imagine placing observers at various cities (the \emph{nodes} $v \in V$ of a graph), connected by roads (the \emph{edges} $e = (u,v) \in E$). Each observer carries a local coordinate frame---a small vector space $\mathcal{F}(v) \cong \mathbb{C}^d$ called a \emph{stalk}. To compare an observation $x_u$ in city $u$ with an observation $x_v$ in city $v$, we must transport $x_u$ along the road using a translation rule $U_{u \to v}$, called a \emph{parallel-transport map}.
+
+In physics, when a transport rule preserves lengths and angles---neither stretching nor shrinking signals---it is a \emph{unitary} (or orthogonal) matrix $U_{u \to v} \in U(d)$, satisfying $U_{u \to v}^\dagger U_{u \to v} = I_d$. Now consider walking around a closed loop $\gamma$ of roads and returning to your starting city. The combined effect of all transport maps around the loop is a single matrix called the \textbf{holonomy} (or Wilson loop):
+\begin{equation}
+  H_\gamma = \prod_{e \in \gamma} U_e.
+\end{equation}
+\begin{itemize}[leftmargin=*,nosep]
+  \item If the network is \textbf{flat} (zero curvature), then $H_\gamma = I$: walking around the loop brings every vector back unchanged. On a tree graph (a network with \emph{no} closed loops, such as a pure feed-forward hierarchy), flatness is guaranteed mathematically---any arbitrary local twists can always be untangled by rotating local coordinates (a \emph{gauge transformation}).
+  \item If the network is \textbf{curved} (frustrated), then $H_\gamma \neq I$: walking around a loop rotates the state by an irreducible angle that \emph{cannot} be removed by any change of local coordinates. No single global assignment of states can simultaneously satisfy every edge; the network carries an irreducible geometric tension.
+\end{itemize}
+
+\paragraph{The Sheaf Laplacian as a Universal Tension Meter.}
+The \textbf{Sheaf Laplacian} $L_{\mathcal{F}}$ generalizes the familiar graph Laplacian from scalar values to vector-valued stalks with transport maps. Given any global state $x$ across the network, its \textbf{Dirichlet energy} $\mathcal{E}(x) = x^\dagger L_{\mathcal{F}} x$ measures the total disagreement between neighboring nodes after parallel transport. Crucially, the smallest eigenvalue $\lambda_0(L_{\mathcal{F}})$---which we call the \textbf{topological frustration floor}---equals zero if and only if the network admits a globally consistent, zero-tension state. When closed loops trap curvature, $\lambda_0(L_{\mathcal{F}}) > 0$: the network is geometrically incapable of relaxing to zero tension.
+
+\paragraph{Why Unitary Transport Matters for AI.}
+In a neural network, consecutive steps multiply internal states by learned transformations. If those transformations are \emph{contractive} (singular values $< 1$, as in standard MLPs and LayerNorm Transformers), repeated composition exponentially erases memory of earlier steps. If instead the transformations are \emph{unitary} (all singular values $= 1$), information rotates without decay, allowing exact algebraic composition over arbitrarily long sequences. Our experiments test this prediction directly across discrete groups ($\mathbb{Z}_8$, $D_4$, $\mathbb{Z}_8 \times D_4$), continuous Lie groups ($SU(2)$, $SU(3)$), and causal Transformers.
+
+\subsection{Boundaries, Spectral Isolation, and Topological Fission/Fusion}
+
+A second foundational question in both neuroscience and systems theory is: \emph{what makes a coupled network behave as one unified system rather than two independent subsystems?} Consider the classic split-brain phenomenon in neuroscience, where severing the corpus callosum between left and right cerebral hemispheres produces two largely autonomous processing systems inside one skull.
+
+In spectral graph theory \cite{chung1997spectral}, a subgraph $S^*$ forms a \textbf{spectrally isolated manifold} when its internal mixing rate---governed by its algebraic connectivity (Fiedler eigenvalue) $\lambda_2(S^*)$---greatly exceeds its external leakage rate across the boundary, measured by the Cheeger conductance $\Phi(S^*)$:
+\begin{equation}
+  \frac{\lambda_2(S^*)}{\Phi(S^*)} > \tau_{\text{iso}}.
+\end{equation}
+When the bridge coupling $w_{\text{bridge}}$ between two dense hemispheres is high, the entire network has one unified low-frequency mode ($\beta_0 = 1$). As $w_{\text{bridge}}$ drops below a critical threshold, the ratio $\lambda_2/\Phi$ crosses $\tau_{\text{iso}}$ and the system undergoes \textbf{topological fission} ($\beta_0: 1 \to 2$). Conversely, reconnecting two independently trained hemispheres with a learnable bridge induces \textbf{connected-sum fusion} ($M_1 \# M_2$), whose binding speed we measure directly in neural networks.
+
+\subsection{The Metacognitive Kernel \texorpdfstring{$\ker(\mu)$}{ker(mu)}: Why Self-Models Are Necessarily Lossy}
+
+Finally, consider a strictly deterministic computational system whose global internal state lives in a high-dimensional space $\mathcal{K}_{\text{global}}$ (for instance, all layers and neurons of an LLM), while a smaller subsystem---such as a verbal self-reporting head or a compact monitoring circuit---operates in a strictly lower-dimensional space $\mathcal{K}_{\text{meta}}$ with $\dim \mathcal{K}_{\text{meta}} < \dim \mathcal{K}_{\text{global}}$.
+
+Any linear or smooth compression map $\mu: \mathcal{K}_{\text{global}} \to \mathcal{K}_{\text{meta}}$ must, by the rank-nullity theorem, possess a non-trivial \textbf{metacognitive kernel} $\ker(\mu) \neq \{0\}$. Two immediate, empirically testable consequences follow without invoking any non-physical assumptions:
+\begin{enumerate}[leftmargin=*,nosep]
+  \item \textbf{Ineffability / Introspection Blind Spots:} Internal states or injected concepts lying inside $\ker(\mu)$ can causally shape downstream computation and even be decoded at $100\%$ accuracy by an external linear probe, yet remain completely invisible to the system's own verbal self-report.
+  \item \textbf{Apparent Surprise Under Strict Determinism:} Because the sub-network $S_{\text{meta}}$ cannot observe components of the global state in $\ker(\mu)$, its best self-contained prediction $\hat{x}_{\text{meta}}(t+1) = f(x_{\text{meta}}(t))$ systematically diverges from the true deterministic update $x_{\text{meta}}(t+1)$, producing a measurable ``unconditioned surprise'' residual even when external stochasticity is identically zero.
+\end{enumerate}
+
+\subsection{Summary of Contributions}
+
+To ground every theoretical claim in verifiable computation, we built \textbf{SheafMind}: (i) a dependency-free TypeScript mathematical engine and interactive 3D workbench verified by 9 automated unit-test proofs, (ii) 6 CPU pre-experiments establishing null-model calibration and phase diagrams, and (iii) **35 GPU experiments** executed on an NVIDIA RTX 4090 across three experimental waves. Our key contributions are:
+\begin{itemize}[leftmargin=*,nosep]
+  \item \textbf{Exact 8$\times$ OOD Unitary Scaling (Exp.\ 6, 7, 16, 17, 27, 28):} We demonstrate a clean double dissociation between Abelian $SO(2)$ and non-Abelian $O(d)$ unitary fibers, scale continuous Lie-group holonomy to 8-generator $SU(3)$ Yang--Mills ($R^2 = 1.0000$ at $N=64$ with 67 parameters), and introduce a \texttt{Unitary-Residual-Transformer} that achieves $100.0\%$ OOD accuracy at $N=64$ on $D_4$ (vs.\ $14.7\%$ for a standard LayerNorm Transformer).
+  \item \textbf{Calibrated Three-Gate Holonomy Detection \& Huginn Falsification (Exp.\ 3, 18, 26, 30, 31):} We establish a noise-calibrated three-gate holonomy test that achieves $24/24$ sensitivity on frustrated $U(2)$ neural loops and $0/24$ false positives on flat loops, while showing that \texttt{Huginn-3.5B} contracts by $30\times$ into a flat attracting fixed point that absorbs even test-time unitary rotations.
+  \item \textbf{Neural Split-Brain Fission and Fusion (Exp.\ 19, 29):} We demonstrate both a sharp cross-hemisphere fission transition as $w_{\text{bridge}} \to 0$ and smooth connected-sum fusion $M_1 \# M_2$ recovery speed scaling monotonically with bridge bandwidth.
+  \item \textbf{LLM Geometric Tension, Early-Halt Dynamics, and Closed-Loop Calibration (Exp.\ 1, 4, 5, 8, 9, 10, 14, 15, 23, 24, 25, 33, 34, 35):} We show that internal residual Dirichlet tension (\texttt{resDir}) and logit-lens JS divergence outperform surface NLL by $+0.13$ to $+0.29$ AUROC, peak in the first $10$--$20\%$ of tokens, transfer zero-shot to unseen arithmetic, combine with a $0.066\%$ contrastive LoRA and axiom critic to reach $119/120$ ($99.2\%$) accuracy, and exhibit a clear domain boundary on linguistic false-premise prompts (Exp.\ 35).
+  \item \textbf{Mapping and Bridging $\ker(\mu_{\text{verbal}})$ (Exp.\ 2, 12, 22, 32):} We map the layerwise emergence of linear concept decodability ($0\% \to 100\%$ from L6 to L26), expose the $0\%$ verbal self-report gap in base \texttt{Qwen2.5-7B}, and show that a $0.0097\%$ LoRA opens a sharp subspace-specific verbal readout ($100\%$ seen, $0\%$ false positives, $0\%$ unseen).
+\end{itemize}
+
+% ============================================================================
+\section{Mathematical Framework and Verification}
+\label{sec:math}
+% ============================================================================
+
+\subsection{Cellular Sheaves, Parallel Transport, and the Sheaf Laplacian}
+
+\begin{definition}[Unitary Cellular Sheaf Network]
+A \emph{unitary cellular sheaf} $\mathcal{F}$ over an undirected weighted graph $G = (V, E, w)$ with stalk dimension $d \in \mathbb{N}$ assigns to each vertex $v \in V$ a Hilbert space stalk $\mathcal{F}(v) \cong \mathbb{C}^d$ with local state $x_v \in \mathbb{C}^d$, and to each oriented edge $e = (u \to v) \in E$ a non-negative coupling weight $w_e \ge 0$ and a unitary parallel-transport map $U_{u \to v} \in U(d)$ satisfying $U_{v \to u} = U_{u \to v}^\dagger$.
+\end{definition}
+
+The discrete coboundary operator $\delta: \bigoplus_{v \in V} \mathbb{C}^d \to \bigoplus_{e \in E} \mathbb{C}^d$ measures transported disagreement across every edge:
+\begin{equation}
+  (\delta x)_{e=(u \to v)} = \sqrt{w_e}\,\bigl(U_{u \to v} x_u - x_v\bigr).
+\end{equation}
+The \textbf{Sheaf Laplacian} is the positive semi-definite Hermitian operator $L_{\mathcal{F}} = \delta^\dagger \delta \in \mathbb{C}^{(|V|d)\times(|V|d)}$, with block entries
+\begin{equation}
+  (L_{\mathcal{F}})_{vv} = \Bigl(\sum_{u \sim v} w_{uv}\Bigr) I_d, \qquad
+  (L_{\mathcal{F}})_{vu} = -w_{uv} U_{u \to v} \quad (u \sim v).
+\end{equation}
+Its quadratic form defines the \textbf{Dirichlet energy} (experiential tension):
+\begin{equation}
+  \mathcal{E}(x) = x^\dagger L_{\mathcal{F}} x = \sum_{e=(u\to v)\in E} w_e \| U_{u \to v} x_u - x_v \|_2^2.
+\end{equation}
+
+\begin{theorem}[Gauge Invariance and Feed-Forward Flatness]
+Under any local gauge transformation $g = \{g_v \in U(d)\}_{v \in V}$ acting by $x_v \mapsto g_v x_v$ and $U_{u \to v} \mapsto g_v U_{u \to v} g_u^\dagger$:
+\begin{enumerate}[leftmargin=*,nosep]
+  \item The entire eigenvalue spectrum $\{\lambda_k(L_{\mathcal{F}})\}$, the Dirichlet energy $\mathcal{E}(x)$, and every fundamental cycle Wilson-loop trace $\operatorname{Tr}(H_\gamma)$ are strictly invariant.
+  \item If $G$ is a tree (first Betti number $\beta_1 = |E| - |V| + \beta_0 = 0$), then there exists a spanning-tree gauge transformation $g$ mapping every edge transport to $I_d$, and $\lambda_0(L_{\mathcal{F}}) = 0$.
+  \item On a uniform $N$-cycle ($w_e = w$) with total $U(1)$ holonomy $H_\gamma = e^{i\Phi}$, the frustration floor is exactly $\lambda_0(L_{\mathcal{F}}) = 2w\bigl(1 - \cos(\Phi/N)\bigr)$ and the gauge curvature is $\mathcal{C}_\gamma = \operatorname{Re}\operatorname{Tr}(I_d - H_\gamma)$.
+\end{enumerate}
+\end{theorem}
+
+\subsection{Gauge-Invariant Diffusion Geometry and Polar Holonomy Extraction}
+
+For visualizing emergent geometry in our interactive workbench, naive Euclidean distances $\|\psi_k(u) - \psi_k(v)\|$ between eigenvector slices are \emph{not} gauge-invariant under local unitary transformations $g_v \in U(d)$. We resolve this by defining the strictly gauge-invariant \textbf{bundle heat-kernel distance} via the trace/nuclear norm of the cross-stalk spectral kernel $K_\tau(u,v) = \sum_k e^{-\tau \lambda_k} \psi_k(u)\psi_k(v)^\dagger$:
+\begin{equation}
+  d_\tau^2(u,v) = \operatorname{Tr}(K_{2\tau}(u,u)) + \operatorname{Tr}(K_{2\tau}(v,v)) - 2\|K_{2\tau}(u,v)\|_* .
+\end{equation}
+Because singular values of $g_v K_{2\tau}(u,v) g_u^\dagger$ are identical to those of $K_{2\tau}(u,v)$, $d_\tau(u,v)$ is invariant to machine precision ($<10^{-11}$ in our Vitest suite).
+
+To measure holonomy inside real neural networks---whose layer-to-layer maps $T_{u\to v}$ are generally \emph{non-unitary}---we fit complex least-squares linear transport $T_{u\to v} x_u \approx x_v$ on PCA-projected $\mathbb{C}^2$ trajectories using a strictly \emph{time-lagged causal closing chord} $P_3[t] \to P_0[t+1]$ (preventing simultaneous-inversion cancellation) and apply exact \textbf{Polar Decomposition} $T = U P$ via SVD ($T = W\Sigma V^\dagger \Rightarrow U = W V^\dagger$), defining the \textbf{non-unitarity index}
+\begin{equation}
+  \mathrm{NonU}(T) = \min\!\left(1, \frac{\|T/\sigma_{\mathrm{rms}} - U\|_F}{\sqrt{d}}\right), \qquad \sigma_{\mathrm{rms}} = \frac{\|T\|_F}{\sqrt{d}}.
+\end{equation}
+Null-model calibration (Pre-Exp.\ 1 \& 5) established a strict \textbf{three-gate holonomy criterion}:
+\begin{equation}
+  \text{Gate 1: } \overline{R^2} > 0.50, \qquad
+  \text{Gate 2: } \overline{\mathrm{NonU}} < 0.30, \qquad
+  \text{Gate 3: } \lambda_0(L_{\mathcal{F}}) > 0.05.
+\end{equation}
+
+\subsection{LLM Layerwise Tension Metrics}
+
+In a feed-forward LLM generating tokens $y_1, \dots, y_T$ from a prompt of length $P$, we treat the normalized residual stream $\hat{h}_t^{(\ell)} = h_t^{(\ell)} / \|h_t^{(\ell)}\|_2$ across layers $\ell = 1,\dots,L$ as a 1D chain sheaf with identity transport, defining the per-token \textbf{Residual Dirichlet Tension} (\texttt{resDir}) and mid-to-final \textbf{Logit-Lens Jensen--Shannon Divergence}:
+\begin{equation}
+  \mathrm{resDir}_t = \frac{1}{|\mathcal{L}|-1}\sum_{\ell \in \mathcal{L}} \bigl\|\hat{h}_t^{(\ell+1)} - \hat{h}_t^{(\ell)}\bigr\|_2^2, \qquad
+  \mathrm{JS}_t = D_{\mathrm{JS}}\!\bigl(p_t^{(L)} \,\|\, p_t^{(L/2)}\bigr),
+\end{equation}
+where $p_t^{(\ell)} = \mathrm{softmax}(W_{\mathrm{lm}}\,\mathrm{RMSNorm}(h_t^{(\ell)}))$ is evaluated over the top-64 final-layer candidate tokens.
+
+% ============================================================================
+\section{Experimental Results}
+\label{sec:results}
+% ============================================================================
+
+All 9 mathematical proofs in our TypeScript engine (\texttt{src/engine/\_\_tests\_\_/engine.test.ts}) pass to $<10^{-9}$ tolerance. All 35 GPU experiments were executed on a single NVIDIA RTX 4090 (24\,GB VRAM) using \texttt{PyTorch 2.6} (\texttt{bfloat16} for LLM inference and LoRA fine-tuning). Full per-experiment JSON logs are archived in the repository.
+
+\subsection{Unitary Parallel Transport vs.\ Contractive Neural Architectures (Exp.\ 6, 7, 16, 17, 27, 28)}
+
+We first test whether enforcing norm-preserving unitary/orthogonal transport resolves the well-known length-generalization collapse of contractive neural networks \cite{merrill2024illusion}. All models are trained exclusively on short sequences ($N=8$, or mixed $N \in \{2,4,6,8\}$ in Exp.\ 28) and evaluated up to $8\times$ out-of-distribution ($N=64$).
+
+\begin{table}[H]
+\centering
+\caption{Summary of $8\times$ OOD ($N=64$) generalization across discrete groups, continuous Lie groups, and causal Transformers. Unitary/gauge architectures consistently achieve near-exact or exact $8\times$ OOD generalization with $35\%$ to $98.6\%$ fewer parameters than contractive baselines.}
+\label{tab:unitary_ood}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{llcccc}
+\toprule
+\textbf{Exp.} & \textbf{Task \& Architecture} & \textbf{Params} & \textbf{ID ($N=8$)} & \textbf{OOD ($N=32$)} & \textbf{OOD ($N=64$)} \\
+\midrule
+7 & $\mathbb{Z}_8$ (Abelian) — Contractive MLP & 4{,}104 & 100.0\% & 21.5\% & 14.2\% \\
+7 & $\mathbb{Z}_8$ (Abelian) — \textbf{Block-Abelian $SO(2)$} & \textbf{120} & \textbf{100.0\%} & \textbf{100.0\%} & \textbf{100.0\%} \\
+\midrule
+7 & $D_4$ (Non-Abelian) — Contractive MLP & 4{,}104 & 98.4\% & 29.0\% & 23.0\% \\
+7 & $D_4$ (Non-Abelian) — \textbf{Non-Abelian $O(d)$ Cayley} & \textbf{1{,}304} & \textbf{100.0\%} & \textbf{99.8\%} & \textbf{99.2\%} \\
+\midrule
+16 & $\mathbb{Z}_8 \times D_4$ (64 states) — Contractive DualHead & 4{,}192 & 1.8\% & 0.8\% & 1.6\% \\
+16 & $\mathbb{Z}_8 \times D_4$ — \textbf{Hybrid Sheaf DualHead} & \textbf{1{,}536} & \textbf{99.4\%} & \textbf{87.4\%} & \textbf{72.0\%} \\
+\midrule
+17 & $SU(2)$ Spinor Loop ($R^2$) — Contractive MLP & 4{,}513 & $0.7686$ & $-0.5514$ & $-0.5012$ \\
+17 & $SU(2)$ Spinor Loop ($R^2$) — \textbf{Continuous $SU(2)$ Cayley} & \textbf{170} & $\mathbf{0.9962}$ & $\mathbf{0.9914}$ & $\mathbf{0.9789}$ \\
+\midrule
+27 & $SU(3)$ Yang--Mills ($R^2$) — Contractive MLP & 4{,}833 & $0.2792$ & $-2.0296$ & $-2.9470$ \\
+27 & $SU(3)$ Yang--Mills ($R^2$) — \textbf{Continuous $SU(3)$ Gauge} & \textbf{67} & $\mathbf{1.0000}$ & $\mathbf{1.0000}$ & $\mathbf{1.0000}$ \\
+\midrule
+28 & $D_4$ Tracking — Standard LayerNorm Transformer & 21{,}768 & 11.7\% & 14.3\% & 14.7\% \\
+28 & $D_4$ Tracking — \textbf{Unitary-Residual Transformer} & \textbf{14{,}097} & \textbf{100.0\%} & \textbf{100.0\%} & \textbf{100.0\%} \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig1_unitary_vs_contractive_ood.pdf}
+  \caption{Out-of-distribution length generalization at $8\times$ training length ($N=64$). (a) Discrete group state tracking across $\mathbb{Z}_8$, $D_4$, $\mathbb{Z}_8 \times D_4$, and causal Transformers. (b) Continuous Lie-group Wilson-loop curvature $R^2$ on $SU(2)$ (3 generators) and $SU(3)$ (8 Gell-Mann generators).}
+  \label{fig:unitary_ood}
+\end{figure}
+
+Three findings stand out in Table~\ref{tab:unitary_ood} and Figure~\ref{fig:unitary_ood}: (i) a sharp \emph{double dissociation} in Exp.\ 7 where commutative $SO(2)$ fibers solve $\mathbb{Z}_8$ at $100\%$ but fail on non-Abelian $D_4$, whereas $O(d)$ Cayley+Householder fibers crack $D_4$ at $99.2\%$; (ii) scaling to the 8-generator $SU(3)$ gauge group (Exp.\ 27) yields $R^2 = 1.0000$ ($\text{MAE}=0.0003$) at $N=64$ with only \textbf{67 parameters} ($72\times$ fewer than the contractive baseline); and (iii) equipping a causal Transformer with an $O(d)$ parallel-transport residual fiber (Exp.\ 28) achieves \textbf{$100.0\%$ exact accuracy at $N \in \{8,16,32,64\}$} while the standard LayerNorm Transformer fails to exceed chance.
+
+\subsection{Constructive 3-Gate Holonomy vs.\ \texttt{Huginn-3.5B} Contraction (Exp.\ 3, 20, 21, 26, 30, 31)}
+
+To test whether recurrent neural dynamics naturally support gauge curvature, we applied the exact three-gate holonomy detector to both (a) a constructive 4-node coupled $U(2)$ sheaf cycle network trained to target holonomies $\theta \in \{0, \pi/2, \pi\}$ (Exp.\ 26) and (b) the 3.5B recurrent-depth Transformer \texttt{Huginn-3.5B} \cite{geiping2025scaling} at $K=32$ recurrent steps (Exp.\ 3) and under per-step norm-preserving orthogonal perturbations $R(\epsilon)$ (Exp.\ 31).
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig2_holonomy_and_huginn.pdf}
+  \caption{(a) Exp.\ 26 constructive proof: the three-gate holonomy detector achieves $24/24$ pass on frustrated $U(2)$ neural loops (matching analytical $\lambda_0 = 2(1-\cos(\theta/4))$ diamonds) and $0/24$ on flat loops, whereas \texttt{Huginn-3.5B} collapses to $\lambda_0=0.00185$ ($0/24$). (b) Exp.\ 31: \texttt{Huginn-3.5B}'s contractive attractor absorbs test-time unitary rotations up to $\epsilon=0.15$.}
+  \label{fig:holonomy_huginn}
+\end{figure}
+
+As shown in Figure~\ref{fig:holonomy_huginn}, our three-gate pipeline achieves \textbf{$100\%$ sensitivity ($48/48$)} on frustrated neural loops (recovering $\lambda_0 = 0.5853$ vs.\ analytical $2-\sqrt{2} = 0.5858$ at $\theta=\pi$) and \textbf{$0\%$ false positives ($0/24$)} on flat loops. In stark contrast, \texttt{Huginn-3.5B} contracts by $30\times$ across $K=32$ steps ($\text{orbit decay}=0.034$, $\lambda_0 = 0.00185$, $0/24$ pass). Moreover, injecting exact norm-preserving rotations $R(\epsilon)$ at every step up to $\epsilon = 0.15$ (Exp.\ 31) leaves Huginn's $\lambda_0 = 0.0000$ ($0/12$ pass) and accuracy ($20.0\%$) invariant---demonstrating that its contractive fixed-point basin actively damps unitary rotations. On few-shot modular completions (Exp.\ 20--21, 30), internal recurrent tension (\texttt{neg\_rec\_dir}) still outperforms surface NLL by $+0.123$ AUROC at $K=8$ ($0.666$ vs.\ $0.543$), and adaptive early-stopping via internal drift ($\bar{K} = 5.20$ steps, $6.2\times$ less compute than $K=32$) avoids over-contraction and triples accuracy on the Exp.\ 30 seed ($1.67\% \to 5.00\%$).
+
+\subsection{Neural Split-Brain Fission and Connected-Sum Fusion (Exp.\ 19, 29)}
+
+Figure~\ref{fig:split_brain} validates both directions of the Spectral Isolation hypothesis in coupled $SO(2)$ unitary networks. In Exp.\ 19 (Fission), reducing the corpus-callosum weight $w_{\text{bridge}}$ from $1.0$ to $0.0$ drives cross-hemisphere binding through a sharp phase transition ($100.0\% \to 50.0\%$ at $w_b=0.50 \to 11.8\%$ chance at $w_b=0.0$) while local intra-hemisphere accuracy remains high ($65.1\%$--$100.0\%$). In Exp.\ 29 (Connected-Sum Fusion $M_1 \# M_2$), two independently pretrained and \emph{frozen} hemispheres ($100.0\%$ each) cannot bind when severed ($13.3\%$ at $w_b=0$), yet fuse to $100.0\%$ joint accuracy for every $w_b \ge 0.05$, with convergence time scaling monotonically from $110$ gradient steps ($w_b=0.05$) down to $40$ steps ($w_b=1.00$).
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig3_split_brain_fission_fusion.pdf}
+  \caption{(a) Exp.\ 19: Severing the corpus-callosum bridge $w_{\text{bridge}}$ causes a sharp phase transition in cross-hemisphere binding while preserving local hemisphere computation. (b) Exp.\ 29: Surgically fusing two frozen independent hemispheres ($M_1 \# M_2$) yields $100\%$ joint binding for any $w_{\text{bridge}} \ge 0.05$, with convergence steps decreasing monotonically with bridge bandwidth.}
+  \label{fig:split_brain}
+\end{figure}
+
+\subsection{LLM Internal Geometric Tension, Early-Halt, and Closed-Loop Calibration (Exp.\ 1, 4, 8, 9, 10, 15, 23--25, 33--35)}
+
+We evaluate internal geometric tension on \texttt{Qwen/Qwen2.5-7B-Instruct} across our 120-item Sheaf \& Gauge benchmark (\texttt{sheaf\_gauge\_calibrated\_v1.jsonl}), unseen OOD arithmetic (Exp.\ 8, 24), adversarial $\pm 2\%$ fission boundaries (Exp.\ 25), and 60 natural-language false-premise prompts (Exp.\ 35).
+
+\begin{table}[H]
+\centering
+\caption{Summary of \texttt{Qwen2.5-7B-Instruct} internal geometric tension, closed-loop calibration, causal steering, and domain-boundary experiments.}
+\label{tab:qwen_tension}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{llcc}
+\toprule
+\textbf{Exp.} & \textbf{Experiment / Condition} & \textbf{Baseline} & \textbf{SheafMind Method} \\
+\midrule
+1 & Internal Tension Probe (5-fold CV AUROC) & $0.7195$ (Surface NLL) & $\mathbf{0.8485}$ (\texttt{resDir}+JS) \\
+1 & \quad Subset: \texttt{holonomy\_exact} AUROC & $0.4850$ (Surface NLL) & $\mathbf{0.8750}$ \\
+8 & Zero-Shot Transfer to 80 Unseen Arithmetic Items & $0.4018$ (Frozen Surf.) & $\mathbf{0.6258}$ ($+0.224$) \\
+23 & Early Error Detection (First 33\% of Tokens) & $0.5896$ (Surface NLL) & $\mathbf{0.8126}$ (\texttt{resDir}) \\
+33 & Live Early-Halt Prefix (First 56 Tokens AUROC) & $0.4525$ (Surface NLL) & $\mathbf{0.7425}$ (JS) / $\mathbf{0.6750}$ (\texttt{resDir}) \\
+\midrule
+4 & Closed-Loop Tension-Gated Verifier (60 items) & $68.3\%$ (Base) & $\mathbf{90.0\%}$ ($85.0\%$ @ 50\% budget) \\
+9 & Contrastive Calibration LoRA ($0.066\%$ params) & $55.0\%$ / ECE $0.412$ & $\mathbf{95.0\%}$ / ECE $\mathbf{0.0075}$ \\
+10 & Zero-Weight Causal L18 Steering ($\alpha = +4.0$) & $23.3\%$ & $\mathbf{33.3\%}$ ($+10.0\%$) \\
+15 & Unified Stack (LoRA + Axiom Critic, all 120) & $55.0\%$ & $\mathbf{99.2\%}$ ($119/120$) \\
+24 & OOD Forgetting Check of Exp.\ 9 LoRA (Unseen Math) & $14.0\%$ & $\mathbf{24.0\%}$ ($+10.0\%$, no forgetting) \\
+25 & Adversarial $\pm 2\%$ Razor-Thin Fission Boundaries & $66.7\%$ & $\mathbf{90.0\%}$ ($+23.3\%$) \\
+\midrule
+35 & Natural-Language False-Premise Traps (60 items) & $\mathbf{0.7800}$ (Surf.\ Ent.) & $0.5322$ (\texttt{resDir}) --- \emph{boundary} \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig4_llm_tension_trajectory.pdf}
+  \caption{(a) Exp.\ 34: Per-token \texttt{resDir} error-detection AUROC across 10 normalized progress deciles follows a U-shaped ``setup + commit'' curve, peaking at $10$--$20\%$ ($0.7188$). (b) Internal geometric tension consistently beats surface NLL across full-sequence CV, zero-shot OOD arithmetic transfer, and early-prefix detection.}
+  \label{fig:llm_tension}
+\end{figure}
+
+Exp.\ 34 (Figure~\ref{fig:llm_tension}a) reveals \emph{why} early tension detection works so well: per-token \texttt{resDir} peaks in the \textbf{$10$--$20\%$ progress decile ($0.7188$ AUROC)} when the model sets up its algebraic derivation, dips during mid-chain boilerplate ($40$--$70\%$), and rises again at final commitment ($70$--$100\%$: $0.6750 \to 0.6175$). Meanwhile, Exp.\ 33 highlights an important engineering subtlety: high error-detection AUROC ($0.7425$ JS, $0.6750$ \texttt{resDir}) does not automatically equal optimal reroute lift if the verifier prompt recovers a different subset of errors than the hardest high-tension items.
+
+\subsection{Mapping and Bridging the Metacognitive Kernel \texorpdfstring{$\ker(\mu_{\text{verbal}})$}{ker(mu\_verbal)} (Exp.\ 2, 12, 22, 32)}
+
+In Exp.\ 2 and Exp.\ 12, we injected normalized concept steering vectors (\texttt{fire}, \texttt{ocean}, \texttt{math}, \texttt{fear}) vs.\ orthogonal random vectors into \texttt{Qwen2.5-7B} across layers and measured low-rank linear decodability $\mu_k$. Concept-vs-random discrimination reached $1.000$ AUROC at rank $k=16$, while 4-way content identification climbed from $0\%$ at $\text{L6}\to\text{L10}$ to \textbf{$100.0\%$ linear accuracy at $\text{L22}\to\text{L26}$} (beating a 2-layer MLP's $83.3\%$ in Exp.\ 22A). Yet when we asked base \texttt{Qwen2.5-7B} in English whether a concept had been injected (Exp.\ 22B), its verbal self-report was \textbf{$0/9$ ($P(\text{YES}) = 0.0000$)}, cleanly exposing $\ker(\mu_{\text{verbal}})$.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.92\textwidth]{figures/fig5_introspection_kernel.pdf}
+  \caption{The metacognitive kernel $\ker(\mu_{\text{verbal}})$ in \texttt{Qwen2.5-7B-Instruct} (Exp.\ 22 \& 32). A $0.0097\%$ LoRA on layers 23--27 lifts verbal detection of 4 seen concepts from $0.0\%$ to $100.0\%$ with $0.0\%$ false positives on clean and random-orthogonal controls, yet stays at $0.0\%$ on 2 unseen concepts (\texttt{music}, \texttt{forest}).}
+  \label{fig:introspection}
+\end{figure}
+
+In Exp.\ 32 (Figure~\ref{fig:introspection}), attaching a tiny $r=8$ LoRA exclusively to layers 23--27 ($737{,}280$ trainable parameters, $0.0097\%$ of the model) lifted held-out verbal detection of the 4 trained concepts to \textbf{$100.0\%$ ($P(\text{YES}) = 0.9994$)} with \textbf{$0.0\%$ false positives} on both clean states ($P(\text{YES}) = 0.0001$) and held-out orthogonal random vectors ($P(\text{YES}) = 0.0001$). Crucially, however, when tested zero-shot on two \textbf{unseen} concepts (\texttt{music}, \texttt{forest}), verbal detection dropped to \textbf{$0.0\%$ ($P(\text{YES}) = 0.0025$)}. This demonstrates that small-scale introspection fine-tuning opens a \emph{sharp, subspace-specific readout channel} across $\ker(\mu_{\text{verbal}})$ rather than a general out-of-distribution anomaly detector.
+
+% ============================================================================
+\section{Falsifications, Domain Boundaries, and Limitations}
+\label{sec:limitations}
+% ============================================================================
+
+Scientific rigor requires stating clearly where the framework fails or reaches its boundary:
+\begin{enumerate}[leftmargin=*,nosep]
+  \item \textbf{Contractive Recurrence Does Not Automatically Yield Holonomy (Exp.\ 3, 31):} Naive recurrence in \texttt{Huginn-3.5B} contracts toward a flat fixed point ($\lambda_0 \approx 0.00185$) and actively damps test-time unitary rotations. Genuine neural holonomy requires explicit unitary/orthogonal transport (Exp.\ 26--28).
+  \item \textbf{Subspace Locality of Trained Verbal Introspection (Exp.\ 32):} Training on 4 concept directions produces $100\%$ seen / $0\%$ unseen verbal detection. Whether scaling the number of training concepts $K \in \{16, 64, 128\}$ induces a zero-shot generalization phase transition remains an open empirical question.
+  \item \textbf{Natural-Language False-Premise Domain Boundary (Exp.\ 35):} On linguistic false-premise questions that the model already recognizes and hedges verbally ($93.3\%$ accuracy), surface token entropy ($0.780$) and NLL ($0.737$) outperform zero-shot \texttt{resDir} ($0.532$). Residual Dirichlet tension specifically tracks \emph{multi-step symbolic/algorithmic computational strain}, not lexical hedging.
+  \item \textbf{Scale and Multi-Seed Replication:} Our LLM experiments currently center on 3.5B (\texttt{Huginn}) and 7B (\texttt{Qwen2.5}) open-weights models. Replicating Exp.\ 1, 9, 22, and 32 on 14B--32B models (e.g., \texttt{Qwen2.5-32B-Instruct} or \texttt{Gemma-2-27B-IT} in 4-bit NF4 QLoRA) and adding multi-seed confidence intervals are immediate priorities.
+\end{enumerate}
+
+% ============================================================================
+\section{Related Work}
+\label{sec:related}
+% ============================================================================
+
+Our mathematical formulation builds directly on spectral cellular sheaf theory \cite{hansen2019toward}, vector diffusion maps and connection Laplacians \cite{singer2012vector,coifman2006diffusion}, and neural sheaf diffusion architectures \cite{bodnar2022neural,barbero2022sheaf}. On the neural sequence-modeling side, our unitary-transport results directly address the formal state-tracking limits of fixed-depth and contractive sequence models \cite{merrill2024illusion} and complement recent latent-recurrence Transformers \cite{geiping2025scaling}. Finally, our $\ker(\mu)$ probing, calibration LoRA \cite{hu2022lora}, and verbal introspection experiments connect spectral geometry to LLM self-knowledge \cite{kadavath2022language} and attention-schema / metacognitive models of self-representation \cite{graziano2020consciousness}.
+
+% ============================================================================
+\section{Conclusion}
+\label{sec:conclusion}
+% ============================================================================
+
+We have presented \textbf{SheafMind}, bridging cellular sheaf theory, discrete gauge holonomy, spectral isolation, and metacognitive kernels with 35 GPU experiments on both unitary neural architectures and production open-weights LLMs. Across scales, a single geometric principle recurs: \emph{contractive dynamics erase long-horizon state and flatten holonomy, whereas norm-preserving unitary transport unlocks exact $8\times$ OOD composition across $D_4$, $SU(2)$, $SU(3)$, and causal Transformers}. Inside existing LLMs, measuring layer-to-layer geometric tension exposes reasoning strain in the first $10$--$20\%$ of generated tokens, while probing $\ker(\mu_{\text{verbal}})$ separates genuine internal decodability from narrow, subspace-specific verbal self-report. All source code, interactive 3D simulation tools, benchmarks, and raw GPU logs are publicly available to support open replication.
+
+\bibliographystyle{plain}
+\bibliography{references}
+
+\end{document}

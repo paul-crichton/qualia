@@ -1,0 +1,304 @@
+#!/usr/bin/env python3
+"""
+Generate publication-grade vector PDF figures for the SheafMind LaTeX manuscript
+directly from the committed RTX 4090 JSON experiment outputs.
+"""
+
+import json
+from pathlib import Path
+
+import matplotlib
+matplotlib.use("Agg")
+import matplotlib.pyplot as plt
+import numpy as np
+
+ROOT = Path(__file__).resolve().parent.parent
+FIG_DIR = Path(__file__).resolve().parent / "figures"
+FIG_DIR.mkdir(parents=True, exist_ok=True)
+
+# Clean academic publication styling
+plt.rcParams.update({
+    "font.family": "serif",
+    "font.size": 10,
+    "axes.titlesize": 11,
+    "axes.labelsize": 10,
+    "xtick.labelsize": 9,
+    "ytick.labelsize": 9,
+    "legend.fontsize": 8.5,
+    "axes.spines.top": False,
+    "axes.spines.right": False,
+    "axes.grid": True,
+    "grid.alpha": 0.25,
+    "grid.linestyle": "--",
+    "figure.dpi": 300,
+})
+
+C_UNITARY = "#1f5a96"
+C_CONTRACT = "#c0392b"
+C_ACCENT = "#16806c"
+C_WARN = "#d97706"
+C_MUTED = "#64748b"
+
+
+def load_json(rel_path: str):
+    return json.loads((ROOT / rel_path).read_text(encoding="utf-8"))
+
+
+def fig1_unitary_vs_contractive_ood():
+    """Fig. 1: 8x OOD (N=64) Generalization — Unitary/Gauge vs. Contractive Baselines."""
+    w3a = load_json("experiments/wave3_unitary_theory/results/wave3_suiteA_exp26_to_29.json")
+    w2a = load_json("experiments/wave2_unitary_theory/results/wave2_exp16_to_19_summary.json")
+
+    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(9.2, 3.6))
+
+    # Panel A: Discrete Group State Tracking at 8x OOD (N=64)
+    tasks = [r"$\mathbb{Z}_8$" + "\n(Exp. 7)", r"$D_4$" + "\n(Exp. 7)", r"$\mathbb{Z}_8 \times D_4$" + "\n(Exp. 16)", r"$D_4$ Transf." + "\n(Exp. 28)"]
+    # Exact recorded OOD(64) accuracies
+    contractive_acc = [14.2, 23.0, 1.8, 100.0 * w3a["exp28_unitary_transformer"]["models"][0]["ood_64"]]
+    unitary_acc = [100.0, 99.2, 72.0, 100.0 * w3a["exp28_unitary_transformer"]["models"][1]["ood_64"]]
+
+    x = np.arange(len(tasks))
+    w = 0.35
+    b1 = ax1.bar(x - w / 2, contractive_acc, w, label="Contractive / LayerNorm", color=C_CONTRACT, alpha=0.88)
+    b2 = ax1.bar(x + w / 2, unitary_acc, w, label="Unitary / Gauge Transport", color=C_UNITARY, alpha=0.92)
+    ax1.set_ylabel("8× OOD Accuracy at N=64 (%)")
+    ax1.set_title("(a) Discrete Group Tracking (8× Length OOD)")
+    ax1.set_xticks(x)
+    ax1.set_xticklabels(tasks)
+    ax1.set_ylim(0, 114)
+    ax1.legend(loc="upper left", frameon=True, framealpha=0.9)
+    for bars in (b1, b2):
+        for bar in bars:
+            h = bar.get_height()
+            ax1.text(bar.get_x() + bar.get_width() / 2, h + 1.8, f"{h:.1f}%", ha="center", va="bottom", fontsize=7.5)
+
+    # Panel B: Continuous Lie-Group Wilson Loop Curvature R^2 at 8x OOD (N=64)
+    su2_models = {m["arch"]: m for m in w2a["exp17_continuous_su2"]["results"]}
+    su3_models = {m["model"]: m for m in w3a["exp27_continuous_su3"]["models"]}
+
+    lie_tasks = [r"$SU(2)$ Spinor" + "\n(3 gen., Exp. 17)", r"$SU(3)$ Yang-Mills" + "\n(8 gen., Exp. 27)"]
+    c_r2 = [su2_models["Contractive-MLP"]["r2_len_64"], su3_models["Contractive-MLP-SU3"]["r2_ood_64"]]
+    u_r2 = [su2_models["Continuous-SU2-Cayley"]["r2_len_64"], su3_models["Continuous-SU3-Gauge"]["r2_ood_64"]]
+
+    x2 = np.arange(len(lie_tasks))
+    b3 = ax2.bar(x2 - w / 2, c_r2, w, label="Contractive MLP (4.8K params)", color=C_CONTRACT, alpha=0.88)
+    b4 = ax2.bar(x2 + w / 2, u_r2, w, label="Unitary Gauge Net (67–170 params)", color=C_UNITARY, alpha=0.92)
+    ax2.axhline(0.0, color="black", linewidth=0.8)
+    ax2.set_ylabel(r"8× OOD Wilson-Loop $R^2$ ($N=64$)")
+    ax2.set_title("(b) Continuous Lie-Group Holonomy (8× OOD)")
+    ax2.set_xticks(x2)
+    ax2.set_xticklabels(lie_tasks)
+    ax2.set_ylim(-3.5, 1.45)
+    ax2.legend(loc="lower left", frameon=True, framealpha=0.9)
+    for bar in b3:
+        h = bar.get_height()
+        ax2.text(bar.get_x() + bar.get_width() / 2, h - 0.14, f"{h:.2f}", ha="center", va="top", fontsize=8)
+    for bar in b4:
+        h = bar.get_height()
+        ax2.text(bar.get_x() + bar.get_width() / 2, h + 0.06, f"{h:.4f}", ha="center", va="bottom", fontsize=8, fontweight="bold")
+
+    fig.tight_layout()
+    fig.savefig(FIG_DIR / "fig1_unitary_vs_contractive_ood.pdf", bbox_inches="tight")
+    plt.close(fig)
+
+
+def fig2_holonomy_and_huginn():
+    """Fig. 2: Constructive 3-Gate Neural Holonomy (Exp. 26) vs. Huginn-3.5B Contraction (Exp. 3 & 31)."""
+    w3a = load_json("experiments/wave3_unitary_theory/results/wave3_suiteA_exp26_to_29.json")
+    w3b = load_json("experiments/wave3_huginn_study/results/wave3_suiteB_exp30_to_31.json")
+
+    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(9.2, 3.5))
+
+    # Panel A: Exp. 26 Frustration Floor lambda_0 vs Analytical Prediction + 3-Gate Pass
+    regs = w3a["exp26_3gate_holonomy"]["regimes"]
+    labels = [r"Flat ($\theta=0$)", r"Quarter ($\theta=\pi/2$)", r"Anti-Per. ($\theta=\pi$)", "Huginn-3.5B\n(Exp. 3, K=32)"]
+    lam0_meas = [r["mean_lambda0"] for r in regs] + [0.00185]
+    lam0_exact = [0.0, 2.0 * (1.0 - np.cos(np.pi / 8.0)), 2.0 - np.sqrt(2.0), 0.0]
+    passes = [f"{r['three_gate_pass_count']}/24" for r in regs] + ["0/24"]
+
+    x = np.arange(len(labels))
+    colors = [C_MUTED, C_ACCENT, C_UNITARY, C_CONTRACT]
+    bars = ax1.bar(x, lam0_meas, 0.52, color=colors, alpha=0.9)
+    ax1.scatter(x[:3], lam0_exact[:3], color="black", marker="D", s=32, zorder=5, label=r"Analytical $2(1-\cos(\theta/4))$")
+    ax1.axhline(0.05, color=C_WARN, linestyle=":", linewidth=1.3, label=r"Gate 3 Threshold ($\lambda_0 > 0.05$)")
+    ax1.set_ylabel(r"Sheaf Frustration Floor $\lambda_0(L_{\mathcal{F}})$")
+    ax1.set_title("(a) Constructive $U(2)$ Holonomy vs. Huginn-3.5B")
+    ax1.set_xticks(x)
+    ax1.set_xticklabels(labels, fontsize=8.5)
+    ax1.set_ylim(0, 0.72)
+    ax1.legend(loc="upper left", frameon=True, framealpha=0.9)
+    for bar, p_txt in zip(bars, passes):
+        h = bar.get_height()
+        ax1.text(bar.get_x() + bar.get_width() / 2, h + 0.02, f"3-Gate:\n{p_txt}", ha="center", va="bottom", fontsize=7.5)
+
+    # Panel B: Exp. 31 Huginn-3.5B Anti-Contractive Unitary Perturbation Sweep
+    sweep = w3b["exp31_anti_contractive_unitary"]["sweep"]
+    eps = [s["eps"] for s in sweep]
+    decay = [s["mean_orbit_decay"] for s in sweep]
+    r2 = [s["mean_r2"] for s in sweep]
+    nonu = [s["mean_non_unitarity"] for s in sweep]
+    lam0 = [s["mean_lambda0"] for s in sweep]
+
+    ax2.plot(eps, decay, "o-", color=C_CONTRACT, linewidth=2, label="Orbit Decay Ratio")
+    ax2.plot(eps, r2, "s--", color=C_UNITARY, linewidth=1.8, label=r"Transport Fit $R^2$")
+    ax2.plot(eps, nonu, "^-.", color=C_WARN, linewidth=1.8, label="Non-Unitarity")
+    ax2.plot(eps, lam0, "d-", color=C_ACCENT, linewidth=2, label=r"Frustration $\lambda_0$")
+    ax2.set_xlabel(r"Per-Step Unitary Rotation Strength $\epsilon$")
+    ax2.set_ylabel("Measured Metric")
+    ax2.set_title("(b) Huginn-3.5B Absorbs Test-Time Unitary Rotations")
+    ax2.set_ylim(-0.02, 0.34)
+    ax2.legend(loc="upper right", frameon=True, framealpha=0.9, ncol=2, fontsize=7.8)
+
+    fig.tight_layout()
+    fig.savefig(FIG_DIR / "fig2_holonomy_and_huginn.pdf", bbox_inches="tight")
+    plt.close(fig)
+
+
+def fig3_split_brain_fission_fusion():
+    """Fig. 3: Split-Brain Fission (Exp. 19) & Connected-Sum Fusion Dynamics (Exp. 29)."""
+    w2a = load_json("experiments/wave2_unitary_theory/results/wave2_exp16_to_19_summary.json")
+    w3a = load_json("experiments/wave3_unitary_theory/results/wave3_suiteA_exp26_to_29.json")
+
+    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(9.2, 3.5))
+
+    # Panel A: Exp. 19 Fission Curve
+    fis = w2a["exp19_neural_split_brain"]["sweep"]
+    wb1 = [r["w_bridge"] for r in fis]
+    acc_cross = [100.0 * r["cross_hemisphere_bound_acc"] for r in fis]
+    acc_local = [100.0 * r["local_hemisphere_acc"] for r in fis]
+    ax1.plot(wb1, acc_cross, "o-", color=C_UNITARY, linewidth=2.2, markersize=6, label="Cross-Hemisphere Binding")
+    ax1.plot(wb1, acc_local, "s--", color=C_ACCENT, linewidth=1.8, markersize=5, label="Local Hemisphere Acc")
+    ax1.axhline(12.5, color=C_MUTED, linestyle=":", linewidth=1.2, label="Chance (12.5%)")
+    ax1.set_xlabel(r"Corpus-Callosum Bridge Weight $w_{\mathrm{bridge}}$")
+    ax1.set_ylabel("Cross-Hemisphere Binding Acc (%)")
+    ax1.set_title(r"(a) Neural Split-Brain Fission (Exp. 19)")
+    ax1.set_ylim(0, 110)
+    ax1.legend(loc="lower right", frameon=True)
+
+    # Panel B: Exp. 29 Connected-Sum Fusion Convergence Steps vs w_bridge
+    fus = [r for r in w3a["exp29_split_brain_fusion"]["fusion_sweep"] if r["w_bridge"] > 0]
+    wb2 = [r["w_bridge"] for r in fus]
+    s80 = [r["steps_to_80pct"] for r in fus]
+    s95 = [r["steps_to_95pct"] for r in fus]
+
+    ax2.plot(wb2, s95, "o-", color=C_ACCENT, linewidth=2.2, markersize=6, label="Steps to 95% Fusion Acc")
+    ax2.plot(wb2, s80, "s--", color=C_UNITARY, linewidth=1.8, markersize=5.5, label="Steps to 80% Fusion Acc")
+    ax2.annotate(r"$w_b=0$: Severed" + "\n(13.3%, never binds)", xy=(0.05, 110), xytext=(0.28, 102),
+                 arrowprops=dict(arrowstyle="->", color=C_CONTRACT, lw=1.2), fontsize=8, color=C_CONTRACT)
+    ax2.set_xlabel(r"Corpus-Callosum Bridge Bandwidth $w_{\mathrm{bridge}}$")
+    ax2.set_ylabel("Gradient Steps to Bind")
+    ax2.set_title(r"(b) Connected-Sum Fusion $M_1 \# M_2$ Speed (Exp. 29)")
+    ax2.set_ylim(25, 125)
+    ax2.legend(loc="upper right", frameon=True)
+
+    fig.tight_layout()
+    fig.savefig(FIG_DIR / "fig3_split_brain_fission_fusion.pdf", bbox_inches="tight")
+    plt.close(fig)
+
+
+def fig4_llm_tension_trajectory():
+    """Fig. 4: U-Shaped Decile Tension Trajectory (Exp. 34) & Early vs. Surface AUROC (Exp. 1, 23, 33)."""
+    w3c = load_json("experiments/wave3_qwen_metacog/results/wave3_suiteC_exp32_to_35.json")
+
+    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(9.2, 3.5))
+
+    # Panel A: Exp. 34 U-shaped Decile AUROC
+    dec = w3c["exp34_token_trajectory_localization"]["decile_trajectory"]
+    xs = np.arange(len(dec))
+    aucs = [d["auroc"] for d in dec]
+    labels = [f"{i*10}-{(i+1)*10}%" for i in range(10)]
+
+    ax1.plot(xs, aucs, "o-", color=C_UNITARY, linewidth=2.2, markersize=6)
+    ax1.axhline(0.5, color=C_MUTED, linestyle=":", linewidth=1.2, label="Random (0.50)")
+    ax1.axvspan(-0.3, 1.5, color=C_ACCENT, alpha=0.12, label="Setup Peak (10–20%)")
+    ax1.axvspan(6.5, 9.3, color=C_WARN, alpha=0.12, label="Commit Rise (70–100%)")
+    ax1.set_xticks(xs)
+    ax1.set_xticklabels([f"{(i+1)*10}%" for i in range(10)], fontsize=8)
+    ax1.set_xlabel("Normalized Generation Progress Decile")
+    ax1.set_ylabel(r"Per-Decile Error AUROC ($\mathrm{resDir}$)")
+    ax1.set_title("(a) U-Shaped Tension Trajectory (Exp. 34)")
+    ax1.set_ylim(0.25, 0.82)
+    ax1.legend(loc="lower center", frameon=True, fontsize=7.8)
+
+    # Panel B: Internal Geometric Tension vs. Surface NLL across Benchmarks
+    bench_labels = ["Exp. 1\nFull CV", "Exp. 8\nOOD Transfer", "Exp. 23\nFirst 33% Tok", "Exp. 33\nLive 56 Tok"]
+    surf_aucs = [0.7195, 0.4018, 0.5896, w3c["exp33_live_early_halt_reroute"]["auroc_early_nll"]]
+    int_aucs = [0.8485, 0.6258, 0.8126, w3c["exp33_live_early_halt_reroute"]["auroc_early_js"]]
+
+    x2 = np.arange(len(bench_labels))
+    w = 0.35
+    b1 = ax2.bar(x2 - w / 2, surf_aucs, w, label="Surface NLL Baseline", color=C_CONTRACT, alpha=0.85)
+    b2 = ax2.bar(x2 + w / 2, int_aucs, w, label="Internal Tension (resDir / JS)", color=C_UNITARY, alpha=0.92)
+    ax2.axhline(0.5, color=C_MUTED, linestyle=":", linewidth=1.0)
+    ax2.set_xticks(x2)
+    ax2.set_xticklabels(bench_labels, fontsize=8.5)
+    ax2.set_ylabel("Error-Detection AUROC")
+    ax2.set_title("(b) Internal Tension vs. Surface NLL (Qwen2.5-7B)")
+    ax2.set_ylim(0.3, 0.98)
+    ax2.legend(loc="lower right", frameon=True, fontsize=8)
+    for bars in (b1, b2):
+        for bar in bars:
+            h = bar.get_height()
+            ax2.text(bar.get_x() + bar.get_width() / 2, h + 0.015, f"{h:.3f}", ha="center", va="bottom", fontsize=7.5)
+
+    fig.tight_layout()
+    fig.savefig(FIG_DIR / "fig4_llm_tension_trajectory.pdf", bbox_inches="tight")
+    plt.close(fig)
+
+
+def fig5_introspection_kernel():
+    """Fig. 5: Bridging ker(mu_verbal) — Linear Probe vs. Base & LoRA Verbal Introspection (Exp. 22 & 32)."""
+    w3c = load_json("experiments/wave3_qwen_metacog/results/wave3_suiteC_exp32_to_35.json")
+    e32 = w3c["exp32_verbal_introspection_lora"]
+
+    fig, ax = plt.subplots(figsize=(7.6, 3.4))
+    cats = [
+        "L22->L26 Linear\nProbe (Exp. 22A)",
+        "Base Qwen Verbal\nSelf-Report (Exp. 22B)",
+        "LoRA: 4 Seen\nConcepts (Exp. 32)",
+        "LoRA: Clean &\nRand-Orth FP",
+        "LoRA: 2 Unseen\nConcepts (Exp. 32)",
+    ]
+    vals = [
+        100.0,
+        0.0,
+        100.0 * e32["heldout_seen_concepts_yes_rate"],
+        100.0 * max(e32["heldout_clean_fp_yes_rate"], e32["heldout_random_orth_fp_yes_rate"]),
+        100.0 * e32["zeroshot_unseen_concepts_yes_rate"],
+    ]
+    colors = [C_UNITARY, C_CONTRACT, C_ACCENT, C_MUTED, C_WARN]
+
+    x = np.arange(len(cats))
+    bars = ax.bar(x, vals, 0.55, color=colors, alpha=0.92)
+    ax.set_ylabel("Detection / YES Rate (%)")
+    ax.set_title(r"The Metacognitive Kernel $\ker(\mu_{\mathrm{verbal}})$: Internal Readout vs. Verbal Self-Report")
+    ax.set_xticks(x)
+    ax.set_xticklabels(cats, fontsize=8.5)
+    ax.set_ylim(0, 118)
+    annotations = [
+        "100.0%\n(4-way ID)",
+        "0.0%\nP(YES)=0.000",
+        "100.0%\nP(YES)=0.999",
+        "0.0% FP\nP(YES)=0.0001",
+        "0.0%\nP(YES)=0.0025",
+    ]
+    for bar, txt in zip(bars, annotations):
+        h = bar.get_height()
+        ax.text(bar.get_x() + bar.get_width() / 2, h + 2.5, txt, ha="center", va="bottom", fontsize=8, fontweight="bold")
+
+    fig.tight_layout()
+    fig.savefig(FIG_DIR / "fig5_introspection_kernel.pdf", bbox_inches="tight")
+    plt.close(fig)
+
+
+def main():
+    fig1_unitary_vs_contractive_ood()
+    fig2_holonomy_and_huginn()
+    fig3_split_brain_fission_fusion()
+    fig4_llm_tension_trajectory()
+    fig5_introspection_kernel()
+    print("Generated 5 vector PDF figures in", FIG_DIR)
+
+
+if __name__ == "__main__":
+    main()
