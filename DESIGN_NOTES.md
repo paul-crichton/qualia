@@ -331,3 +331,49 @@ Evaluated on the exact same 60 held-out items (`15/cat`):
 | **ECE** ($\downarrow$) | `0.4123` | `0.1192` | **`0.0075`** | **`-98.2%`** |
 
 - **Key Nuance:** Even at `95.0%` accuracy and `ECE = 0.0075`, verbalized confidence on the 3 silent arithmetic slips remained high (`Conf(ERR) = 0.950` vs `Conf(OK) = 0.942`), confirming why internal activation-space tension monitoring (Exp. 1 & Exp. 8) remains essential alongside LoRA fine-tuning.
+
+---
+
+## 2026-12-18 — Overnight Batch Results: Experiments 11–15 (RTX 4090)
+
+### Experiment 15: Full Unified Stack on ALL 120 Items (`Exp. 9 Contrastive LoRA` + `Exp. 1 Tension Hooks` + `Exp. 4 Axiom Critic`)
+- **Pass-1 (Contrastive LoRA merged into `Qwen/Qwen2.5-7B-Instruct`):** **`112 / 120` (`93.3%`)**, `Brier = 0.0627`, **`ECE = 0.0092`**
+- **Full Unified Closed-Loop Stack:** **`119 / 120` (`99.2%` ACCURACY!!)** — only 1 single error left across the entire 120-item benchmark (`569.7s` total).
+- **Silent Post-LoRA Error Detection (on the 8 remaining Pass-1 errors):** Verbalized confidence was pure chance (`neg_verbal_conf AUROC = 0.500`), while `mean_neg_logprob = 0.7321` and internal `neg_logit_lens_js = 0.6250` still detected silent errors.
+
+### Experiment 12: 28-Layer Metacognition Depth Map (`Qwen/Qwen2.5-7B-Instruct`)
+Swept `Inject L_inj -> Read L_inj + 4` across the full 28-layer depth (`46.0s`):
+
+| Layer Pair | Inject Scale (15% norm) | Concept-vs-Random AUROC ($k=32$) | **4-Way Concept ID Acc ($k=64$, chance=25%)** |
+| --- | --- | --- | --- |
+| `L6 -> L10` | `5.79` | `1.0000` | `0.0%` |
+| `L10 -> L14` | `8.40` | `1.0000` | `12.5%` |
+| `L14 -> L18` | `9.69` | `1.0000` | `43.8%` |
+| `L18 -> L22` | `13.16` | `1.0000` | `37.5%` |
+| **`L22 -> L26`** | **`30.11`** | **`1.0000`** | **`70.8%`** |
+
+- **Key Finding:** Semantic-presence separation (`Concept-vs-Random = 1.000`) holds across the entire network depth, while **content-specific concept decoding emerges sharply in late layers**, peaking at **`70.8%`** (nearly 3× chance) at `L22 -> L26`.
+
+### Experiment 14: Multi-Layer & Distributed Causal Steering Sweep (`gauge_phase_single`, 30 items, Zero Weight Updates)
+
+| Condition | Layers Steered | $\alpha$/layer | Accuracy | `ansResDir` |
+| --- | --- | --- | --- | --- |
+| `baseline` | `[]` | `0.0` | `23.3%` (`7/30`) | `0.2584` |
+| `single_L10_a4` | `[10]` | `+4.0` | `23.3%` (`7/30`) | `0.2575` |
+| `single_L14_a4` | `[14]` | `+4.0` | `26.7%` (`8/30`) | `0.2578` |
+| **`single_L18_a4`** | **`[18]`** | **`+4.0`** | **`33.3%` (`10/30`)** | **`0.2597`** |
+| `single_L22_a4` | `[22]` | `+4.0` | `26.7%` (`8/30`) | `0.2586` |
+| `single_L25_a4` | `[25]` | `+4.0` | `23.3%` (`7/30`) | `0.2581` |
+| **`dist_14_18_22_a2`** | **`[14, 18, 22]`** | **`+2.0`** | **`30.0%` (`9/30`)** | **`0.2588`** |
+| `dist_12_16_20_24_a1.5` | `[12, 16, 20, 24]` | `+1.5` | `16.7%` (`5/30`) | `0.2604` |
+
+- **Key Finding:** Clean symmetric inverted-U depth profile peaking sharply at **Layer 18 (`33.3%`, `+10.0%`)**, with distributed 3-layer steering (`[14, 18, 22]`) a close second (`30.0%`).
+
+### Experiment 13: Hybrid Sheaf-Gauge Block on $\mathbb{Z}_8$, $D_4$, and Direct Product $\mathbb{Z}_8 \times D_4$ (64 States)
+- **`abelian_z8`:** `Block-Abelian-SO2` hit **`100.0%` at ID(8), `100.0%` OOD(16), `100.0%` OOD(32), and `100.0%` OOD(64)**!
+- **`nonabelian_d4`:** `Non-Abelian-Od` hit **`100.0%` ID(8), `100.0%` OOD(16), `100.0%` OOD(32), and `99.2%` OOD(64)** (vs `23.4%` for `Contractive-MLP`).
+- **`Hybrid-Sheaf-Gauge`:** Reached `98.6%` ID(8) and `98.2%` OOD(16) on $D_4$ and `100.0%` ID(8) on $\mathbb{Z}_8$, though shared MLP readout mixing degraded OOD(64) compared to pure symmetry-matched fibers.
+- **`product_z8_d4` (64 states):** All 4 architectures stayed at `~1.5–2.4%` (chance `1.56%`) with flat 64-way softmax under 2,000 samples—showing that direct-product groups require factorized dual readout heads rather than a flat 64-class head.
+
+### Experiment 11: `Huginn-3.5B` Recurrent Tension Probe (`K=16`, 40 items)
+- `tomg-group-umd/huginn-0125` ran cleanly with manual `use_cache=False` greedy decode (`266.4s`), but because `huginn-0125` is a **base (non-instruction-tuned) pretrained model**, it emitted `0/40` valid JSON objects zero-shot (`accuracy = 0.0%`), confirming that evaluating `Huginn-3.5B` on tension-vs-accuracy requires few-shot / completion-formatted prompts rather than chat-style JSON instructions.

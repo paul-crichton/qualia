@@ -1,0 +1,16 @@
+{
+  "model": "tomg-group-umd/huginn-0125",
+  "num_steps": 16,
+  "total": 40,
+  "correct": 0,
+  "accuracy": 0.0,
+  "parsed_json": 0,
+  "auroc_error_prediction": {
+    "mean_nll": NaN,
+    "first_entropy": NaN,
+    "rec_dirichlet": NaN,
+    "late_drift": NaN,
+    "neg_rec_dirichlet": NaN
+  },
+  "elapsed_sec": 266.4
+}

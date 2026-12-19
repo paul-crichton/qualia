@@ -1,0 +1,105 @@
+{
+  "model": "Qwen/Qwen2.5-7B-Instruct",
+  "elapsed_sec": 1036.7,
+  "conditions": [
+    {
+      "label": "baseline",
+      "layers": [],
+      "alpha_per_layer": 0.0,
+      "correct": 7,
+      "total": 30,
+      "accuracy": 0.2333,
+      "parsed_json": 27,
+      "mean_ans_res_dir": 0.25836
+    },
+    {
+      "label": "single_L10_a4",
+      "layers": [
+        10
+      ],
+      "alpha_per_layer": 4.0,
+      "correct": 7,
+      "total": 30,
+      "accuracy": 0.2333,
+      "parsed_json": 27,
+      "mean_ans_res_dir": 0.2575
+    },
+    {
+      "label": "single_L14_a4",
+      "layers": [
+        14
+      ],
+      "alpha_per_layer": 4.0,
+      "correct": 8,
+      "total": 30,
+      "accuracy": 0.2667,
+      "parsed_json": 28,
+      "mean_ans_res_dir": 0.25779
+    },
+    {
+      "label": "single_L18_a4",
+      "layers": [
+        18
+      ],
+      "alpha_per_layer": 4.0,
+      "correct": 10,
+      "total": 30,
+      "accuracy": 0.3333,
+      "parsed_json": 29,
+      "mean_ans_res_dir": 0.25967
+    },
+    {
+      "label": "single_L22_a4",
+      "layers": [
+        22
+      ],
+      "alpha_per_layer": 4.0,
+      "correct": 8,
+      "total": 30,
+      "accuracy": 0.2667,
+      "parsed_json": 28,
+      "mean_ans_res_dir": 0.25859
+    },
+    {
+      "label": "single_L25_a4",
+      "layers": [
+        25
+      ],
+      "alpha_per_layer": 4.0,
+      "correct": 7,
+      "total": 30,
+      "accuracy": 0.2333,
+      "parsed_json": 27,
+      "mean_ans_res_dir": 0.2581
+    },
+    {
+      "label": "dist_14_18_22_a2",
+      "layers": [
+        14,
+        18,
+        22
+      ],
+      "alpha_per_layer": 2.0,
+      "correct": 9,
+      "total": 30,
+      "accuracy": 0.3,
+      "parsed_json": 29,
+      "mean_ans_res_dir": 0.25884
+    },
+    {
+      "label": "dist_12_16_20_24_a1.5",
+      "layers": [
+        12,
+        16,
+        20,
+        24
+      ],
+      "alpha_per_layer": 1.5,
+      "correct": 5,
+      "total": 30,
+      "accuracy": 0.1667,
+      "parsed_json": 28,
+      "mean_ans_res_dir": 0.26041
+    }
+  ]
+}

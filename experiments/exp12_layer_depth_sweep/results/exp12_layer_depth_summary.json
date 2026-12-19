@@ -1,0 +1,78 @@
+{
+  "model": "Qwen/Qwen2.5-7B-Instruct",
+  "elapsed_sec": 46.0,
+  "depth_profile": [
+    {
+      "layer": 2,
+      "effective_dim": 7.29,
+      "ker_mu_16": 0.0002
+    },
+    {
+      "layer": 6,
+      "effective_dim": 8.53,
+      "ker_mu_16": 0.0011
+    },
+    {
+      "layer": 10,
+      "effective_dim": 7.95,
+      "ker_mu_16": 0.0032
+    },
+    {
+      "layer": 14,
+      "effective_dim": 8.16,
+      "ker_mu_16": 0.0103
+    },
+    {
+      "layer": 18,
+      "effective_dim": 8.92,
+      "ker_mu_16": 0.0198
+    },
+    {
+      "layer": 22,
+      "effective_dim": 8.96,
+      "ker_mu_16": 0.0219
+    },
+    {
+      "layer": 26,
+      "effective_dim": 9.0,
+      "ker_mu_16": 0.0197
+    }
+  ],
+  "injection_layer_sweep": [
+    {
+      "inject_layer": 6,
+      "read_layer": 10,
+      "inject_scale": 5.79,
+      "concept_vs_random_auroc_k32": 1.0,
+      "concept_4way_acc_k64": 0.0
+    },
+    {
+      "inject_layer": 10,
+      "read_layer": 14,
+      "inject_scale": 8.4,
+      "concept_vs_random_auroc_k32": 1.0,
+      "concept_4way_acc_k64": 0.125
+    },
+    {
+      "inject_layer": 14,
+      "read_layer": 18,
+      "inject_scale": 9.69,
+      "concept_vs_random_auroc_k32": 1.0,
+      "concept_4way_acc_k64": 0.4375
+    },
+    {
+      "inject_layer": 18,
+      "read_layer": 22,
+      "inject_scale": 13.16,
+      "concept_vs_random_auroc_k32": 1.0,
+      "concept_4way_acc_k64": 0.375
+    },
+    {
+      "inject_layer": 22,
+      "read_layer": 26,
+      "inject_scale": 30.11,
+      "concept_vs_random_auroc_k32": 1.0,
+      "concept_4way_acc_k64": 0.7083
+    }
+  ]
+}

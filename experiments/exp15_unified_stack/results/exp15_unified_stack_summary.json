@@ -1,0 +1,18 @@
+{
+  "model": "Qwen/Qwen2.5-7B-Instruct",
+  "total_items": 120,
+  "pass1_correct": 112,
+  "pass1_accuracy": 0.9333,
+  "pass1_brier": 0.0627,
+  "pass1_ece": 0.0092,
+  "unified_final_correct": 119,
+  "unified_final_accuracy": 0.9917,
+  "silent_error_detection_auroc": {
+    "neg_verbal_conf": 0.5,
+    "mean_neg_logprob": 0.7321,
+    "residual_dirichlet": 0.346,
+    "neg_logit_lens_js": 0.625,
+    "ans_logit_lens_js": 0.5
+  },
+  "elapsed_sec": 569.7
+}

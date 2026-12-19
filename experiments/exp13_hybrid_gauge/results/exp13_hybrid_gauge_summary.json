@@ -1,0 +1,137 @@
+{
+  "device": "cuda",
+  "results": [
+    {
+      "task": "abelian_z8",
+      "arch": "Contractive-MLP",
+      "vocab": 8,
+      "params": 3992,
+      "train_sec": 16.6,
+      "acc_len_8": 1.0,
+      "acc_len_16": 1.0,
+      "acc_len_32": 0.97,
+      "acc_len_64": 0.896
+    },
+    {
+      "task": "abelian_z8",
+      "arch": "Block-Abelian-SO2",
+      "vocab": 8,
+      "params": 320,
+      "train_sec": 18.9,
+      "acc_len_8": 1.0,
+      "acc_len_16": 1.0,
+      "acc_len_32": 1.0,
+      "acc_len_64": 1.0
+    },
+    {
+      "task": "abelian_z8",
+      "arch": "Non-Abelian-Od",
+      "vocab": 8,
+      "params": 5032,
+      "train_sec": 15.6,
+      "acc_len_8": 1.0,
+      "acc_len_16": 1.0,
+      "acc_len_32": 1.0,
+      "acc_len_64": 0.868
+    },
+    {
+      "task": "abelian_z8",
+      "arch": "Hybrid-Sheaf-Gauge",
+      "vocab": 8,
+      "params": 3448,
+      "train_sec": 31.4,
+      "acc_len_8": 1.0,
+      "acc_len_16": 0.976,
+      "acc_len_32": 0.68,
+      "acc_len_64": 0.134
+    },
+    {
+      "task": "nonabelian_d4",
+      "arch": "Contractive-MLP",
+      "vocab": 8,
+      "params": 3992,
+      "train_sec": 16.5,
+      "acc_len_8": 0.278,
+      "acc_len_16": 0.214,
+      "acc_len_32": 0.276,
+      "acc_len_64": 0.234
+    },
+    {
+      "task": "nonabelian_d4",
+      "arch": "Block-Abelian-SO2",
+      "vocab": 8,
+      "params": 320,
+      "train_sec": 18.9,
+      "acc_len_8": 0.262,
+      "acc_len_16": 0.056,
+      "acc_len_32": 0.0,
+      "acc_len_64": 0.0
+    },
+    {
+      "task": "nonabelian_d4",
+      "arch": "Non-Abelian-Od",
+      "vocab": 8,
+      "params": 5032,
+      "train_sec": 15.5,
+      "acc_len_8": 1.0,
+      "acc_len_16": 1.0,
+      "acc_len_32": 1.0,
+      "acc_len_64": 0.992
+    },
+    {
+      "task": "nonabelian_d4",
+      "arch": "Hybrid-Sheaf-Gauge",
+      "vocab": 8,
+      "params": 3448,
+      "train_sec": 31.5,
+      "acc_len_8": 0.986,
+      "acc_len_16": 0.982,
+      "acc_len_32": 0.85,
+      "acc_len_64": 0.522
+    },
+    {
+      "task": "product_z8_d4",
+      "arch": "Contractive-MLP",
+      "vocab": 64,
+      "params": 6736,
+      "train_sec": 33.2,
+      "acc_len_8": 0.014,
+      "acc_len_16": 0.016,
+      "acc_len_32": 0.01,
+      "acc_len_64": 0.01
+    },
+    {
+      "task": "product_z8_d4",
+      "arch": "Block-Abelian-SO2",
+      "vocab": 64,
+      "params": 2392,
+      "train_sec": 37.5,
+      "acc_len_8": 0.022,
+      "acc_len_16": 0.018,
+      "acc_len_32": 0.01,
+      "acc_len_64": 0.016
+    },
+    {
+      "task": "product_z8_d4",
+      "arch": "Non-Abelian-Od",
+      "vocab": 64,
+      "params": 40088,
+      "train_sec": 31.6,
+      "acc_len_8": 0.024,
+      "acc_len_16": 0.014,
+      "acc_len_32": 0.018,
+      "acc_len_64": 0.014
+    },
+    {
+      "task": "product_z8_d4",
+      "arch": "Hybrid-Sheaf-Gauge",
+      "vocab": 64,
+      "params": 16216,
+      "train_sec": 62.4,
+      "acc_len_8": 0.014,
+      "acc_len_16": 0.022,
+      "acc_len_32": 0.018,
+      "acc_len_64": 0.01
+    }
+  ]
+}
