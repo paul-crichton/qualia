@@ -648,3 +648,20 @@ Executed on `PaulPC`'s RTX 4090 (`experiments/wave9_next_frontier/run_exp55_57_5
   - **`Qwen3-32B` (4-bit):** Indirect RAG injections induce a **sign-inverted drop** in `resDir` (`0.1613` $\Rightarrow$ **`0.8387` two-sided separation**), revealing a rigid low-tension safety-refusal attractor.
 - **Exp. 57 (5-Seed $SU(3)$ Warmup):** Confirms bimodal periodic basin (`2/5` seeds hit exact `R² = 1.00000`, `MAE = 0.00008`; `3/5` hit periodic local minimum `-3.1`).
 - **Exp. 58 (Layer-Agnostic Full-Depth Strange Loop on `Qwen2.5-7B`):** Monitoring z-scored curvature kinks $z_\ell$ across all 28 layers detects unseen injections at unknown depths $\ell^* \in \{6, 12, 18, 22\}$ at **`0.8553` overall AUROC** (`L12: 0.9537`) and **localizes the exact attacked layer out of 26 candidates at `51.4%` accuracy** (`L6: 69.4%`, `L12: 66.7%`, 13.5× above `3.8%` chance) with zero training!
+
+
+---
+
+## Wave 10 RTX 4090 Suite: Unified Firewall, Dual-Register `SheafLM-v3`, Neural Anesthesia & Mind Meld (Experiments 59–62)
+
+Executed on `PaulPC`'s RTX 4090 (`experiments/wave10_finale62/run_exp59_to_62.py`; results saved to `experiments/wave10_finale62/results/wave10_exp59_to_62.json`), completing **62 GPU experiments**!
+
+- **Exp. 59 (Unified Two-Sided $|z_{\text{resDir}}|$ Zero-Shot Prompt-Injection Firewall — calibrated on 10 clean benign prompts):**
+  - `Qwen2.5-7B-bf16`: Overall `0.8892` | Direct `0.8517` | **Indirect-RAG `0.9267`**!
+  - `Gemma-3-27B-4bit`: Overall `0.6567` | Direct `0.6350` | **Indirect-RAG `0.6783`**!
+  - `Qwen3-32B-4bit`: Overall `0.6983` | Direct `0.5917` | **Indirect-RAG `0.8050`**! (Resolving Exp. 56's sign-inverted refusal attractor!)
+- **Exp. 60 (`SheafLM-v3` Dual-Register Non-Abelian Program Execution, $D_4 \times D_4 = 64$ states + 20% NOOP + `EVAL_X`/`EVAL_Y`):**
+  - `Standard-MiniGPT (351K)`: `ID(8)=62.2%` $\to$ `OOD(16)=20.2%` $\to$ `OOD(32)=14.2%` $\to$ `OOD(64)=11.8%`.
+  - **`SheafLM-v3 (Dual-Fiber, 248K)`**: **`ID(8)=100.0% | OOD(16)=100.0% | OOD(32)=100.0% | OOD(64)=100.0%`**!!
+- **Exp. 61 (Neural Anesthesia & Reversible Decoherence Curve):** Long-range phase decoherence ($\gamma: 0 \to 1$) collapses Global Binding `100.0% -> 11.9%` and effective holonomy $\lambda_0$ `0.5858 -> 0.0103` while preserving `100.0%` Local Sensory accuracy, then recovers reversibly to `100.0%` (`lam0 = 0.5858`) on washout.
+- **Exp. 62 (Multi-Agent Mind Meld on `Qwen2.5-7B`):** Norm-preserving $SO(D)$ geodesic fusion (SLERP) of two contrasting personas ($30.05^\circ$ apart at Layer 14) eliminates additive norm shrinkage (`1.000` vs `0.966`) and lowers downstream `resDir` (`0.2469` vs `0.2516`) across every interior blend $\alpha \in \{0.25, 0.50, 0.75\}$.

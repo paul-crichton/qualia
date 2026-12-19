@@ -1,10 +1,10 @@
 # SheafMind: Cellular Sheaves, Discrete Gauge Holonomy & Metacognitive Kernels
 
-**SheafMind** is a complete mathematical engine, interactive 3D computational workbench, and **58-experiment RTX 4090 GPU research study** investigating cellular sheaves, discrete gauge theory, spectral isolation, and metacognitive kernels ($\ker(\mu)$) in neural networks and Large Language Models (`Huginn-3.5B`, `Qwen2.5-7B-Instruct`, `Gemma-3-27B-IT`, and `Qwen3-32B`).
+**SheafMind** is a complete mathematical engine, interactive 3D computational workbench, and **62-experiment RTX 4090 GPU research study** investigating cellular sheaves, discrete gauge theory, spectral isolation, and metacognitive kernels ($\ker(\mu)$) in neural networks and Large Language Models (`Huginn-3.5B`, `Qwen2.5-7B-Instruct`, `Gemma-3-27B-IT`, and `Qwen3-32B`).
 
 - **Compiled Research Paper (LaTeX + PDF, 7 vector figures):** [`paper/sheafmind.pdf`](paper/sheafmind.pdf) ([source](paper/sheafmind.tex))
-- **Complete Experimental Lab Log (All 58 GPU + 6 CPU Experiments):** [`DESIGN_NOTES.md`](DESIGN_NOTES.md)
-- **Interactive 3D Workbench + Real GPU Telemetry Replay (`Exp. 1–58`):** [`src/`](src/) (`npm run dev`)
+- **Complete Experimental Lab Log (All 62 GPU + 6 CPU Experiments):** [`DESIGN_NOTES.md`](DESIGN_NOTES.md)
+- **Interactive 3D Workbench + Real GPU Telemetry Replay (`Exp. 1–62`):** [`src/`](src/) (`npm run dev`)
 
 ---
 

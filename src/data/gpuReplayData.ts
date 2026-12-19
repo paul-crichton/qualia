@@ -254,4 +254,12 @@ export const UNITARY_OOD_ROWS: UnitaryOodRow[] = [
     unitaryOod64: '99.8%',
     contractiveOod64: '11.7%',
   },
+  {
+    exp: 'Exp. 60',
+    task: 'SheafLM-v3 Dual-Register (X & Y, 64 states)',
+    unitaryParams: 247910,
+    contractiveParams: 350696,
+    unitaryOod64: '100.0%',
+    contractiveOod64: '11.8%',
+  },
 ];

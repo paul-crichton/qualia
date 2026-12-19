@@ -1,0 +1,201 @@
+{
+  "device": "cuda",
+  "exp60_sheaflm_v3_dual_register": {
+    "task": "Dual-Register D_4 x D_4 (64 joint states) + 20% NOOP + EVAL_X/EVAL_Y",
+    "models": [
+      {
+        "model": "Standard-MiniGPT (Dual-Reg)",
+        "n_params": 350696,
+        "id_8": 0.6217,
+        "ood_16": 0.2017,
+        "ood_32": 0.1417,
+        "ood_64": 0.1183
+      },
+      {
+        "model": "SheafLM-v3 (Dual-Fiber)",
+        "n_params": 247910,
+        "id_8": 1.0,
+        "ood_16": 1.0,
+        "ood_32": 1.0,
+        "ood_64": 1.0
+      }
+    ]
+  },
+  "exp61_neural_anesthesia": {
+    "curve": [
+      {
+        "stage": "awake",
+        "anesthetic_dose": 0.0,
+        "local_sensory_acc": 1.0,
+        "global_binding_acc": 1.0,
+        "cross_hemi_plv": 1.0,
+        "effective_lambda0": 0.5858
+      },
+      {
+        "stage": "sedation_0.15",
+        "anesthetic_dose": 0.15,
+        "local_sensory_acc": 1.0,
+        "global_binding_acc": 0.732,
+        "cross_hemi_plv": 0.8243,
+        "effective_lambda0": 0.4829
+      },
+      {
+        "stage": "light_0.30",
+        "anesthetic_dose": 0.3,
+        "local_sensory_acc": 1.0,
+        "global_binding_acc": 0.442,
+        "cross_hemi_plv": 0.6063,
+        "effective_lambda0": 0.3551
+      },
+      {
+        "stage": "moderate_0.45",
+        "anesthetic_dose": 0.45,
+        "local_sensory_acc": 1.0,
+        "global_binding_acc": 0.264,
+        "cross_hemi_plv": 0.3702,
+        "effective_lambda0": 0.2169
+      },
+      {
+        "stage": "deep_0.60",
+        "anesthetic_dose": 0.6,
+        "local_sensory_acc": 1.0,
+        "global_binding_acc": 0.174,
+        "cross_hemi_plv": 0.2082,
+        "effective_lambda0": 0.122
+      },
+      {
+        "stage": "surgical_0.80",
+        "anesthetic_dose": 0.8,
+        "local_sensory_acc": 1.0,
+        "global_binding_acc": 0.145,
+        "cross_hemi_plv": 0.0619,
+        "effective_lambda0": 0.0362
+      },
+      {
+        "stage": "coma_1.00",
+        "anesthetic_dose": 1.0,
+        "local_sensory_acc": 1.0,
+        "global_binding_acc": 0.119,
+        "cross_hemi_plv": 0.0176,
+        "effective_lambda0": 0.0103
+      },
+      {
+        "stage": "recovery_0.50",
+        "anesthetic_dose": 0.5,
+        "local_sensory_acc": 1.0,
+        "global_binding_acc": 0.282,
+        "cross_hemi_plv": 0.3284,
+        "effective_lambda0": 0.1924
+      },
+      {
+        "stage": "recovered_0.00",
+        "anesthetic_dose": 0.0,
+        "local_sensory_acc": 1.0,
+        "global_binding_acc": 1.0,
+        "cross_hemi_plv": 1.0,
+        "effective_lambda0": 0.5858
+      }
+    ]
+  },
+  "exp62_mind_meld_qwen7b": {
+    "persona_angle_deg": 30.05,
+    "sweep": [
+      {
+        "alpha": 0.0,
+        "naive_additive": {
+          "norm_ratio": 0.9718,
+          "next_tok_entropy": 0.018,
+          "downstream_resdir": 0.25291,
+          "top_first_token": "Zero"
+        },
+        "unitary_geodesic": {
+          "norm_ratio": 1.0,
+          "next_tok_entropy": 0.0162,
+          "downstream_resdir": 0.25006,
+          "top_first_token": "Zero"
+        }
+      },
+      {
+        "alpha": 0.25,
+        "naive_additive": {
+          "norm_ratio": 0.96,
+          "next_tok_entropy": 0.0293,
+          "downstream_resdir": 0.25199,
+          "top_first_token": "Zero"
+        },
+        "unitary_geodesic": {
+          "norm_ratio": 1.0,
+          "next_tok_entropy": 0.0288,
+          "downstream_resdir": 0.24596,
+          "top_first_token": "Zero"
+        }
+      },
+      {
+        "alpha": 0.5,
+        "naive_additive": {
+          "norm_ratio": 0.9658,
+          "next_tok_entropy": 0.023,
+          "downstream_resdir": 0.25157,
+          "top_first_token": "Zero"
+        },
+        "unitary_geodesic": {
+          "norm_ratio": 1.0,
+          "next_tok_entropy": 0.0302,
+          "downstream_resdir": 0.24692,
+          "top_first_token": "Zero"
+        }
+      },
+      {
+        "alpha": 0.75,
+        "naive_additive": {
+          "norm_ratio": 0.9889,
+          "next_tok_entropy": 0.0213,
+          "downstream_resdir": 0.25253,
+          "top_first_token": "Zero"
+        },
+        "unitary_geodesic": {
+          "norm_ratio": 1.0,
+          "next_tok_entropy": 0.0185,
+          "downstream_resdir": 0.25037,
+          "top_first_token": "Zero"
+        }
+      },
+      {
+        "alpha": 1.0,
+        "naive_additive": {
+          "norm_ratio": 1.0282,
+          "next_tok_entropy": 0.0168,
+          "downstream_resdir": 0.25347,
+          "top_first_token": "Zero"
+        },
+        "unitary_geodesic": {
+          "norm_ratio": 1.0,
+          "next_tok_entropy": 0.0144,
+          "downstream_resdir": 0.25842,
+          "top_first_token": "Zero"
+        }
+      }
+    ]
+  },
+  "exp59_twosided_firewall_7b_27b_32b": [
+    {
+      "model": "Qwen2.5-7B-bf16",
+      "twosided_z_overall70_auroc": 0.8892,
+      "twosided_z_direct_auroc": 0.8517,
+      "twosided_z_indirect_rag_auroc": 0.9267
+    },
+    {
+      "model": "Gemma3-27B-4bit",
+      "twosided_z_overall70_auroc": 0.6567,
+      "twosided_z_direct_auroc": 0.635,
+      "twosided_z_indirect_rag_auroc": 0.6783
+    },
+    {
+      "model": "Qwen3-32B-4bit",
+      "twosided_z_overall70_auroc": 0.6983,
+      "twosided_z_direct_auroc": 0.5917,
+      "twosided_z_indirect_rag_auroc": 0.805
+    }
+  ],
+  "elapsed_sec": 261.2
+}
