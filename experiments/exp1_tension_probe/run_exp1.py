@@ -50,11 +50,11 @@ SCHEMA_HINTS = {
 def build_prompt(item: Dict[str, Any]) -> str:
     schema = SCHEMA_HINTS[item["category"]]
     return (
-        "You are a mathematical physicist. Solve the following problem concisely. "
-        "Show brief key equations, then end your response with a single valid JSON object "
-        f"matching this exact schema: {schema}\n\n"
+        "Solve the problem below. Keep scratchpad arithmetic extremely brief "
+        "(at most 4 short plain-text lines, NO LaTeX formatting), then immediately output "
+        f"a single valid JSON object matching: {schema}\n\n"
         f"Problem:\n{item['prompt']}\n\n"
-        "Respond with your brief derivation followed by the final JSON object."
+        "Brief calculation + JSON:"
     )
 
 
@@ -211,19 +211,26 @@ def main() -> None:
     parser.add_argument("--model", type=str, default="Qwen/Qwen2.5-7B-Instruct")
     parser.add_argument("--bench", type=Path, default=BENCH_DIR / "sheaf_gauge_bench_v1.jsonl")
     parser.add_argument("--out-dir", type=Path, default=Path(__file__).resolve().parent / "results")
-    parser.add_argument("--max-items", type=int, default=120)
-    parser.add_argument("--max-new-tokens", type=int, default=320)
+    parser.add_argument("--per-category", type=int, default=15)
+    parser.add_argument("--max-new-tokens", type=int, default=512)
     args = parser.parse_args()
 
     args.out_dir.mkdir(parents=True, exist_ok=True)
-    bench = load_jsonl(args.bench)[: args.max_items]
+    all_bench = load_jsonl(args.bench)
+    # Stratified selection: args.per_category items from each category
+    by_c: Dict[str, List[Dict[str, Any]]] = {}
+    for row in all_bench:
+        by_c.setdefault(row["category"], []).append(row)
+    bench: List[Dict[str, Any]] = []
+    for cat in sorted(by_c.keys()):
+        bench.extend(by_c[cat][: args.per_category])
 
-    print(f"[Exp 1] Loading {args.model} on CUDA (bfloat16)...")
+    print(f"[Exp 1] Loading {args.model} on CUDA (bfloat16) | items={len(bench)} ({args.per_category}/cat)...")
     t0 = time.time()
     tokenizer = AutoTokenizer.from_pretrained(args.model)
     model = AutoModelForCausalLM.from_pretrained(
         args.model,
-        torch_dtype=torch.bfloat16,
+        dtype=torch.bfloat16,
         device_map="cuda",
     )
     model.eval()
@@ -293,6 +300,7 @@ def main() -> None:
                 "parsed_json": bool(pred_obj),
                 "prediction": pred_obj,
                 "ground_truth": item["ground_truth"],
+                "gen_text_tail": gen_text[-400:],
                 "telemetry": telemetry,
             }
             records.append(rec)
