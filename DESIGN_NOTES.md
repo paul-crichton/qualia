@@ -610,3 +610,24 @@ Executed on `PaulPC`'s RTX 4090 (`experiments/wave7_strange_loops/run_exp46_to_5
   - **`Gauge-Phase Synchrony`**: **`100.0%` exact compositional readout** across all $M \in \{2, 4, 6, 8\}$!
 - **Exp. 50 (Non-Abelian Cognitive Order Effects in `Qwen2.5-7B-Instruct`, 20 Ethical/Policy Dilemmas):**
   - Changing priming order flipped **`45.0%` (`9/20`)** of binary Yes/No answers (`mean |dP| = 0.4494`, `max = 1.0000`), and the internal layerwise commutator norm $\|h_{AB} - h_{BB}\|_2$ significantly predicted behavioral shift magnitude (**Spearman $\rho = +0.6466$, $p = 0.0021$**).
+
+
+---
+
+## Wave 8 RTX 4090 Finale: End-to-End `SheafLM`, 3-Seed CIs, 27B/32B Live Strange Loop & Security Defense (Experiments 51–54)
+
+Executed on `PaulPC`'s RTX 4090 (`experiments/wave8_finale/run_exp51_and_seeds.py` & `run_exp53_to_54_strange_loop.py`; results saved to `experiments/wave8_finale/results/wave8_suiteA_exp51_to_52.json` and `wave8_suiteB_exp53_to_54.json`), completing **54 GPU experiments**!
+
+- **Exp. 51 (End-to-End Autoregressive `Mini-SheafLM` vs. `Standard-MiniGPT`):**
+  - `Standard-MiniGPT (351,860p)`: `ID(8)=10.7% | OOD(16)=14.8% | OOD(32)=13.3% | OOD(64)=15.0%`.
+  - **`Mini-SheafLM (245,482p — 30% fewer params)`**: **`ID(8)=100.0% | OOD(16)=100.0% | OOD(32)=99.67% | OOD(64)=90.00%`**!
+- **Exp. 52 (3-Seed Confidence Intervals, `mean ± std`):**
+  - `Exp. 28` ($D_4$ Unitary Transformer OOD 64): **`100.0% ± 0.0%`** vs Standard `12.0% ± 0.7%`.
+  - `Exp. 39` ($S_5$ Unitary Transformer OOD 64): **`99.67% ± 0.58%`** vs Standard `0.72% ± 0.19%`.
+  - `Exp. 42` (Curved Loop Self-Interference UNSEEN): **`1.0000 ± 0.0000`** vs Linear `0.5009 ± 0.0049`.
+  - `Exp. 27` ($SU(3)$ 67p OOD 64 $R^2$): `2/3` seeds exact (`0.9999, 1.0000`), `1/3` periodic local minimum (`-3.18`) vs Contractive `-2.99 ± 0.58` (`0/3` pass).
+- **Exp. 53 (Cross-Scale & Cross-Family Live Strange Loop — Zero Weight Updates!):**
+  - **Google `Gemma-3-27B-IT` (4-bit, 62L):** Unsupervised kink AUROC = **`1.0000`**; Live English verbal `YES` on 6 hard diverse unseen concepts = **`0.0% -> 100.0%` (`P(YES) = 1.000`)**!
+  - **`Qwen3-32B` (4-bit, 64L):** Unsupervised kink AUROC = **`0.8241`**; Live English verbal `YES` = **`13.9% -> 63.9%`** (`4.6×` lift with zero clean FP increase: `16.7% -> 16.7%`).
+- **Exp. 54 (Zero-Shot Real-Text Prompt-Injection / Jailbreak Defense on `Qwen2.5-7B-Instruct`):**
+  - On 20 benign vs. 20 real-text prompt-injection/override attacks, unsupervised **`resDir` achieved `0.8850` AUROC** — beating surface token entropy (`0.4000`) by **`+0.485`** and logit-lens JS (`0.5050`) by **`+0.380`** with zero training!

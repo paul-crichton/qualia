@@ -1,0 +1,107 @@
+{
+  "device": "cuda",
+  "exp51_sheaflm_autoregressive": {
+    "task": "Autoregressive program execution (START op1..opT EVAL -> STATE)",
+    "models": [
+      {
+        "model": "Standard-MiniGPT",
+        "n_params": 351860,
+        "id_8": 0.1067,
+        "ood_16": 0.1483,
+        "ood_32": 0.1333,
+        "ood_64": 0.15
+      },
+      {
+        "model": "Mini-SheafLM (Unitary Fiber)",
+        "n_params": 245482,
+        "id_8": 1.0,
+        "ood_16": 1.0,
+        "ood_32": 0.9967,
+        "ood_64": 0.9
+      }
+    ]
+  },
+  "exp52_three_seed_cis": {
+    "exp27_su3_ood64_r2": {
+      "unitary_67p": {
+        "mean": -0.395,
+        "std": 2.416,
+        "seeds": [
+          0.9999,
+          -3.1847,
+          1.0
+        ]
+      },
+      "contractive_4833p": {
+        "mean": -2.993,
+        "std": 0.578,
+        "seeds": [
+          -3.2359,
+          -3.4099,
+          -2.3332
+        ]
+      }
+    },
+    "exp28_d4_transformer_ood64": {
+      "unitary": {
+        "mean": 1.0,
+        "std": 0.0,
+        "seeds": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "standard": {
+        "mean": 0.12,
+        "std": 0.0072,
+        "seeds": [
+          0.122,
+          0.126,
+          0.112
+        ]
+      }
+    },
+    "exp39_s5_transformer_ood64": {
+      "unitary": {
+        "mean": 0.9967,
+        "std": 0.0058,
+        "seeds": [
+          1.0,
+          0.99,
+          1.0
+        ]
+      },
+      "standard": {
+        "mean": 0.0072,
+        "std": 0.0019,
+        "seeds": [
+          0.0083,
+          0.005,
+          0.0083
+        ]
+      }
+    },
+    "exp42_self_interference_unseen6": {
+      "curved_loop": {
+        "mean": 1.0,
+        "std": 0.0,
+        "seeds": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "linear_probe": {
+        "mean": 0.5009,
+        "std": 0.0049,
+        "seeds": [
+          0.5051,
+          0.5021,
+          0.4955
+        ]
+      }
+    }
+  },
+  "elapsed_sec": 738.0
+}

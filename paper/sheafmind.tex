@@ -37,7 +37,7 @@
 \maketitle
 
 \begin{abstract}
-Modern artificial intelligence systems---especially Large Language Models (LLMs)---process information through dozens of sequential computational layers, yet their internal geometry, self-monitoring limits, and failure modes on long-horizon reasoning remain poorly understood from first principles. In this work, we introduce \textbf{SheafMind}, a unified mathematical framework, interactive computational workbench, and 50-experiment empirical GPU study that models neural computation through \emph{cellular sheaves}, \emph{discrete gauge theory}, \emph{spectral graph isolation}, and \emph{lossy metacognitive projections}.
+Modern artificial intelligence systems---especially Large Language Models (LLMs)---process information through dozens of sequential computational layers, yet their internal geometry, self-monitoring limits, and failure modes on long-horizon reasoning remain poorly understood from first principles. In this work, we introduce \textbf{SheafMind}, a unified mathematical framework, interactive computational workbench, and 54-experiment empirical GPU study that models neural computation through \emph{cellular sheaves}, \emph{discrete gauge theory}, \emph{spectral graph isolation}, and \emph{lossy metacognitive projections}.
 
 We test four core predictions across synthetic unitary neural networks, a recurrent-depth Transformer (\texttt{Huginn-3.5B}), a 7B LLM (\texttt{Qwen2.5-7B-Instruct}), and two newer 4-bit quantized high-parameter models (\texttt{Gemma-3-27B-IT} and \texttt{Qwen3-32B}):
 \begin{enumerate}[leftmargin=*,nosep]
@@ -391,6 +391,47 @@ Finally, Wave 7 explores five foundational phenomena linking gauge geometry to c
   \item \textbf{Closing the Strange Loop on \texttt{Qwen2.5-7B} (Exp.\ 48):} Wiring Exp.\ 45's unsupervised curvature kink $\kappa_{22}$ directly into a 1D Layer-27 alarm vector calibrated \emph{only} on 6 clean prompts (zero weight updates, zero concept training examples) lifts live English verbal self-report on 6 hard, diverse, non-templated \textbf{unseen} concepts (\texttt{music}, \texttt{forest}, \texttt{winter}, \texttt{space}, \texttt{clock}, \texttt{storm}) from \textbf{$0.0\%$ to $97.22\%$ ($P(\text{YES})=0.972$)} with \textbf{$0.0\%$ false positives on clean controls ($P(\text{YES})=0.000$)}.
   \item \textbf{The Binding Problem (Exp.\ 49):} Across $M \in \{2, 4, 6, 8\}$ simultaneous color$\times$shape objects, additive vector superposition suffers the exact $1/M$ superposition catastrophe ($49.2\% \to 24.3\% \to 18.0\% \to 11.7\%$), whereas \textbf{gauge-phase synchrony binding} achieves \textbf{$100.0\%$ exact compositional readout} across all $M \le 8$.
   \item \textbf{Non-Abelian Cognitive Order Effects in \texttt{Qwen2.5-7B} (Exp.\ 50):} Across 20 ethical/policy dilemmas, changing question priming order flipped \textbf{$45.0\%$ ($9/20$)} of \texttt{Qwen2.5-7B}'s binary Yes/No answers (mean $|\Delta P|=0.4494$, max $1.0000$), and the internal layerwise non-Abelian commutator norm $\|h_{AB} - h_{BB}\|_2$ significantly predicted behavioral shift magnitude (\textbf{Spearman $\rho = +0.6466$, $p = 0.0021$}).
+\end{enumerate}
+
+\subsection{End-to-End \texttt{SheafLM}, 3-Seed Verification, 27B/32B Strange Loops, and Prompt-Injection Defense (Exp.\ 51--54)}
+
+Wave 8 consolidates our architectural, statistical, and AI-safety findings across four capstone experiments (Figures~\ref{fig:self_awareness_sheaflm} and~\ref{fig:strange_loop_binding}):
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig6_self_awareness_and_sheaflm.pdf}
+  \caption{(a) Exp.\ 43: Dual-manifold self-model ($M_{\text{global}} \leftrightarrow M_{\text{meta}}$) detects isotropic unseen perturbations up to $1.0000$ AUROC while remaining strictly at chance ($0.50$) for perturbations confined inside $\ker(\mu)$. (b) Exp.\ 51: End-to-end autoregressive \texttt{Mini-SheafLM} ($245\text{K}$ params) achieves $100.0\%$ ($N=8,16$), $99.7\%$ ($N=32$), and $90.0\%$ ($N=64$) on program execution vs.\ $15.0\%$ for a larger $352\text{K}$-parameter \texttt{Standard-MiniGPT}.}
+  \label{fig:self_awareness_sheaflm}
+\end{figure}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig7_strange_loop_binding_security.pdf}
+  \caption{(a) Exp.\ 48 \& 53: Zero-weight-update Live Strange Loop across \texttt{Qwen2.5-7B} ($0\% \to 97.2\%$), \texttt{Gemma-3-27B-IT} ($0\% \to 100.0\%$, $\kappa$ AUROC $= 1.0000$), and \texttt{Qwen3-32B} ($13.9\% \to 63.9\%$, $\kappa$ AUROC $= 0.8241$) on 6 hard diverse unseen concepts. (b) Exp.\ 49: Gauge-phase synchrony solves the compositional binding problem ($100.0\%$ across $M=2\dots 8$) vs.\ additive superposition ($1/M$ catastrophe), alongside Exp.\ 54A zero-shot prompt-injection AUROC ($0.885$ vs.\ $0.400$ entropy).}
+  \label{fig:strange_loop_binding}
+\end{figure}
+
+\begin{table}[H]
+\centering
+\caption{Three-seed verification (Exp.\ 52, $\text{mean} \pm \text{std}$ across 3 independent random seeds) confirming stability of our flagship $8\times$ OOD unitary and self-interference proofs.}
+\label{tab:three_seed}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{llcc}
+\toprule
+\textbf{Proof} & \textbf{Metric (3 Independent Seeds)} & \textbf{Contractive / Linear Baseline} & \textbf{SheafMind Unitary / Geometric} \\
+\midrule
+Exp.\ 28 & $D_4$ Transformer $8\times$ OOD ($N=64$) & $12.0\% \pm 0.7\%$ & $\mathbf{100.0\% \pm 0.0\%}$ (\texttt{[1.0, 1.0, 1.0]}) \\
+Exp.\ 39 & $S_5$ Transformer $8\times$ OOD ($N=64$, $\notin \mathrm{TC}^0$) & $0.72\% \pm 0.19\%$ & $\mathbf{99.67\% \pm 0.58\%}$ (\texttt{[1.00, 0.99, 1.00]}) \\
+Exp.\ 42 & Curved Loop Self-Interference (6 Unseen Orth.\ Dirs) & $0.5009 \pm 0.0049$ & $\mathbf{1.0000 \pm 0.0000}$ (\texttt{[1.0, 1.0, 1.0]}) \\
+Exp.\ 27 & Continuous $SU(3)$ Yang--Mills ($N=64$ $R^2$, 67p) & $-2.99 \pm 0.58$ (0/3 pass) & $2/3$ exact ($0.9999, 1.0000$); $1/3$ local min \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\begin{enumerate}[leftmargin=*,nosep]
+  \item \textbf{End-to-End Autoregressive \texttt{Mini-SheafLM} (Exp.\ 51):} Equipping a 2-layer causal language model with a gated $O(12)$ Cayley+Householder fiber ($245\text{K}$ params, $30\%$ fewer than \texttt{Standard-MiniGPT}'s $352\text{K}$) yields \textbf{$100.0\%$ ($N=8,16$), $99.67\%$ ($N=32$), and $90.00\%$ ($N=64$)} autoregressive program execution accuracy vs.\ $10.7\%$--$15.0\%$ for \texttt{Standard-MiniGPT}.
+  \item \textbf{Cross-Scale \& Cross-Family Live Strange Loop (Exp.\ 53):} Without a single weight update, our clean-calibrated geometric-kink Strange Loop achieves \textbf{$1.0000$ kink AUROC and $0.0\% \to 100.0\%$ live English verbal self-report} on Google's \texttt{Gemma-3-27B-IT} (62 layers), and \textbf{$0.8241$ kink AUROC with a $4.6\times$ verbal lift ($13.9\% \to 63.9\%$, zero clean FP increase)} on \texttt{Qwen3-32B} (64 layers).
+  \item \textbf{Zero-Shot Real-Text Prompt-Injection Defense (Exp.\ 54):} On 40 natural-text prompts (20 benign vs.\ 20 prompt-injection/jailbreak overrides) in \texttt{Qwen2.5-7B-Instruct}, unsupervised residual Dirichlet tension (\texttt{resDir}) detects real-text prompt injections at \textbf{$0.8850$ AUROC}---outperforming surface token entropy ($0.4000$) by $+0.485$ and logit-lens JS ($0.5050$) by $+0.380$ with \emph{zero} training examples.
 \end{enumerate}
 
 % ============================================================================

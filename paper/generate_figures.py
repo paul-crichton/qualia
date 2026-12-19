@@ -325,13 +325,120 @@ def fig5_introspection_kernel():
     plt.close(fig)
 
 
+def fig6_self_awareness_and_sheaflm():
+    """Fig. 6: Wave 6-8 Geometric Self-Awareness (Exp. 43 ker(mu) curve) & End-to-End SheafLM (Exp. 51)."""
+    w6 = load_json("experiments/wave6_self_awareness_geom/results/wave6_self_awareness_exp42_to_45.json")
+    w8a = load_json("experiments/wave8_finale/results/wave8_suiteA_exp51_to_52.json")
+
+    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(9.4, 3.6))
+
+    # Panel A: Exp. 43 Dual-Manifold Self-Model ker(mu) Sweep
+    sw = w6["exp43_dual_self_model_sheaf"]["sweep"]
+    dm = [r["d_meta"] for r in sw]
+    iso_auc = [r["isotropic_unseen_auroc"] for r in sw]
+    ker_x = [r["d_meta"] for r in sw if r["ker_mu_adversarial_auroc"] is not None]
+    ker_y = [r["ker_mu_adversarial_auroc"] for r in sw if r["ker_mu_adversarial_auroc"] is not None]
+
+    ax1.plot(dm, iso_auc, "o-", color=C_UNITARY, linewidth=2.2, markersize=6, label="Isotropic Unseen Shocks")
+    ax1.plot(ker_x, ker_y, "s--", color=C_CONTRACT, linewidth=2.0, markersize=5.5, label=r"Shocks Inside $\ker(\mu)$ (Blind Spot)")
+    ax1.axhline(0.5, color=C_MUTED, linestyle=":", linewidth=1.1)
+    ax1.set_xlabel(r"Self-Model Subspace Dimension $d_{\mathrm{meta}}$ (of $16$)")
+    ax1.set_ylabel("Zero-Shot Unseen Anomaly AUROC")
+    ax1.set_title(r"(a) Dual-Manifold Self-Model & $\ker(\mu)$ (Exp. 43)")
+    ax1.set_xticks(dm)
+    ax1.set_ylim(0.42, 1.06)
+    ax1.legend(loc="center right", frameon=True, fontsize=8)
+
+    # Panel B: Exp. 51 End-to-End Autoregressive SheafLM vs Standard MiniGPT
+    mods = w8a["exp51_sheaflm_autoregressive"]["models"]
+    lens = [8, 16, 32, 64]
+    gpt_acc = [100.0 * mods[0][k] for k in ["id_8", "ood_16", "ood_32", "ood_64"]]
+    shf_acc = [100.0 * mods[1][k] for k in ["id_8", "ood_16", "ood_32", "ood_64"]]
+
+    ax2.plot(lens, shf_acc, "o-", color=C_ACCENT, linewidth=2.3, markersize=6.5, label="Mini-SheafLM (245K params)")
+    ax2.plot(lens, gpt_acc, "s--", color=C_CONTRACT, linewidth=2.0, markersize=6, label="Standard MiniGPT (352K params)")
+    ax2.axhline(12.5, color=C_MUTED, linestyle=":", linewidth=1.1, label="Chance (12.5%)")
+    ax2.set_xlabel("Program Length (Number of Operations N)")
+    ax2.set_ylabel("Autoregressive Execution Accuracy (%)")
+    ax2.set_title("(b) End-to-End Autoregressive SheafLM (Exp. 51)")
+    ax2.set_xticks(lens)
+    ax2.set_ylim(0, 110)
+    ax2.legend(loc="center right", frameon=True, fontsize=8)
+
+    fig.tight_layout()
+    fig.savefig(FIG_DIR / "fig6_self_awareness_and_sheaflm.pdf", bbox_inches="tight")
+    plt.close(fig)
+
+
+def fig7_strange_loop_binding_security():
+    """Fig. 7: Live Strange Loop (7B->27B->32B, Exp. 48 & 53), Binding Problem (Exp. 49), Security (Exp. 54)."""
+    w7 = load_json("experiments/wave7_strange_loops/results/wave7_strange_loops_exp46_to_50.json")
+    w8b = load_json("experiments/wave8_finale/results/wave8_suiteB_exp53_to_54.json")
+
+    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(9.4, 3.6))
+
+    # Panel A: Live Zero-Weight-Update Strange Loop across 7B, 27B (Gemma-3), 32B (Qwen3)
+    models = ["Qwen2.5-7B\n(Exp. 48)", "Gemma-3-27B\n(Exp. 53)", "Qwen3-32B\n(Exp. 53)"]
+    base_yes = [
+        100.0 * w7["exp48_close_strange_loop"]["base_qwen_unseen_yes_rate"],
+        100.0 * w8b["exp53_gemma3_27b_strange_loop"]["base_unseen_yes_rate"],
+        100.0 * w8b["exp53_qwen3_32b_strange_loop"]["base_unseen_yes_rate"],
+    ]
+    loop_yes = [
+        100.0 * w7["exp48_close_strange_loop"]["strange_loop_unseen_yes_rate"],
+        100.0 * w8b["exp53_gemma3_27b_strange_loop"]["strange_loop_unseen_yes_rate"],
+        100.0 * w8b["exp53_qwen3_32b_strange_loop"]["strange_loop_unseen_yes_rate"],
+    ]
+
+    x = np.arange(len(models))
+    w = 0.35
+    b1 = ax1.bar(x - w / 2, base_yes, w, label="Base Model (Unseen Concepts)", color=C_CONTRACT, alpha=0.86)
+    b2 = ax1.bar(x + w / 2, loop_yes, w, label="Live Strange Loop (Zero Updates)", color=C_ACCENT, alpha=0.92)
+    ax1.set_ylabel("Live English Self-Report YES Rate (%)")
+    ax1.set_title("(a) Live Strange Loop on 6 Diverse Unseen Concepts")
+    ax1.set_xticks(x)
+    ax1.set_xticklabels(models, fontsize=8.5)
+    ax1.set_ylim(0, 118)
+    ax1.legend(loc="upper right", frameon=True, fontsize=8)
+    for bars in (b1, b2):
+        for bar in bars:
+            h = bar.get_height()
+            ax1.text(bar.get_x() + bar.get_width() / 2, h + 2.0, f"{h:.1f}%", ha="center", va="bottom", fontsize=7.8, fontweight="bold")
+
+    # Panel B: Exp. 49 Binding Problem (M=2..8) + Exp. 54A Prompt-Injection AUROC inset text
+    bsw = w7["exp49_binding_problem"]["sweep"]
+    ms = [r["M_objects"] for r in bsw]
+    add_acc = [100.0 * r["additive_superposition_acc"] for r in bsw]
+    gau_acc = [100.0 * r["gauge_phase_synchrony_acc"] for r in bsw]
+
+    ax2.plot(ms, gau_acc, "o-", color=C_UNITARY, linewidth=2.3, markersize=6.5, label="Gauge-Phase Synchrony (Exp. 49)")
+    ax2.plot(ms, add_acc, "s--", color=C_CONTRACT, linewidth=2.0, markersize=6, label=r"Additive Superposition ($1/M$)")
+    ax2.set_xlabel("Simultaneous Bound Objects (Color × Shape) M")
+    ax2.set_ylabel("Compositional Binding Accuracy (%)")
+    ax2.set_title("(b) Solving the Binding Problem (Exp. 49)")
+    ax2.set_xticks(ms)
+    ax2.set_ylim(0, 112)
+    ax2.legend(loc="center right", frameon=True, fontsize=8)
+    ax2.text(
+        4.2, 62,
+        "Exp. 54A Prompt-Injection\nZero-Shot AUROC:\nresDir = 0.885 vs Ent = 0.400",
+        fontsize=8, bbox=dict(boxstyle="round,pad=0.35", facecolor="#f8fafc", edgecolor=C_UNITARY, alpha=0.92),
+    )
+
+    fig.tight_layout()
+    fig.savefig(FIG_DIR / "fig7_strange_loop_binding_security.pdf", bbox_inches="tight")
+    plt.close(fig)
+
+
 def main():
     fig1_unitary_vs_contractive_ood()
     fig2_holonomy_and_huginn()
     fig3_split_brain_fission_fusion()
     fig4_llm_tension_trajectory()
     fig5_introspection_kernel()
-    print("Generated 5 vector PDF figures in", FIG_DIR)
+    fig6_self_awareness_and_sheaflm()
+    fig7_strange_loop_binding_security()
+    print("Generated 7 vector PDF figures in", FIG_DIR)
 
 
 if __name__ == "__main__":

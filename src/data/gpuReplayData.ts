@@ -238,4 +238,12 @@ export const UNITARY_OOD_ROWS: UnitaryOodRow[] = [
     unitaryOod64: '99.8%',
     contractiveOod64: '15.2%',
   },
+  {
+    exp: 'Exp. 51',
+    task: 'End-to-End Autoregressive Mini-SheafLM',
+    unitaryParams: 245482,
+    contractiveParams: 351860,
+    unitaryOod64: '90.0%',
+    contractiveOod64: '15.0%',
+  },
 ];

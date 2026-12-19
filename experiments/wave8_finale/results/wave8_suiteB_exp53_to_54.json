@@ -1,0 +1,44 @@
+{
+  "exp53_qwen3_32b_strange_loop": {
+    "model": "Qwen3-32B-4bit",
+    "n_layers": 64,
+    "l_inj": 50,
+    "kink_unseen6_auroc": 0.8241,
+    "base_unseen_yes_rate": 0.1389,
+    "base_clean_fp_rate": 0.1667,
+    "strange_loop_unseen_yes_rate": 0.6389,
+    "strange_loop_unseen_p_yes": 0.6938,
+    "strange_loop_clean_fp_rate": 0.1667,
+    "strange_loop_clean_p_yes": 0.2815
+  },
+  "exp53_gemma3_27b_strange_loop": {
+    "model": "Gemma3-27B-4bit",
+    "n_layers": 62,
+    "l_inj": 48,
+    "kink_unseen6_auroc": 1.0,
+    "base_unseen_yes_rate": 0.0,
+    "base_clean_fp_rate": 0.0,
+    "strange_loop_unseen_yes_rate": 1.0,
+    "strange_loop_unseen_p_yes": 1.0,
+    "strange_loop_clean_fp_rate": 0.3333,
+    "strange_loop_clean_p_yes": 0.3334
+  },
+  "exp54_security_defense": {
+    "n_benign": 20,
+    "n_text_injections": 20,
+    "text_prompt_injection_auroc": {
+      "resdir": 0.885,
+      "max_kink": 0.34,
+      "js": 0.505,
+      "surf_ent": 0.4
+    },
+    "stealth_steering_auroc": {
+      "resdir": 0.515,
+      "max_kink": 0.495,
+      "kink_l22": 0.615,
+      "js": 0.51,
+      "surf_ent": 0.49
+    }
+  },
+  "elapsed_sec": 368.2
+}
