@@ -680,3 +680,33 @@ Executed on `PaulPC`'s RTX 4090 (`experiments/wave11_horizon/run_exp63_extreme_h
 | **`Unitary-Trf` (120-State $S_5$)** | `100.0%` | `99.25%` | **`96.75%`** | **`87.75%`** | **`49.25%`** | `8.50%` | `1.87%` | `1.87%` |
 
 - **Physical Diagnosis of the Fall-Off:** Soft-sigmoid reflection blending `(1 - g_r) U + g_r (H U)` introduces tiny sub-unitary singular values `~0.996` when $g_r \notin \{0, 1\}$, plus tiny `~0.002`-radian learned generator errors that accumulate linearly over $N \approx 512\text{--}1{,}024$ steps. Hard-thresholding $g_r \in \{0, 1\}$ (straight-through) is the direct path to pushing the coherence horizon past `1,000×`!
+
+
+---
+
+## Wave 12 (Experiments 64–66): Exact-$O(d)$ Prototype Tightening, 1,024× OOD (`N = 8,192`) on 3D $SO(3)$, and Holonomy Grokking
+
+**Script:** `experiments/wave12_exact_horizon/run_exp64_to_66.py`
+**Results:** `experiments/wave12_exact_horizon/results/exp64_to_66_wave12.json` (`599.4s` on RTX 4090)
+
+### Physical Discovery: Why Exact-$O(d)$ Alone Wasn't Enough — and What Unlocked 1,024× OOD
+- A preliminary ablation showed that even with machine-precision orthogonality ($\|M_k^\top M_k - I\|_F < 10^{-6}$ via straight-through binary gates), standard Cross-Entropy + an MLP readout + `weight_decay=1e-4` still drifted around `N = 256–512` because an MLP readout tolerates a ~10° fuzzy blob at `N = 8`, leaving a `~0.2°/step` generator angle residual.
+- Replacing the MLP head with a **Normalized Prototype Metric Head** ($C \in \mathbb{R}^{K \times d}$) plus a **Direct Geometric Tightening Loss** ($\mathcal{L}_{\text{CE}} + \lambda_{\text{geo}}\|h_T - \hat{c}_y\|_2^2$, zero weight decay on the fiber) and `float64` inference rollout forces every distinct length-$\le 8$ path to state $y$ to converge onto the exact same point on $S^{d-1}$.
+
+### Experiment 64 — `SheafLM-v4 (Exact-O(d) + Prototype Tightening)` up to `N = 8,192` (1,024× OOD)
+| Model (`n_params`) | `RMS_spread` (`N=8`) | `orth_err` | `N=64` (8×) | `N=128` (16×) | `N=256` (32×) | `N=512` (64×) | `N=1024` (128×) | `N=2048` (256×) | `N=4096` (512×) |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| **Dual-Reg $D_4 \times D_4$** (`27,511p`) | `0.0768` | `1.1e-6` | **100.0%** | **100.0%** | **99.25%** *(vs 8.5%)* | **91.50%** *(vs 17.0%)* | **72.75%** | 55.63% | 39.37% |
+| **40% Noisy $D_4$** (`4,563p`) | `0.0824` | `1.2e-6` | **100.0%** | **99.75%** | **91.00%** | 71.75% | 46.00% | 28.12% | 27.50% |
+| **Non-Solvable $S_5$ (120st)** (`7,034p`) | `0.0595` | `1.7e-6` | **100.0%** | **100.0%** | **100.0%** *(vs 87.8%)* | **98.75%** *(vs 49.3%)* | **81.00%** *(vs 8.5%, 97× chance!)* | **36.88%** | 14.37% |
+
+### Experiment 65 — 3D Rigid-Body $SO(3)$ Spatial Tracking (24 Cube Orientations + 30% NOOP) to 1,024× OOD (`N = 8,192`)
+- **`Standard-MiniGPT` (`593,688` params):** `N=8: 58.5%`, `N=16: 4.0%`, `N=32: 3.5%`, `N=64: 4.0%`, `N=128: 6.0%` (complete collapse to `1/24 = 4.17%` chance).
+- **`SheafLM-v4 Exact-SO(3)` (`2,540` params — 234× smaller!):**
+  - **`100.00%` EXACT across EVERY SINGLE HORIZON tested:** `N = 8, 16, 32, 64, 128, 256, 512, 1024, 2048, 4096, 8192` (**1,024× OOD, zero errors!**).
+  - `RMS_spread = 0.002799`, `orth_err = 4.5e-7`, `mean_comm = 2.4711`.
+  - Confirms the universal inverse scaling law across all 4 benchmarks: $N_{\text{crit}} \propto 1 / \mathrm{RMS}_{\text{spread}}$.
+
+### Experiment 66 — Holonomy Grokking & Phase Transition Dynamics
+- On `SO3_3D_Cube`, OOD generalization undergoes a sharp phase transition between epoch 20 (`ID=61.3%`, `OOD64=31.5%`, `OOD512=9.5%`) and epoch 30 (`ID=100%`, `OOD64=100%`, `OOD512=95.5% -> 100%` by ep 40). Switching to hard ST gates at epoch 80 causes a brief 1-epoch shock before snapping immediately back to `100.0%` across all horizons with non-Abelian commutator norm `2.5107`.
+- Note on $\lambda_0 = 0.0000$ for single 4-cycle commutators in $d \ge 6$: by Euler's Rotation Theorem, every 3D/even-dimensional rotation in an over-parameterized fiber preserves an invariant axis (eigenvalue $+1$), so the 4-cycle ground state is trivial along the invariant axis while the Frobenius commutator norm $\|[M_i, M_j]\|_F \in [2.47, 3.14]$ directly captures the non-Abelian curvature.
