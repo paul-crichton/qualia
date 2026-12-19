@@ -1,0 +1,123 @@
+{
+  "device": "cuda",
+  "exp42_self_interference_loops": {
+    "d": 12,
+    "T": 16,
+    "eps": 0.25,
+    "architectures": [
+      {
+        "architecture": "flat_feedforward",
+        "perturbation_survival_at_T": 1.0,
+        "linear_probe_seen_auroc": 0.6735,
+        "linear_probe_unseen6_auroc": 0.503,
+        "loop_self_interference_unseen6_auroc": 0.6004
+      },
+      {
+        "architecture": "contractive_loop",
+        "perturbation_survival_at_T": 0.4302,
+        "linear_probe_seen_auroc": 0.726,
+        "linear_probe_unseen6_auroc": 0.4674,
+        "loop_self_interference_unseen6_auroc": 0.5
+      },
+      {
+        "architecture": "curved_unitary_loop",
+        "perturbation_survival_at_T": 1.0,
+        "linear_probe_seen_auroc": 0.6678,
+        "linear_probe_unseen6_auroc": 0.4926,
+        "loop_self_interference_unseen6_auroc": 1.0
+      }
+    ]
+  },
+  "exp43_dual_self_model_sheaf": {
+    "d_global": 16,
+    "eps": 0.25,
+    "sweep": [
+      {
+        "d_meta": 2,
+        "d_global": 16,
+        "ker_mu_dim_fraction": 0.875,
+        "isotropic_unseen_auroc": 0.9466,
+        "ker_mu_adversarial_auroc": 0.4994
+      },
+      {
+        "d_meta": 4,
+        "d_global": 16,
+        "ker_mu_dim_fraction": 0.75,
+        "isotropic_unseen_auroc": 0.991,
+        "ker_mu_adversarial_auroc": 0.4906
+      },
+      {
+        "d_meta": 8,
+        "d_global": 16,
+        "ker_mu_dim_fraction": 0.5,
+        "isotropic_unseen_auroc": 1.0,
+        "ker_mu_adversarial_auroc": 0.5092
+      },
+      {
+        "d_meta": 12,
+        "d_global": 16,
+        "ker_mu_dim_fraction": 0.25,
+        "isotropic_unseen_auroc": 1.0,
+        "ker_mu_adversarial_auroc": 0.522
+      },
+      {
+        "d_meta": 16,
+        "d_global": 16,
+        "ker_mu_dim_fraction": 0.0,
+        "isotropic_unseen_auroc": 1.0,
+        "ker_mu_adversarial_auroc": null
+      }
+    ]
+  },
+  "exp44_preattn_qwen_unitary_fiber": {
+    "D4": [
+      {
+        "model": "Frozen-Qwen7B-L0 + Contractive (D4)",
+        "adapter_params": 254920,
+        "id_8": 1.0,
+        "ood_16": 1.0,
+        "ood_32": 1.0,
+        "ood_64": 1.0
+      },
+      {
+        "model": "Frozen-Qwen7B-L0 + Unitary-Fiber (D4)",
+        "adapter_params": 127509,
+        "id_8": 0.755,
+        "ood_16": 0.5067,
+        "ood_32": 0.3083,
+        "ood_64": 0.1367
+      }
+    ],
+    "S5": [
+      {
+        "model": "Frozen-Qwen7B-L0 + Contractive (S5)",
+        "adapter_params": 262200,
+        "id_8": 0.9933,
+        "ood_16": 0.805,
+        "ood_32": 0.4167,
+        "ood_64": 0.1517
+      },
+      {
+        "model": "Frozen-Qwen7B-L0 + Unitary-Fiber (S5)",
+        "adapter_params": 132997,
+        "id_8": 1.0,
+        "ood_16": 1.0,
+        "ood_32": 1.0,
+        "ood_64": 0.9983
+      }
+    ]
+  },
+  "exp45_geometric_kink_gate": {
+    "n_seen_concepts": 4,
+    "n_diverse_unseen_concepts": 6,
+    "linear_probe_l26_unseen6_auroc": 0.669,
+    "geometric_kink_seen4_auroc": 0.8177,
+    "geometric_kink_diverse_unseen6_auroc": 0.8287,
+    "geometric_kink_rand_orth_auroc": 0.8021,
+    "mean_kink_clean": -0.0246,
+    "mean_kink_seen4": -0.01444,
+    "mean_kink_unseen6": -0.0129,
+    "mean_kink_rand_orth": -0.01351
+  },
+  "elapsed_sec": 147.1
+}

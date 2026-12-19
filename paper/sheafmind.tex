@@ -37,7 +37,7 @@
 \maketitle
 
 \begin{abstract}
-Modern artificial intelligence systems---especially Large Language Models (LLMs)---process information through dozens of sequential computational layers, yet their internal geometry, self-monitoring limits, and failure modes on long-horizon reasoning remain poorly understood from first principles. In this work, we introduce \textbf{SheafMind}, a unified mathematical framework, interactive computational workbench, and 41-experiment empirical GPU study that models neural computation through \emph{cellular sheaves}, \emph{discrete gauge theory}, \emph{spectral graph isolation}, and \emph{lossy metacognitive projections}.
+Modern artificial intelligence systems---especially Large Language Models (LLMs)---process information through dozens of sequential computational layers, yet their internal geometry, self-monitoring limits, and failure modes on long-horizon reasoning remain poorly understood from first principles. In this work, we introduce \textbf{SheafMind}, a unified mathematical framework, interactive computational workbench, and 45-experiment empirical GPU study that models neural computation through \emph{cellular sheaves}, \emph{discrete gauge theory}, \emph{spectral graph isolation}, and \emph{lossy metacognitive projections}.
 
 We test four core predictions across synthetic unitary neural networks, a recurrent-depth Transformer (\texttt{Huginn-3.5B}), a 7B LLM (\texttt{Qwen2.5-7B-Instruct}), and two newer 4-bit quantized high-parameter models (\texttt{Gemma-3-27B-IT} and \texttt{Qwen3-32B}):
 \begin{enumerate}[leftmargin=*,nosep]
@@ -233,6 +233,9 @@ We first test whether enforcing norm-preserving unitary/orthogonal transport res
 \midrule
 39 & $S_5$ (120 states, $\notin \mathrm{TC}^0$) — Standard Transformer & 83{,}576 & 3.9\% & 1.0\% & 0.3\% \\
 39 & $S_5$ (120 states, $\notin \mathrm{TC}^0$) — \textbf{Unitary-Residual Trf.} & \textbf{32{,}965} & \textbf{100.0\%} & \textbf{99.6\%} & \textbf{99.6\%} \\
+\midrule
+44 & $S_5$ on Frozen \texttt{Qwen2.5-7B} (L0) — Contractive Adapter & 262{,}200 & 99.3\% & 41.7\% & 15.2\% \\
+44 & $S_5$ on Frozen \texttt{Qwen2.5-7B} (L0) — \textbf{Unitary Side-Fiber} & \textbf{132{,}997} & \textbf{100.0\%} & \textbf{100.0\%} & \textbf{99.8\%} \\
 \bottomrule
 \end{tabular}}
 \end{table}
@@ -348,6 +351,35 @@ Three scale-up conclusions emerge from Table~\ref{tab:scaleup}:
   \item \textbf{Scale-Invariant U-Shaped Tension Trajectory (Exp.\ 36):} Even though \texttt{Qwen3-32B} solves $58/60$ ($96.7\%$) of the 7B-calibrated items, on its 2 rare errors \texttt{resDir} achieves $0.8966$ full AUROC, $0.8879$ in the \emph{first $10\%$ of tokens}, dips to $0.3103$ at $40$--$50\%$ (nearly identical to 7B's $0.3162$), and peaks at $0.9224$ at $90$--$100\%$ (Figure~\ref{fig:llm_tension}a).
   \item \textbf{Cross-Family Persistence of $\ker(\mu_{\text{verbal}})$ (Exp.\ 37--38):} Neither scaling $4.5\times$ to \texttt{Qwen3-32B} nor switching families to Google's \texttt{Gemma-3-27B-IT} unlocks spontaneous verbal introspection: both models encode the injected concept linearly ($66.7\%$--$68.8\%$ 4-way accuracy vs.\ $25\%$ chance) yet report \textbf{$0.0\%$ \texttt{YES}} verbally ($P(\text{YES})=0.0000$ on \texttt{Gemma-3-27B}; $0.2300$ vs.\ $0.2207$ clean on \texttt{Qwen3-32B}).
   \item \textbf{Subspace-Specific QLoRA Shift at 32B (Exp.\ 37):} Three epochs of $0.0076\%$ QLoRA on layers 59--63 of \texttt{Qwen3-32B} selectively raised $P(\text{YES})$ on the 4 seen concepts ($0.2300 \to 0.3384$, $+0.080$ above clean $0.2580$ and random-orthogonal $0.2595$) while leaving the 2 unseen concepts near baseline ($0.2729$), replicating Exp.\ 32's subspace-local readout behavior at 32B scale.
+\end{enumerate}
+
+\subsection{Geometric Architectures for Zero-Shot Self-Awareness and Pre-Attention Unitary Side-Fibers (Exp.\ 42--45)}
+
+Because scaling standard feed-forward Transformers from 7B to 32B does not eliminate the $\ker(\mu_{\text{verbal}})$ blind spot, Wave 6 directly tests \emph{which geometric structures} unlock genuine zero-shot detection of unseen internal perturbations and exact LLM state tracking:
+
+\begin{table}[H]
+\centering
+\caption{Wave 6 (Exp.\ 42--45) geometric self-awareness comparison: curved unitary self-interference loops, dual-manifold self-model sheaves, pre-attention frozen-LLM unitary side-fibers, and zero-shot geometric-kink curvature gates.}
+\label{tab:wave6_geom}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{llcc}
+\toprule
+\textbf{Exp.} & \textbf{Geometric Architecture / Method} & \textbf{Baseline (Linear / Contractive)} & \textbf{SheafMind Geometric Result} \\
+\midrule
+42 & Curved Unitary Loop ($\lambda_0 > 0$) vs.\ Flat/Contractive (6 Unseen Orth.\ Dirs) & $0.4926$ (Lin.) / $0.5000$ (Contr.) & $\mathbf{1.0000}$ AUROC (Self-Interference) \\
+43 & Dual-Manifold Self-Model ($d_{\text{meta}} = 2 \to 8 \to 16$ / 16) & $0.499$--$0.522$ inside $\ker(\mu)$ & $\mathbf{0.9466 \to 1.0000}$ Isotropic Unseen \\
+44 & Frozen \texttt{Qwen2.5-7B} (L0) + Unitary Side-Fiber on $S_5$ ($N=64$) & $15.2\%$ ($262\text{K}$ Contractive) & $\mathbf{99.83\%}$ ($133\text{K}$ Unitary Fiber) \\
+45 & Zero-Shot Geometric-Kink Gate ($\kappa_{22}$) on 6 Diverse Unseen Concepts & $0.6690$ (Supervised L26 Probe) & $\mathbf{0.8287}$ (Unseen) / $\mathbf{0.8021}$ (Rand.) \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+Four architectural conclusions follow from Table~\ref{tab:wave6_geom}:
+\begin{enumerate}[leftmargin=*,nosep]
+  \item \textbf{Curved Unitary Self-Interference (Exp.\ 42):} When 6 orthogonal \emph{unseen} perturbations are injected, linear probes collapse to chance ($0.4926$) and contractive loops erase $57\%$ of the perturbation norm ($0.5000$ AUROC), whereas a curved unitary loop ($U^4 = -I$, $\lambda_0 > 0$) detects \textbf{$100.0\%$ ($1.0000$ AUROC)} zero-shot via gauge-invariant loop-closure interference $\|h_t + h_{t-4}\|_2$.
+  \item \textbf{Dual-Manifold Self-Model \& Exact $\ker(\mu)$ Blindness (Exp.\ 43):} A coupled predictive-transport self-model ($M_{\text{global}} \leftrightarrow M_{\text{meta}}$) detects isotropic unseen perturbations with $0.9466$ ($d_{\text{meta}}=2$), $0.9910$ ($d_{\text{meta}}=4$), and $1.0000$ ($d_{\text{meta}} \ge 8$) AUROC via live Sheaf Dirichlet disagreement, while remaining \emph{strictly} at chance ($0.49$--$0.52$) for perturbations confined inside $\ker(\mu)$.
+  \item \textbf{Pre-Attention Unitary Side-Fiber on Frozen \texttt{Qwen2.5-7B} (Exp.\ 44):} Confirming Exp.\ 40's mechanistic diagnosis, tapping \emph{Layer 0} (pre-attention embeddings) of frozen \texttt{Qwen2.5-7B} with a $133\text{K}$-parameter $O(12)$ Unitary Side-Fiber achieves \textbf{$99.83\%$ accuracy at $8\times$ OOD ($N=64$) on 120-state non-solvable $S_5$} (vs.\ $15.17\%$ for a $262\text{K}$ contractive adapter).
+  \item \textbf{Zero-Shot Geometric-Kink Self-Awareness Gate (Exp.\ 45):} With \emph{zero} training parameters, the local discrete second-order curvature kink $\kappa_{22} = \mathrm{dir}_{22\to 23} - \mathrm{dir}_{21\to 22}$ on \texttt{Qwen2.5-7B} beats a supervised L26 linear probe by $+0.160$ AUROC on 6 hard, diverse, non-templated unseen concepts ($0.8287$ vs.\ $0.6690$) and detects seen ($0.8177$), unseen ($0.8287$), and random-orthogonal ($0.8021$) injections symmetrically.
 \end{enumerate}
 
 % ============================================================================

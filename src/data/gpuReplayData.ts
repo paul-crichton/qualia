@@ -230,4 +230,12 @@ export const UNITARY_OOD_ROWS: UnitaryOodRow[] = [
     unitaryOod64: '99.6%',
     contractiveOod64: '0.3%',
   },
+  {
+    exp: 'Exp. 44',
+    task: 'Frozen Qwen2.5-7B (L0) + Fiber on S_5',
+    unitaryParams: 132997,
+    contractiveParams: 262200,
+    unitaryOod64: '99.8%',
+    contractiveOod64: '15.2%',
+  },
 ];

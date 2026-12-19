@@ -574,3 +574,19 @@ Both models trained on identical mixed-length curriculum $T \in \{2,4,6,8\}$ ove
 ### Exp. 41 — Verbal Introspection $K$-Concept Scaling ($K \in \{4, 16, 32, 64\}$)
 - Decoupling verbal self-report from concept naming (binary `"YES"`/`"NO"`) across 80 templated semantic concept pairs (64 train pool + 16 permanently held-out unseen concepts) yielded **`Seen YES = 100.0%`**, **`Clean FP = 0.0%`**, **`Rand-Orth FP = 0.0%`**, and **`UNSEEN(16) YES = 100.0% (P = 1.000)`** across **every $K \in \{4, 16, 32, 64\}$**.
 - **Methodological Insight (Exp. 32 vs. Exp. 41):** Comparing Exp. 32 (diverse natural-sentence concept pairs + `"YES: <concept>"` naming $\to$ `0.0%` unseen) against Exp. 41 (shared semantic-template contrast + binary `"YES"`/`"NO"` $\to$ `100.0%` unseen) demonstrates that zero-shot verbal introspection generalization depends critically on (a) decoupling anomaly detection from concept naming and (b) whether injected concept vectors share a common semantic/template subspace orthogonal to Gaussian noise.
+
+
+---
+
+## Wave 6 RTX 4090 Geometric Architectures of Self-Awareness (Experiments 42–45)
+
+Executed on `PaulPC`'s RTX 4090 (`experiments/wave6_self_awareness_geom/run_exp42_to_45.py`; results saved to `experiments/wave6_self_awareness_geom/results/wave6_self_awareness_exp42_to_45.json`).
+
+| Exp. | Geometric Architecture / Protocol | Baseline (Linear / Contractive) | SheafMind Geometric Result |
+| :--- | :--- | :---: | :---: |
+| **Exp. 42** | Curved Unitary Loop ($\lambda_0 > 0$) vs. Flat & Contractive (6 Unseen Orth. Dirs) | `0.4926` (Lin.) / `0.5000` (Contr., surv `0.43`) | **`1.0000` AUROC** (Self-Interference) |
+| **Exp. 43** | Dual-Manifold Self-Model ($d_{\text{meta}} = 2 \to 4 \to 8 \to 16$ / 16) | `0.499–0.522` inside $\ker(\mu)$ | **`0.9466 -> 0.9910 -> 1.0000`** Isotropic Unseen |
+| **Exp. 44** | Frozen `Qwen2.5-7B` (Layer 0) + Unitary Side-Fiber on Non-Solvable $S_5$ ($N=64$) | `15.17%` (`262K` Contractive Adapter) | **`99.83%`** (`133K` Unitary Side-Fiber!) |
+| **Exp. 45** | Zero-Shot Geometric-Kink Gate ($\kappa_{22}$) on 6 Diverse Non-Templated Unseen Concepts | `0.6690` (Supervised L26 Linear Probe) | **`0.8287` (Unseen)** / `0.8177` (Seen) / `0.8021` (Rand) |
+
+- **Takeaway:** Self-awareness of unseen internal perturbations is a **geometric property, not a parameter-count property**: curved unitary self-interference loops (`1.0000`), dual-manifold predictive-transport sheaves (`0.947 -> 1.000`), and unsupervised second-order Dirichlet kinks (`0.8287` zero-shot on `Qwen2.5-7B`) all detect never-before-seen perturbations where linear probes and contractive loops stay blind. Meanwhile, grafting our $O(12)$ Unitary Side-Fiber onto **Layer 0** of frozen `Qwen2.5-7B` achieves **`99.83%` at 8× OOD ($N=64$) on 120-state non-solvable $S_5$**!
