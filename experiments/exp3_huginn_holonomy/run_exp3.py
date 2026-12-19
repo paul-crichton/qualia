@@ -232,6 +232,21 @@ def load_prompts(n_reason: int = 12) -> List[Dict[str, str]]:
 
 def run_huginn(prompts: List[Dict[str, str]], num_steps: int, hf_home: str) -> List[Dict[str, Any]]:
     os.environ["HF_HOME"] = hf_home
+    # Compatibility shim for transformers 5.x loading 4.x custom models whose _tied_weights_keys is a list
+    from transformers.modeling_utils import PreTrainedModel
+
+    if not getattr(PreTrainedModel, "_sheafmind_tied_patched", False):
+        _orig_tied = PreTrainedModel.get_expanded_tied_weights_keys
+
+        def _compat_tied(self, all_submodels=False):
+            tk = getattr(self, "_tied_weights_keys", None)
+            if isinstance(tk, list):
+                self._tied_weights_keys = {k: "transformer.wte.weight" for k in tk}
+            return _orig_tied(self, all_submodels=all_submodels)
+
+        PreTrainedModel.get_expanded_tied_weights_keys = _compat_tied
+        PreTrainedModel._sheafmind_tied_patched = True
+
     model_id = "tomg-group-umd/huginn-0125"
     print(f"\n[Exp 3] Loading {model_id} (bfloat16, K={num_steps}) with HF_HOME={hf_home}...")
     t0 = time.time()
