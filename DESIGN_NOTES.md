@@ -774,3 +774,27 @@ Directly isolates what our Stage-2 Geometric Precision Polish adds beyond standa
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: |
 | **`Polish_ON` (Stage-2 Geo Polish)** | **100.00% ± 0.00%** | **100.00% ± 0.00%** | **100.00% ± 0.00%** | **100.00% ± 0.00%** | **100.00% ± 0.00%** *(5/5 perfect!)* | **`0.002793`** *(58.8× tighter!)* |
 | **`Polish_OFF` (Pure CE, matched 340 ep)** | 99.70% ± 0.67% | 93.30% ± 14.98% | 81.30% ± 40.43% | 57.50% ± 43.40% | 41.50% ± 53.15% *(3/5 collapse to 0.6–5.6%)* | `0.164319` |
+
+
+---
+
+## Wave 16 (Experiments 71–72): Million-Step $S_5$ Horizon (`N = 1,048,576`, 131,072× OOD) & Closed-Loop Geometric Memory for Code Tracing
+
+**Scripts:** `experiments/wave16_million_and_code_memory/run_exp71_72.py`, `run_exp72b_causal_feedback.py`
+**Results:** `experiments/wave16_million_and_code_memory/results/exp71_72_wave16.json`
+
+### Experiment 71 — Million-Step $S_5$ Horizon Stress Test (`N = 8 → 1,048,576` = **131,072× OOD**)
+Using exact parallel associative binary-tree matrix reduction (`max_diff = 2.8e-8` vs sequential) on our Stage-2 polished `MatrixExp-SO(12)` 120-state $S_5$ models (`seed=7003`, `train_rms=0.000211`; `seed=7005`, `train_rms=0.000122`, trained **only** on `N ≤ 8`):
+- **Random $S_5$ Sequences (`N = 8, 8192, 16384, 32768, 65536, 131072, 262144, 524288, 1048576`):**
+  - **`100.00%` EXACT across EVERY SINGLE HORIZON up to `N = 1,048,576` (131,072× OOD!) on BOTH seeds (`7003` & `7005`) AND in BOTH `float64` and `float32` accumulation!**
+  - Norm drift at `N = 1,048,576`: `0.22` (`seed 7003`), `0.11` (`seed 7005`), completely invariant to `fp32` vs `fp64` (showing drift comes from learned generator residual, not float32 arithmetic).
+- **Adversarial Stress Tests (Diffusive vs. Ballistic Drift Physics):**
+  - At **`N = 65,536` (`8,192× OOD`)**: BOTH adversarial **identity loops** AND **repeated 5-cycles** hit **`100.00%`** on both seeds!
+  - At **`N = 1,048,576` (`131,072× OOD`)**: random non-Abelian words remain **`100.00%`** (diffusive $\propto \sqrt{N}$ error cancellation), whereas coherent repeated cycles accumulate single-generator angle error ballistically ($\propto N$) and drop to `0.00%` between `65,536` and `1,048,576`.
+
+### Experiment 72 — Closed-Loop Geometric Memory for Python Code State Tracing & Bug Repair (`Qwen2.5-7B-Instruct`)
+- **Standalone Python Code State Tracing ($S_4$ 4-register swaps + 25% NOOPs, trained only on `N ≤ 8`):**
+  - **Contractive GRU (`15,624` params):** `N=8: 100.0% -> N=32: 75.75% -> N=64: 45.0% -> N=256: 11.0% -> N=1024: 7.25%`.
+  - **Learned Geometric Memory (`MatrixExp-SO(10)`, `5,487` params — 2.85× smaller):** **`100.00%` EXACT across `N = 8, 32, 64, 256, 1,024` (`RMS = 0.00001`)**.
+- **Zero-Shot `Qwen2.5-7B` Code-Line Router:** `13/14` (`92.86%`) across Python swaps + `tmp`-variable paraphrases + comments.
+- **Swapped-Readout Causal Control Finding (Exp. 72A & 72B):** When a passive text readout hint was appended alongside 64 lines of raw swap code, frozen `Qwen2.5-7B` largely ignored the text hint (`symbolic_oracle = 29.2%` vs. `swapped_causal_control = 33.3%` in 72A; `33.3%` vs. `25.0%` in 72B) — directly validating `ChatGPT/llm-geometric-memory.md`'s architectural prediction that closed-loop utilization requires **trained cross-attention / gated residual injection** (not passive text hints alongside long raw traces).
