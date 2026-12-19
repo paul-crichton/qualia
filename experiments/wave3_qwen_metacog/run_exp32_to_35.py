@@ -134,7 +134,8 @@ def run_exp33_and_34(model, tokenizer) -> Tuple[Dict[str, Any], Dict[str, Any]]:
         n_tok1 = int(gen1.shape[1] - p_len)
         txt1 = tokenizer.decode(gen1[0, p_len:], skip_special_tokens=True)
         parsed1 = extract_json_object(txt1)
-        ok1 = bool(grade_item(item, parsed1).get("correct", False))
+        ok1, _ = grade_item(item, parsed1)
+        ok1 = bool(ok1)
 
         # Per-token telemetry on Stage 1
         tel = compute_per_token_telemetry(model, gen1, p_len)
@@ -166,7 +167,8 @@ def run_exp33_and_34(model, tokenizer) -> Tuple[Dict[str, Any], Dict[str, Any]]:
         n_tok2 = int(gen2.shape[1] - p_len2)
         txt2 = tokenizer.decode(gen2[0, p_len2:], skip_special_tokens=True)
         parsed2 = extract_json_object(txt2)
-        ok2 = bool(grade_item(item, parsed2).get("correct", False))
+        ok2, _ = grade_item(item, parsed2)
+        ok2 = bool(ok2)
 
         # Locate first '{' token in Stage 1 for Exp 34 alignment
         gen_tok_strs = [tokenizer.decode([tid]) for tid in gen1[0, p_len:].tolist()]

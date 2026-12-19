@@ -390,12 +390,13 @@ class UnitaryTransportTransformer(nn.Module):
 
 def run_exp28(device: str) -> Dict[str, Any]:
     print("\n=== EXP 28: Unitary-Residual Transformer vs. Standard Transformer on D_4 OOD ===")
-    x_tr, y_tr = make_d4_seq(6000, 8, seed=2801)
+    # Mixed-length training curriculum T in {2, 4, 6, 8} so both Transformers can learn D_4 composition!
+    train_buckets = [make_d4_seq(1500, L, seed=2800 + L) for L in [2, 4, 6, 8]]
+    train_buckets = [(x.to(device), y.to(device)) for x, y in train_buckets]
     x_id, y_id = make_d4_seq(600, 8, seed=2802)
     x_16, y_16 = make_d4_seq(600, 16, seed=2803)
     x_32, y_32 = make_d4_seq(600, 32, seed=2804)
     x_64, y_64 = make_d4_seq(600, 64, seed=2805)
-    x_tr, y_tr = x_tr.to(device), y_tr.to(device)
     eval_sets = [
         ("id_8", x_id.to(device), y_id.to(device)),
         ("ood_16", x_16.to(device), y_16.to(device)),
@@ -407,19 +408,20 @@ def run_exp28(device: str) -> Dict[str, Any]:
     for name, cls in [("Standard-LayerNorm-Transformer", StandardCausalTransformer), ("Unitary-Residual-Transformer", UnitaryTransportTransformer)]:
         torch.manual_seed(28)
         model = cls().to(device)
-        opt = torch.optim.AdamW(model.parameters(), lr=2e-3, weight_decay=1e-4)
+        opt = torch.optim.AdamW(model.parameters(), lr=3e-3, weight_decay=1e-4)
         sched = torch.optim.lr_scheduler.CosineAnnealingLR(opt, T_max=220)
         n_params = sum(p.numel() for p in model.parameters())
 
         for epoch in range(220):
-            perm = torch.randperm(len(x_tr), device=device)
-            for i in range(0, len(x_tr), 256):
-                idx = perm[i : i + 256]
-                loss = F.cross_entropy(model(x_tr[idx]), y_tr[idx])
-                opt.zero_grad()
-                loss.backward()
-                torch.nn.utils.clip_grad_norm_(model.parameters(), 1.0)
-                opt.step()
+            for xb, yb in train_buckets:
+                perm = torch.randperm(len(xb), device=device)
+                for i in range(0, len(xb), 256):
+                    idx = perm[i : i + 256]
+                    loss = F.cross_entropy(model(xb[idx]), yb[idx])
+                    opt.zero_grad()
+                    loss.backward()
+                    torch.nn.utils.clip_grad_norm_(model.parameters(), 1.0)
+                    opt.step()
             sched.step()
 
         model.eval()
@@ -441,21 +443,23 @@ def run_exp28(device: str) -> Dict[str, Any]:
 # ============================================================================
 
 class TwoHemisphereFusionNet(nn.Module):
-    """Two independent SO(2)^3 hemispheres that can be surgically fused via a bridge of weight w_b."""
+    """Two independent SO(2)^6 hemispheres that can be surgically fused via a bridge of weight w_b."""
 
-    def __init__(self):
+    def __init__(self, m: int = 6):
         super().__init__()
-        self.ang_L = nn.Parameter(torch.randn(8, 3) * 0.5)
-        self.ang_R = nn.Parameter(torch.randn(8, 3) * 0.5)
-        self.h0_L = nn.Parameter(F.normalize(torch.randn(1, 3, 2), dim=-1))
-        self.h0_R = nn.Parameter(F.normalize(torch.randn(1, 3, 2), dim=-1))
+        self.m = m
+        d = 2 * m
+        self.ang_L = nn.Parameter(torch.randn(8, m) * 0.5)
+        self.ang_R = nn.Parameter(torch.randn(8, m) * 0.5)
+        self.h0_L = nn.Parameter(F.normalize(torch.randn(1, m, 2), dim=-1))
+        self.h0_R = nn.Parameter(F.normalize(torch.randn(1, m, 2), dim=-1))
         # Individual hemisphere heads (used during pretraining)
-        self.head_L = nn.Linear(6, 8)
-        self.head_R = nn.Linear(6, 8)
+        self.head_L = nn.Linear(d, 8)
+        self.head_R = nn.Linear(d, 8)
         # Learnable bridge projection + fused joint readout (used during fusion M_1 # M_2)
-        self.bridge_L2R = nn.Linear(6, 6)
-        self.bridge_R2L = nn.Linear(6, 6)
-        self.fused_head = nn.Linear(12, 8)
+        self.bridge_L2R = nn.Linear(d, d)
+        self.bridge_R2L = nn.Linear(d, d)
+        self.fused_mlp = nn.Sequential(nn.Linear(2 * d, 32), nn.GELU(), nn.Linear(32, 8))
 
     def _run_hemi(self, tok: torch.Tensor, angles: torch.Tensor, h0: torch.Tensor) -> torch.Tensor:
         B, T = tok.shape
@@ -476,13 +480,11 @@ class TwoHemisphereFusionNet(nn.Module):
         fL = self._run_hemi(tok_L, self.ang_L, self.h0_L)
         fR = self._run_hemi(tok_R, self.ang_R, self.h0_R)
         # Cross-hemisphere coupling scaled by bridge bandwidth w_bridge
-        # When w_bridge == 0, only fL reaches the left half and fR cannot mix via bridge;
-        # we restrict the readout to read from the RIGHT hemisphere + bridged LEFT signal!
         fused_R = torch.tanh(fR + w_bridge * self.bridge_L2R(fL))
         fused_L = torch.tanh(fL + w_bridge * self.bridge_R2L(fR))
         # Readout lives on the unified bridge channel (scales with w_bridge so w_b=0 cannot see L)
         joint_feat = torch.cat([w_bridge * fused_L, fused_R], dim=-1)
-        return self.fused_head(joint_feat)
+        return self.fused_mlp(joint_feat)
 
 
 def run_exp29(device: str) -> Dict[str, Any]:
@@ -501,16 +503,20 @@ def run_exp29(device: str) -> Dict[str, Any]:
     yR_te = tokR_te.sum(dim=1) % 8
     yJ_te = (yL_te + yR_te) % 8
 
-    # Phase 1: Train two COMPLETELY SEPARATE hemispheres (M_1 and M_2) with mini-batches
+    # Phase 1: Train two COMPLETELY SEPARATE hemispheres (M_1 and M_2) with mini-batches (mixed T=2,4,8)
     torch.manual_seed(29)
     base_net = TwoHemisphereFusionNet().to(device)
-    opt_pre = torch.optim.AdamW(base_net.parameters(), lr=2e-2)
+    opt_pre = torch.optim.AdamW(base_net.parameters(), lr=8e-3, weight_decay=1e-4)
     for ep in range(200):
         perm = torch.randperm(n_tr, device=device)
         for i in range(0, n_tr, 256):
             idx = perm[i : i + 256]
-            lL, lR = base_net.forward_separate(tokL_tr[idx], tokR_tr[idx])
-            loss = F.cross_entropy(lL, yL_tr[idx]) + F.cross_entropy(lR, yR_tr[idx])
+            # Use T=2 prefix half the time so angle generators lock onto 2*pi*k/8 cleanly!
+            t_cur = 2 if (ep < 60 and (i // 256) % 2 == 0) else T
+            tL = tokL_tr[idx, :t_cur]
+            tR = tokR_tr[idx, :t_cur]
+            lL, lR = base_net.forward_separate(tL, tR)
+            loss = F.cross_entropy(lL, tL.sum(dim=1) % 8) + F.cross_entropy(lR, tR.sum(dim=1) % 8)
             opt_pre.zero_grad()
             loss.backward()
             opt_pre.step()
