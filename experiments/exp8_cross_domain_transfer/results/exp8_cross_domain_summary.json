@@ -1,0 +1,22 @@
+{
+  "model": "Qwen/Qwen2.5-7B-Instruct",
+  "ood_items": 80,
+  "ood_correct": 11,
+  "ood_accuracy": 0.1375,
+  "unsupervised_auroc": {
+    "mean_neg_logprob": 0.4005,
+    "mean_surface_entropy": 0.3531,
+    "residual_dirichlet": 0.4216,
+    "neg_logit_lens_js": 0.5823
+  },
+  "zero_shot_frozen_probe_auroc": {
+    "surface_only_probe": 0.4018,
+    "internal_only_probe": 0.6258,
+    "combined_probe": 0.6271
+  },
+  "zero_shot_top30pct_catch_rate": {
+    "surface_only_probe": 0.2609,
+    "internal_only_probe": 0.3188,
+    "combined_probe": 0.3188
+  }
+}

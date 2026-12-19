@@ -1,0 +1,22 @@
+{
+  "model": "Qwen/Qwen2.5-7B-Instruct",
+  "train_examples": 232,
+  "epochs": 2,
+  "elapsed_sec": 456.5,
+  "after_contrastive_lora": {
+    "accuracy": 0.95,
+    "correct": 57,
+    "total": 60,
+    "brier_score": 0.0485,
+    "ece": 0.0075,
+    "mean_conf_correct": 0.9421,
+    "mean_conf_error": 0.95,
+    "conf_separation": -0.0079,
+    "by_category_accuracy": {
+      "fission_binary": 1.0,
+      "gauge_phase_single": 1.0,
+      "holonomy_exact": 0.8,
+      "topology_flatness": 1.0
+    }
+  }
+}

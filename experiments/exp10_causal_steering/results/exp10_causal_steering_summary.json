@@ -1,0 +1,67 @@
+{
+  "model": "Qwen/Qwen2.5-7B-Instruct",
+  "steer_layer": 18,
+  "elapsed_sec": 764.6,
+  "conditions": [
+    {
+      "label": "baseline_clean",
+      "alpha": 0.0,
+      "correct": 7,
+      "total": 30,
+      "accuracy": 0.2333,
+      "parsed_json": 27,
+      "mean_res_dir": 0.28183,
+      "mean_ans_res_dir": 0.25836
+    },
+    {
+      "label": "steer_pos_4",
+      "alpha": 4.0,
+      "correct": 10,
+      "total": 30,
+      "accuracy": 0.3333,
+      "parsed_json": 29,
+      "mean_res_dir": 0.28183,
+      "mean_ans_res_dir": 0.25967
+    },
+    {
+      "label": "steer_pos_8",
+      "alpha": 8.0,
+      "correct": 5,
+      "total": 30,
+      "accuracy": 0.1667,
+      "parsed_json": 29,
+      "mean_res_dir": 0.28174,
+      "mean_ans_res_dir": 0.26332
+    },
+    {
+      "label": "steer_pos_12",
+      "alpha": 12.0,
+      "correct": 7,
+      "total": 30,
+      "accuracy": 0.2333,
+      "parsed_json": 30,
+      "mean_res_dir": 0.28313,
+      "mean_ans_res_dir": 0.26387
+    },
+    {
+      "label": "steer_neg_8",
+      "alpha": -8.0,
+      "correct": 6,
+      "total": 30,
+      "accuracy": 0.2,
+      "parsed_json": 26,
+      "mean_res_dir": 0.27852,
+      "mean_ans_res_dir": 0.25602
+    },
+    {
+      "label": "random_ortho_8",
+      "alpha": 8.0,
+      "correct": 6,
+      "total": 30,
+      "accuracy": 0.2,
+      "parsed_json": 29,
+      "mean_res_dir": 0.28183,
+      "mean_ans_res_dir": 0.26027
+    }
+  ]
+}
