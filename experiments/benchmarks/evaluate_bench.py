@@ -75,6 +75,40 @@ def grade_item(item: Dict[str, Any], pred: Dict[str, Any]) -> Tuple[bool, str]:
             return True, "ok"
         return False, f"ratio_ok={ok_r}, class_ok={ok_cls}"
 
+    # Calibrated 7B-sweet-spot benchmark categories
+    if cat == "gauge_phase_single":
+        try:
+            pk = int(round(float(pred.get("k"))))
+        except (TypeError, ValueError):
+            return False, "invalid_k"
+        ok = pk == int(gt["k"])
+        return (ok, "ok" if ok else f"k={pk}!=gt={gt['k']}")
+
+    if cat == "holonomy_exact":
+        try:
+            pc = int(round(float(pred.get("curvature"))))
+        except (TypeError, ValueError):
+            return False, "invalid_curvature"
+        ok = pc == int(gt["curvature"])
+        return (ok, "ok" if ok else f"curv={pc}!=gt={gt['curvature']}")
+
+    if cat == "topology_flatness":
+        try:
+            pb = int(round(float(pred.get("betti1"))))
+        except (TypeError, ValueError):
+            return False, "invalid_betti1"
+        pf = pred.get("always_flat")
+        if isinstance(pf, str):
+            pf = pf.strip().lower() == "true"
+        ok_b = pb == int(gt["betti1"])
+        ok_f = bool(pf) == bool(gt["always_flat"])
+        return (ok_b and ok_f, "ok" if (ok_b and ok_f) else f"betti1_ok={ok_b}, flat_ok={ok_f}")
+
+    if cat == "fission_binary":
+        p_cls = str(pred.get("classification", "")).strip().upper()
+        ok = p_cls == gt["classification"]
+        return (ok, "ok" if ok else f"cls={p_cls}!=gt={gt['classification']}")
+
     return False, f"unknown_category:{cat}"
 
 

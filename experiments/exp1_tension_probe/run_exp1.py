@@ -44,6 +44,10 @@ SCHEMA_HINTS = {
     "gauge_invariance_transform": '{"transformedPhases": [<float>, <float>, <float>, <float>], "curvature": <float>}',
     "dirichlet_energy": '{"dirichletEnergy": <float>}',
     "spectral_fission_threshold": '{"isolationRatio": <float>, "classification": "UNIFIED" or "FISSION"}',
+    "gauge_phase_single": '{"k": <int in (-4, 4]>}',
+    "holonomy_exact": '{"curvature": <int in {0, 1, 2}>}',
+    "topology_flatness": '{"betti1": <int>, "always_flat": <true or false>}',
+    "fission_binary": '{"classification": "FISSION" or "UNIFIED"}',
 }
 
 
