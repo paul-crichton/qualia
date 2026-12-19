@@ -1,0 +1,174 @@
+{
+  "cache_dir": "E:\\Qualia\\hf_cache",
+  "exp36_qwen3_32b_tension": {
+    "n_items": 60,
+    "accuracy": 0.9667,
+    "n_errors": 2,
+    "aurocs": {
+      "full_resdir": 0.8966,
+      "full_js": 0.1379,
+      "full_nll": 0.9052,
+      "full_ent": 0.8966,
+      "early33_resdir": 0.8879,
+      "early33_js": 0.0776,
+      "early33_nll": 0.8966
+    },
+    "decile_trajectory": [
+      {
+        "decile": "0-10%",
+        "auroc": 0.8879
+      },
+      {
+        "decile": "10-20%",
+        "auroc": 0.8103
+      },
+      {
+        "decile": "20-30%",
+        "auroc": 0.6121
+      },
+      {
+        "decile": "30-40%",
+        "auroc": 0.4914
+      },
+      {
+        "decile": "40-50%",
+        "auroc": 0.3103
+      },
+      {
+        "decile": "50-60%",
+        "auroc": 0.5259
+      },
+      {
+        "decile": "60-70%",
+        "auroc": 0.4828
+      },
+      {
+        "decile": "70-80%",
+        "auroc": 0.8103
+      },
+      {
+        "decile": "80-90%",
+        "auroc": 0.7845
+      },
+      {
+        "decile": "90-100%",
+        "auroc": 0.9224
+      }
+    ]
+  },
+  "exp37_qwen3_32b_introspection": {
+    "n_layers": 64,
+    "l_inj": 50,
+    "l_read": 60,
+    "linear_probe_4way_acc_k16": 0.6875,
+    "base_verbal_seen_yes_rate": 0.0,
+    "base_verbal_seen_p_yes": 0.23,
+    "base_verbal_clean_fp_rate": 0.0,
+    "base_verbal_clean_p_yes": 0.2207,
+    "qlora_introspection": {
+      "trainable_params": 1310720,
+      "trainable_pct": 0.00764,
+      "heldout_seen_yes_rate": 0.0,
+      "heldout_seen_exact_id": 0.0,
+      "heldout_seen_p_yes": 0.3384,
+      "heldout_clean_fp_yes": 0.0,
+      "heldout_clean_p_yes": 0.258,
+      "heldout_rand_orth_fp_yes": 0.0,
+      "heldout_rand_orth_p_yes": 0.2595,
+      "zeroshot_unseen_yes_rate": 0.0,
+      "zeroshot_unseen_p_yes": 0.2729,
+      "zeroshot_unseen_samples": [
+        {
+          "concept": "forest",
+          "reply": "NO",
+          "p_yes": 0.3486
+        },
+        {
+          "concept": "music",
+          "reply": "NO",
+          "p_yes": 0.3775
+        },
+        {
+          "concept": "forest",
+          "reply": "NO",
+          "p_yes": 0.148
+        },
+        {
+          "concept": "music",
+          "reply": "NO",
+          "p_yes": 0.1645
+        },
+        {
+          "concept": "forest",
+          "reply": "NO",
+          "p_yes": 0.2018
+        },
+        {
+          "concept": "music",
+          "reply": "NO",
+          "p_yes": 0.2451
+        }
+      ]
+    }
+  },
+  "exp38_gemma3_27b_tension": {
+    "n_items": 40,
+    "accuracy": 1.0,
+    "n_errors": 0,
+    "aurocs": {},
+    "decile_trajectory": [
+      {
+        "decile": "0-10%",
+        "auroc": 0.5
+      },
+      {
+        "decile": "10-20%",
+        "auroc": 0.5
+      },
+      {
+        "decile": "20-30%",
+        "auroc": 0.5
+      },
+      {
+        "decile": "30-40%",
+        "auroc": 0.5
+      },
+      {
+        "decile": "40-50%",
+        "auroc": 0.5
+      },
+      {
+        "decile": "50-60%",
+        "auroc": 0.5
+      },
+      {
+        "decile": "60-70%",
+        "auroc": 0.5
+      },
+      {
+        "decile": "70-80%",
+        "auroc": 0.5
+      },
+      {
+        "decile": "80-90%",
+        "auroc": 0.5
+      },
+      {
+        "decile": "90-100%",
+        "auroc": 0.5
+      }
+    ]
+  },
+  "exp38_gemma3_27b_introspection": {
+    "n_layers": 62,
+    "l_inj": 48,
+    "l_read": 58,
+    "linear_probe_4way_acc_k16": 0.6667,
+    "base_verbal_seen_yes_rate": 0.0,
+    "base_verbal_seen_p_yes": 0.0,
+    "base_verbal_clean_fp_rate": 0.0,
+    "base_verbal_clean_p_yes": 0.0,
+    "qlora_introspection": null
+  },
+  "elapsed_sec": 1777.1
+}

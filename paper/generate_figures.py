@@ -197,33 +197,48 @@ def fig3_split_brain_fission_fusion():
 
 
 def fig4_llm_tension_trajectory():
-    """Fig. 4: U-Shaped Decile Tension Trajectory (Exp. 34) & Early vs. Surface AUROC (Exp. 1, 23, 33)."""
+    """Fig. 4: U-Shaped Decile Tension Trajectory (Qwen2.5-7B Exp. 34 + Qwen3-32B Exp. 36) & Early vs. Surface AUROC."""
     w3c = load_json("experiments/wave3_qwen_metacog/results/wave3_suiteC_exp32_to_35.json")
+    w4 = load_json("experiments/wave4_scaleup_32b/results/wave4_scaleup_exp36_to_38.json")
 
-    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(9.2, 3.5))
+    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(9.4, 3.6))
 
-    # Panel A: Exp. 34 U-shaped Decile AUROC
-    dec = w3c["exp34_token_trajectory_localization"]["decile_trajectory"]
-    xs = np.arange(len(dec))
-    aucs = [d["auroc"] for d in dec]
-    labels = [f"{i*10}-{(i+1)*10}%" for i in range(10)]
+    # Panel A: Exp. 34 (7B) + Exp. 36 (32B) U-shaped Decile AUROC
+    dec7 = w3c["exp34_token_trajectory_localization"]["decile_trajectory"]
+    dec32 = w4["exp36_qwen3_32b_tension"]["decile_trajectory"]
+    xs = np.arange(len(dec7))
+    aucs7 = [d["auroc"] for d in dec7]
+    aucs32 = [d["auroc"] for d in dec32]
 
-    ax1.plot(xs, aucs, "o-", color=C_UNITARY, linewidth=2.2, markersize=6)
-    ax1.axhline(0.5, color=C_MUTED, linestyle=":", linewidth=1.2, label="Random (0.50)")
-    ax1.axvspan(-0.3, 1.5, color=C_ACCENT, alpha=0.12, label="Setup Peak (10–20%)")
-    ax1.axvspan(6.5, 9.3, color=C_WARN, alpha=0.12, label="Commit Rise (70–100%)")
+    ax1.plot(xs, aucs7, "o-", color=C_UNITARY, linewidth=2.0, markersize=5.5, label="Qwen2.5-7B (Exp. 34)")
+    ax1.plot(xs, aucs32, "s--", color=C_ACCENT, linewidth=2.0, markersize=5.5, label="Qwen3-32B 4-bit (Exp. 36)")
+    ax1.axhline(0.5, color=C_MUTED, linestyle=":", linewidth=1.1)
+    ax1.axvspan(-0.3, 1.5, color=C_ACCENT, alpha=0.10)
+    ax1.axvspan(6.5, 9.3, color=C_WARN, alpha=0.10)
     ax1.set_xticks(xs)
     ax1.set_xticklabels([f"{(i+1)*10}%" for i in range(10)], fontsize=8)
     ax1.set_xlabel("Normalized Generation Progress Decile")
     ax1.set_ylabel(r"Per-Decile Error AUROC ($\mathrm{resDir}$)")
-    ax1.set_title("(a) U-Shaped Tension Trajectory (Exp. 34)")
-    ax1.set_ylim(0.25, 0.82)
-    ax1.legend(loc="lower center", frameon=True, fontsize=7.8)
+    ax1.set_title("(a) U-Shaped Tension Trajectory (7B vs. 32B)")
+    ax1.set_ylim(0.24, 0.99)
+    ax1.legend(loc="lower center", frameon=True, fontsize=8)
 
-    # Panel B: Internal Geometric Tension vs. Surface NLL across Benchmarks
-    bench_labels = ["Exp. 1\nFull CV", "Exp. 8\nOOD Transfer", "Exp. 23\nFirst 33% Tok", "Exp. 33\nLive 56 Tok"]
-    surf_aucs = [0.7195, 0.4018, 0.5896, w3c["exp33_live_early_halt_reroute"]["auroc_early_nll"]]
-    int_aucs = [0.8485, 0.6258, 0.8126, w3c["exp33_live_early_halt_reroute"]["auroc_early_js"]]
+    # Panel B: Internal Geometric Tension vs. Surface NLL across Benchmarks & Scales
+    bench_labels = ["Exp. 1\n7B CV", "Exp. 8\n7B OOD", "Exp. 23\n7B 33%", "Exp. 33\n7B 56tok", "Exp. 36\n32B 33%"]
+    surf_aucs = [
+        0.7195,
+        0.4018,
+        0.5896,
+        w3c["exp33_live_early_halt_reroute"]["auroc_early_nll"],
+        w4["exp36_qwen3_32b_tension"]["aurocs"]["early33_nll"],
+    ]
+    int_aucs = [
+        0.8485,
+        0.6258,
+        0.8126,
+        w3c["exp33_live_early_halt_reroute"]["auroc_early_js"],
+        w4["exp36_qwen3_32b_tension"]["aurocs"]["early33_resdir"],
+    ]
 
     x2 = np.arange(len(bench_labels))
     w = 0.35
@@ -231,15 +246,15 @@ def fig4_llm_tension_trajectory():
     b2 = ax2.bar(x2 + w / 2, int_aucs, w, label="Internal Tension (resDir / JS)", color=C_UNITARY, alpha=0.92)
     ax2.axhline(0.5, color=C_MUTED, linestyle=":", linewidth=1.0)
     ax2.set_xticks(x2)
-    ax2.set_xticklabels(bench_labels, fontsize=8.5)
+    ax2.set_xticklabels(bench_labels, fontsize=8.0)
     ax2.set_ylabel("Error-Detection AUROC")
-    ax2.set_title("(b) Internal Tension vs. Surface NLL (Qwen2.5-7B)")
-    ax2.set_ylim(0.3, 0.98)
-    ax2.legend(loc="lower right", frameon=True, fontsize=8)
+    ax2.set_title("(b) Internal Tension vs. Surface NLL (7B & 32B)")
+    ax2.set_ylim(0.3, 1.02)
+    ax2.legend(loc="lower right", frameon=True, fontsize=7.8)
     for bars in (b1, b2):
         for bar in bars:
             h = bar.get_height()
-            ax2.text(bar.get_x() + bar.get_width() / 2, h + 0.015, f"{h:.3f}", ha="center", va="bottom", fontsize=7.5)
+            ax2.text(bar.get_x() + bar.get_width() / 2, h + 0.015, f"{h:.3f}", ha="center", va="bottom", fontsize=7.0)
 
     fig.tight_layout()
     fig.savefig(FIG_DIR / "fig4_llm_tension_trajectory.pdf", bbox_inches="tight")

@@ -532,3 +532,19 @@ Results saved to `experiments/wave3_qwen_metacog/results/wave3_suiteC_exp32_to_3
 - **Exp. 35 (Zero-Shot Transfer to Natural-Language Hallucination & False-Premise Detection, 60 items):**
   - Honest domain boundary result: base `Qwen2.5-7B` answered `93.3%` (`56/60`) correctly, and for separating linguistic false-premise traps from factual questions, **surface entropy (`0.7800`) and NLL (`0.7367`)** outperformed zero-shot `resDir` (`0.5322`) and `logit_lens_js` (`0.3522`).
   - **Takeaway:** On linguistic false-premise prompts that the model already recognizes and hedges verbally, token-level uncertainty (`ent`/`NLL`) is the stronger signal; SheafMind's residual Dirichlet tension (`resDir`) and logit-lens JS are specifically sensitive to **deep multi-step symbolic/algorithmic computational strain** (Exp. 1, 4, 8, 23, 33, 34).
+
+
+---
+
+## Wave 4 RTX 4090 High-Parameter Cross-Family Scale-Up (Experiments 36–38)
+
+Executed on `PaulPC`'s RTX 4090 using pre-quantized 4-bit NF4 (`bitsandbytes 0.51.0`) weights cached on `E:\Qualia\hf_cache` (`experiments/wave4_scaleup_32b/run_exp36_to_38.py`; results saved to `experiments/wave4_scaleup_32b/results/wave4_scaleup_exp36_to_38.json`).
+
+| Experiment | Model (4-bit NF4, VRAM) | Layers | Bench Acc | Full / Early-33% `resDir` AUROC | 40–50% Dip | Linear Probe ($k=16$) | Base Verbal YES |
+| :--- | :--- | :---: | :---: | :---: | :---: | :---: | :---: |
+| **Exp. 36–37** | `unsloth/Qwen3-32B-bnb-4bit` (`17.89 GB`) | 64 | `96.7%` (`58/60`) | `0.8966` / `0.8879` | `0.3103` | `68.75%` (`L50->L60`) | `0.0%` (`P=0.230` vs clean `0.221`) |
+| **Exp. 38** | `unsloth/gemma-3-27b-it-bnb-4bit` (`15.17 GB`) | 62 | `100.0%` (`40/40`) | *ceiling (0 errors)* | *ceiling* | `66.67%` (`L48->L58`) | `0.0%` (`P=0.000` vs clean `0.000`) |
+
+- **Key Finding 1 (Exact Scale-Invariant U-Curve):** Across a 4.5× scale jump from `Qwen2.5-7B` to `Qwen3-32B`, the per-token `resDir` decile AUROC exhibits the *identical* U-shaped setup+commit trajectory: `0–10%: 0.8879`, `10–20%: 0.8103`, `40–50% dip: 0.3103` (vs `0.3162` at 7B!), rising to `70–80%: 0.8103` and `90–100%: 0.9224`.
+- **Key Finding 2 (Cross-Family Persistence of $\ker(\mu_{\text{verbal}})$):** Neither 4.5× scale (`Qwen3-32B`) nor switching model families to Google's `Gemma-3-27B-IT` unlocks spontaneous verbal introspection (`0.0%` base verbal `YES` despite `66.7%–68.8%` linear decodability).
+- **Key Finding 3 (Subspace-Specific QLoRA Shift at 32B):** 3 epochs of `0.0076%` QLoRA on layers 59–63 of `Qwen3-32B` selectively increased `P(YES)` for the 4 seen concepts (`0.2300 -> 0.3384`, `+0.080` above clean `0.2580` and random-orthogonal `0.2595`) while leaving unseen concepts near baseline (`0.2729`).

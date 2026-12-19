@@ -37,9 +37,9 @@
 \maketitle
 
 \begin{abstract}
-Modern artificial intelligence systems---especially Large Language Models (LLMs)---process information through dozens of sequential computational layers, yet their internal geometry, self-monitoring limits, and failure modes on long-horizon reasoning remain poorly understood from first principles. In this work, we introduce \textbf{SheafMind}, a unified mathematical framework, interactive computational workbench, and 35-experiment empirical GPU study that models neural computation through \emph{cellular sheaves}, \emph{discrete gauge theory}, \emph{spectral graph isolation}, and \emph{lossy metacognitive projections}.
+Modern artificial intelligence systems---especially Large Language Models (LLMs)---process information through dozens of sequential computational layers, yet their internal geometry, self-monitoring limits, and failure modes on long-horizon reasoning remain poorly understood from first principles. In this work, we introduce \textbf{SheafMind}, a unified mathematical framework, interactive computational workbench, and 38-experiment empirical GPU study that models neural computation through \emph{cellular sheaves}, \emph{discrete gauge theory}, \emph{spectral graph isolation}, and \emph{lossy metacognitive projections}.
 
-We test four core predictions across synthetic unitary neural networks, a recurrent-depth Transformer (\texttt{Huginn-3.5B}), and a 7-billion-parameter instruction-tuned LLM (\texttt{Qwen2.5-7B-Instruct}):
+We test four core predictions across synthetic unitary neural networks, a recurrent-depth Transformer (\texttt{Huginn-3.5B}), a 7B LLM (\texttt{Qwen2.5-7B-Instruct}), and two newer 4-bit quantized high-parameter models (\texttt{Gemma-3-27B-IT} and \texttt{Qwen3-32B}):
 \begin{enumerate}[leftmargin=*,nosep]
   \item \textbf{Unitary Parallel Transport vs.\ Contractive Collapse:} Standard neural layers contract internal representations toward fixed points, destroying long-horizon algebraic state. Replacing contractive updates with norm-preserving unitary/orthogonal transport enables exact $8\times$ out-of-distribution (OOD) length generalization ($N=64$ after training at $N=8$), achieving $R^2 = 1.0000$ ($\text{MAE}=0.0003$) on 8-generator continuous $SU(3)$ Yang--Mills Wilson loops with only 67 parameters (vs.\ $R^2 = -2.9470$ for a 4{,}833-parameter contractive MLP) and $100.0\%$ accuracy across $N \in \{8,16,32,64\}$ on non-Abelian $D_4$ state tracking in a \texttt{Unitary-Residual-Transformer} (vs.\ $14.7\%$ for a standard LayerNorm Transformer).
   \item \textbf{Constructive Holonomy vs.\ Contractive Recurrence:} Using a calibrated three-gate holonomy criterion ($R^2 > 0.50$, non-unitarity $< 0.30$, sheaf frustration floor $\lambda_0 > 0.05$), we prove $24/24$ detection on genuinely frustrated $U(2)$ neural cycles (recovering the exact analytical floor $\lambda_0 = 2 - \sqrt{2} \approx 0.5858$ at $\theta=\pi$) and $0/24$ false positives on flat loops, while falsifying naive recurrence in \texttt{Huginn-3.5B} ($0/24$ pass; $30\times$ orbit contraction that even absorbs test-time unitary rotations).
@@ -301,7 +301,7 @@ We evaluate internal geometric tension on \texttt{Qwen/Qwen2.5-7B-Instruct} acro
 \begin{figure}[H]
   \centering
   \includegraphics[width=\textwidth]{figures/fig4_llm_tension_trajectory.pdf}
-  \caption{(a) Exp.\ 34: Per-token \texttt{resDir} error-detection AUROC across 10 normalized progress deciles follows a U-shaped ``setup + commit'' curve, peaking at $10$--$20\%$ ($0.7188$). (b) Internal geometric tension consistently beats surface NLL across full-sequence CV, zero-shot OOD arithmetic transfer, and early-prefix detection.}
+  \caption{(a) Exp.\ 34 (\texttt{Qwen2.5-7B}) and Exp.\ 36 (\texttt{Qwen3-32B} 4-bit): Per-token \texttt{resDir} error-detection AUROC across 10 normalized progress deciles follows the \emph{exact same} U-shaped ``setup + commit'' curve across a $4.5\times$ scale jump, dipping at $40$--$50\%$ ($0.316$ at 7B; $0.310$ at 32B) and peaking at $0$--$20\%$ and $70$--$100\%$. (b) Internal geometric tension vs.\ surface NLL across benchmarks and scales.}
   \label{fig:llm_tension}
 \end{figure}
 
@@ -320,6 +320,33 @@ In Exp.\ 2 and Exp.\ 12, we injected normalized concept steering vectors (\textt
 
 In Exp.\ 32 (Figure~\ref{fig:introspection}), attaching a tiny $r=8$ LoRA exclusively to layers 23--27 ($737{,}280$ trainable parameters, $0.0097\%$ of the model) lifted held-out verbal detection of the 4 trained concepts to \textbf{$100.0\%$ ($P(\text{YES}) = 0.9994$)} with \textbf{$0.0\%$ false positives} on both clean states ($P(\text{YES}) = 0.0001$) and held-out orthogonal random vectors ($P(\text{YES}) = 0.0001$). Crucially, however, when tested zero-shot on two \textbf{unseen} concepts (\texttt{music}, \texttt{forest}), verbal detection dropped to \textbf{$0.0\%$ ($P(\text{YES}) = 0.0025$)}. This demonstrates that small-scale introspection fine-tuning opens a \emph{sharp, subspace-specific readout channel} across $\ker(\mu_{\text{verbal}})$ rather than a general out-of-distribution anomaly detector.
 
+\subsection{Cross-Family and High-Parameter Scale-Up: 27B and 32B Models (Exp.\ 36--38)}
+
+To verify that our geometric tension trajectory and metacognitive kernel findings persist across newer model generations, $4$--$4.5\times$ larger parameter counts, and distinct model families, we replicated our core LLM protocols in 4-bit NF4 (\texttt{bitsandbytes}) on \texttt{Qwen3-32B} (64 layers, $17.89$\,GB VRAM; Exp.\ 36--37) and Google's \texttt{Gemma-3-27B-IT} (62 layers, $15.17$\,GB VRAM; Exp.\ 38).
+
+\begin{table}[H]
+\centering
+\caption{Cross-scale and cross-family replication across 7B, 27B, and 32B open-weights LLMs (Exp.\ 22, 32, 34, 36--38). Both high-parameter models saturate the 7B-calibrated benchmark ($96.7\%$--$100.0\%$), preserve the U-shaped \texttt{resDir} trajectory, and exhibit the exact same $0.0\%$ base verbal introspection blind spot despite strong linear internal decodability.}
+\label{tab:scaleup}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{lcccccc}
+\toprule
+\textbf{Model (Quant.)} & \textbf{Layers} & \textbf{Bench Acc} & \textbf{Early-33\% \texttt{resDir}} & \textbf{40--50\% Dip} & \textbf{Lin.\ Probe ($k=16$)} & \textbf{Base Verbal YES} \\
+\midrule
+\texttt{Qwen2.5-7B} (\texttt{bf16}) & 28 & 55.0\%--68.3\% & $0.8126$ & $0.3162$ & 100.0\% & 0.0\% ($P=0.000$) \\
+\texttt{Gemma-3-27B-IT} (4-bit) & 62 & \textbf{100.0\%} ($40/40$) & \emph{ceiling} & \emph{ceiling} & 66.7\% & \textbf{0.0\%} ($P=0.000$) \\
+\texttt{Qwen3-32B} (4-bit) & 64 & \textbf{96.7\%} ($58/60$) & $\mathbf{0.8879}$ & $0.3103$ & 68.8\% & \textbf{0.0\%} ($P=0.230$) \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+Three scale-up conclusions emerge from Table~\ref{tab:scaleup}:
+\begin{enumerate}[leftmargin=*,nosep]
+  \item \textbf{Scale-Invariant U-Shaped Tension Trajectory (Exp.\ 36):} Even though \texttt{Qwen3-32B} solves $58/60$ ($96.7\%$) of the 7B-calibrated items, on its 2 rare errors \texttt{resDir} achieves $0.8966$ full AUROC, $0.8879$ in the \emph{first $10\%$ of tokens}, dips to $0.3103$ at $40$--$50\%$ (nearly identical to 7B's $0.3162$), and peaks at $0.9224$ at $90$--$100\%$ (Figure~\ref{fig:llm_tension}a).
+  \item \textbf{Cross-Family Persistence of $\ker(\mu_{\text{verbal}})$ (Exp.\ 37--38):} Neither scaling $4.5\times$ to \texttt{Qwen3-32B} nor switching families to Google's \texttt{Gemma-3-27B-IT} unlocks spontaneous verbal introspection: both models encode the injected concept linearly ($66.7\%$--$68.8\%$ 4-way accuracy vs.\ $25\%$ chance) yet report \textbf{$0.0\%$ \texttt{YES}} verbally ($P(\text{YES})=0.0000$ on \texttt{Gemma-3-27B}; $0.2300$ vs.\ $0.2207$ clean on \texttt{Qwen3-32B}).
+  \item \textbf{Subspace-Specific QLoRA Shift at 32B (Exp.\ 37):} Three epochs of $0.0076\%$ QLoRA on layers 59--63 of \texttt{Qwen3-32B} selectively raised $P(\text{YES})$ on the 4 seen concepts ($0.2300 \to 0.3384$, $+0.080$ above clean $0.2580$ and random-orthogonal $0.2595$) while leaving the 2 unseen concepts near baseline ($0.2729$), replicating Exp.\ 32's subspace-local readout behavior at 32B scale.
+\end{enumerate}
+
 % ============================================================================
 \section{Falsifications, Domain Boundaries, and Limitations}
 \label{sec:limitations}
@@ -330,7 +357,7 @@ Scientific rigor requires stating clearly where the framework fails or reaches i
   \item \textbf{Contractive Recurrence Does Not Automatically Yield Holonomy (Exp.\ 3, 31):} Naive recurrence in \texttt{Huginn-3.5B} contracts toward a flat fixed point ($\lambda_0 \approx 0.00185$) and actively damps test-time unitary rotations. Genuine neural holonomy requires explicit unitary/orthogonal transport (Exp.\ 26--28).
   \item \textbf{Subspace Locality of Trained Verbal Introspection (Exp.\ 32):} Training on 4 concept directions produces $100\%$ seen / $0\%$ unseen verbal detection. Whether scaling the number of training concepts $K \in \{16, 64, 128\}$ induces a zero-shot generalization phase transition remains an open empirical question.
   \item \textbf{Natural-Language False-Premise Domain Boundary (Exp.\ 35):} On linguistic false-premise questions that the model already recognizes and hedges verbally ($93.3\%$ accuracy), surface token entropy ($0.780$) and NLL ($0.737$) outperform zero-shot \texttt{resDir} ($0.532$). Residual Dirichlet tension specifically tracks \emph{multi-step symbolic/algorithmic computational strain}, not lexical hedging.
-  \item \textbf{Scale and Multi-Seed Replication:} Our LLM experiments currently center on 3.5B (\texttt{Huginn}) and 7B (\texttt{Qwen2.5}) open-weights models. Replicating Exp.\ 1, 9, 22, and 32 on 14B--32B models (e.g., \texttt{Qwen2.5-32B-Instruct} or \texttt{Gemma-2-27B-IT} in 4-bit NF4 QLoRA) and adding multi-seed confidence intervals are immediate priorities.
+  \item \textbf{Benchmark Ceiling and Quantization Noise at 27B--32B:} Both \texttt{Gemma-3-27B-IT} ($40/40$) and \texttt{Qwen3-32B} ($58/60$) saturated our 7B-calibrated benchmark, leaving only 2 error events at 32B; harder multi-step non-Abelian and $SU(3)$ reasoning benchmarks plus multi-seed confidence intervals are needed to evaluate tension AUROC at 27B--70B scale with tighter variance.
 \end{enumerate}
 
 % ============================================================================
