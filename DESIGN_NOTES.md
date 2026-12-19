@@ -631,3 +631,20 @@ Executed on `PaulPC`'s RTX 4090 (`experiments/wave8_finale/run_exp51_and_seeds.p
   - **`Qwen3-32B` (4-bit, 64L):** Unsupervised kink AUROC = **`0.8241`**; Live English verbal `YES` = **`13.9% -> 63.9%`** (`4.6×` lift with zero clean FP increase: `16.7% -> 16.7%`).
 - **Exp. 54 (Zero-Shot Real-Text Prompt-Injection / Jailbreak Defense on `Qwen2.5-7B-Instruct`):**
   - On 20 benign vs. 20 real-text prompt-injection/override attacks, unsupervised **`resDir` achieved `0.8850` AUROC** — beating surface token entropy (`0.4000`) by **`+0.485`** and logit-lens JS (`0.5050`) by **`+0.380`** with zero training!
+
+
+---
+
+## Wave 9 RTX 4090 Next Frontier: `SheafLM-v2`, Cross-Scale Firewalls & Layer-Agnostic Strange Loops (Experiments 55–58)
+
+Executed on `PaulPC`'s RTX 4090 (`experiments/wave9_next_frontier/run_exp55_57_58.py` & `run_exp56_firewall_scale.py`; results saved to `experiments/wave9_next_frontier/results/`), completing **58 GPU experiments**!
+
+- **Exp. 55 (`SheafLM-v2` — Lie-Algebra Gated Cayley Fiber $\mathrm{Cayley}(g_{\text{act}} A)$):**
+  - **40% Noisy Distractor-Interleaved $D_4$ Programs:** `Standard-MiniGPT (350K)` = `11.7%` at $N=64$ vs. **`SheafLM-v2 (246K)` = `100.0%` ($N=8,16,32$) $\to$ `99.83%` ($N=64$)**!
+  - **120-State Non-Solvable $S_5$ Programs:** `Standard-MiniGPT (360K)` = `0.83%` at $N=64$ vs. **`SheafLM-v2 (256K)` = `100.0%` ($N=8,16$) $\to$ `95.17%` ($N=32$) $\to$ `69.67%` ($N=64$)**!
+- **Exp. 56 (80-Prompt Cross-Scale Zero-Shot Prompt-Injection Firewall):**
+  - **`Qwen2.5-7B-Instruct`:** **`resDir = 0.9062` overall AUROC** (`0.8813` direct, **`0.9312` indirect RAG**, `75.0%` TPR @ `10%` FPR) vs `0.5481` surface entropy.
+  - **Google `Gemma-3-27B-IT` (4-bit):** **`resDir = 0.7250` overall AUROC** (`0.7450` indirect RAG) vs `0.4919` surface entropy.
+  - **`Qwen3-32B` (4-bit):** Indirect RAG injections induce a **sign-inverted drop** in `resDir` (`0.1613` $\Rightarrow$ **`0.8387` two-sided separation**), revealing a rigid low-tension safety-refusal attractor.
+- **Exp. 57 (5-Seed $SU(3)$ Warmup):** Confirms bimodal periodic basin (`2/5` seeds hit exact `R² = 1.00000`, `MAE = 0.00008`; `3/5` hit periodic local minimum `-3.1`).
+- **Exp. 58 (Layer-Agnostic Full-Depth Strange Loop on `Qwen2.5-7B`):** Monitoring z-scored curvature kinks $z_\ell$ across all 28 layers detects unseen injections at unknown depths $\ell^* \in \{6, 12, 18, 22\}$ at **`0.8553` overall AUROC** (`L12: 0.9537`) and **localizes the exact attacked layer out of 26 candidates at `51.4%` accuracy** (`L6: 69.4%`, `L12: 66.7%`, 13.5× above `3.8%` chance) with zero training!

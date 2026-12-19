@@ -246,4 +246,12 @@ export const UNITARY_OOD_ROWS: UnitaryOodRow[] = [
     unitaryOod64: '90.0%',
     contractiveOod64: '15.0%',
   },
+  {
+    exp: 'Exp. 55',
+    task: 'SheafLM-v2 (40% Noisy Distractor Stream)',
+    unitaryParams: 246454,
+    contractiveParams: 350504,
+    unitaryOod64: '99.8%',
+    contractiveOod64: '11.7%',
+  },
 ];

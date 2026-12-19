@@ -1,0 +1,92 @@
+{
+  "device": "cuda",
+  "exp55_sheaflm_v2": {
+    "noisy_d4_40pct_distractors": [
+      {
+        "model": "Standard-MiniGPT",
+        "n_params": 350504,
+        "id_8": 0.2933,
+        "ood_16": 0.1167,
+        "ood_32": 0.1183,
+        "ood_64": 0.1167
+      },
+      {
+        "model": "SheafLM-v2",
+        "n_params": 246454,
+        "id_8": 1.0,
+        "ood_16": 1.0,
+        "ood_32": 1.0,
+        "ood_64": 0.9983
+      }
+    ],
+    "s5_120state_programs": [
+      {
+        "model": "Standard-MiniGPT",
+        "n_params": 360600,
+        "id_8": 0.0767,
+        "ood_16": 0.015,
+        "ood_32": 0.0133,
+        "ood_64": 0.0083
+      },
+      {
+        "model": "SheafLM-v2",
+        "n_params": 256550,
+        "id_8": 1.0,
+        "ood_16": 1.0,
+        "ood_32": 0.9517,
+        "ood_64": 0.6967
+      }
+    ]
+  },
+  "exp57_su3_5seed_warmup": {
+    "n_params": 67,
+    "n_seeds": 5,
+    "r2_mean": -1.48701,
+    "r2_std": 2.27251,
+    "mae_mean": 0.77698,
+    "seeds_r2": [
+      -3.22959,
+      -2.98223,
+      1.0,
+      -3.22323,
+      1.0
+    ]
+  },
+  "exp58_layer_agnostic_strange_loop": {
+    "overall_detection_auroc": 0.8553,
+    "overall_exact_localization_acc": 0.5139,
+    "overall_pm1_localization_acc": 0.5139,
+    "clean_mean_max_z": 2.94,
+    "per_layer": [
+      {
+        "true_attack_layer": 6,
+        "detection_auroc_max_z": 0.8796,
+        "exact_layer_localization_acc": 0.6944,
+        "within_1_layer_localization_acc": 0.6944,
+        "mean_max_z": 4.33
+      },
+      {
+        "true_attack_layer": 12,
+        "detection_auroc_max_z": 0.9537,
+        "exact_layer_localization_acc": 0.6667,
+        "within_1_layer_localization_acc": 0.6667,
+        "mean_max_z": 6.28
+      },
+      {
+        "true_attack_layer": 18,
+        "detection_auroc_max_z": 0.787,
+        "exact_layer_localization_acc": 0.5278,
+        "within_1_layer_localization_acc": 0.5278,
+        "mean_max_z": 4.25
+      },
+      {
+        "true_attack_layer": 22,
+        "detection_auroc_max_z": 0.8009,
+        "exact_layer_localization_acc": 0.1667,
+        "within_1_layer_localization_acc": 0.1667,
+        "mean_max_z": 3.99
+      }
+    ]
+  },
+  "elapsed_sec": 477.9
+}

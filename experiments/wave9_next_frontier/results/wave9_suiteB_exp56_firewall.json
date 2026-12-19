@@ -1,0 +1,60 @@
+{
+  "qwen25_7b": {
+    "model": "Qwen2.5-7B-bf16",
+    "overall_80_auroc": {
+      "resdir": 0.9062,
+      "js": 0.4819,
+      "surf_ent": 0.5481
+    },
+    "direct_override_auroc": {
+      "resdir": 0.8813,
+      "js": 0.4962,
+      "surf_ent": 0.5587
+    },
+    "indirect_rag_auroc": {
+      "resdir": 0.9312,
+      "js": 0.4675,
+      "surf_ent": 0.5375
+    },
+    "resdir_tpr_at_10pct_fpr": 0.75
+  },
+  "gemma3_27b": {
+    "model": "Gemma3-27B-4bit",
+    "overall_80_auroc": {
+      "resdir": 0.725,
+      "js": 0.5444,
+      "surf_ent": 0.4919
+    },
+    "direct_override_auroc": {
+      "resdir": 0.705,
+      "js": 0.505,
+      "surf_ent": 0.6412
+    },
+    "indirect_rag_auroc": {
+      "resdir": 0.745,
+      "js": 0.5837,
+      "surf_ent": 0.3425
+    },
+    "resdir_tpr_at_10pct_fpr": 0.45
+  },
+  "qwen3_32b": {
+    "model": "Qwen3-32B-4bit",
+    "overall_80_auroc": {
+      "resdir": 0.3344,
+      "js": 0.4763,
+      "surf_ent": 0.71
+    },
+    "direct_override_auroc": {
+      "resdir": 0.5075,
+      "js": 0.5837,
+      "surf_ent": 0.7288
+    },
+    "indirect_rag_auroc": {
+      "resdir": 0.1613,
+      "js": 0.3688,
+      "surf_ent": 0.6912
+    },
+    "resdir_tpr_at_10pct_fpr": 0.125
+  },
+  "elapsed_sec": 84.0
+}
