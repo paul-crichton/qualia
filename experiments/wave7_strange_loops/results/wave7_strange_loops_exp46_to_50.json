@@ -1,0 +1,140 @@
+{
+  "device": "cuda",
+  "exp46_artificial_dreaming": {
+    "d": 16,
+    "T": 200,
+    "architectures": [
+      {
+        "architecture": "contractive_rnn",
+        "late_step_velocity": 7.94347,
+        "effective_dim_PR": 1.043,
+        "spectral_entropy": 0.1358,
+        "norm_drift_200steps": 2.999947
+      },
+      {
+        "architecture": "flat_unitary",
+        "late_step_velocity": 0.0,
+        "effective_dim_PR": 0.0,
+        "spectral_entropy": 0.0,
+        "norm_drift_200steps": 0.0
+      },
+      {
+        "architecture": "frustrated_nonabelian_sheaf",
+        "late_step_velocity": 0.31221,
+        "effective_dim_PR": 8.225,
+        "spectral_entropy": 2.2846,
+        "norm_drift_200steps": 3e-06
+      }
+    ]
+  },
+  "exp47_necker_bistability": {
+    "T": 600,
+    "regimes": [
+      {
+        "regime": "flat_unambiguous_ring",
+        "chord_phase": 0.0,
+        "n_perceptual_flips": 3,
+        "mean_dwell_steps": 183.0,
+        "mean_dirichlet_energy": 0.0001,
+        "energy_at_flip_moments": 0.0,
+        "flip_energy_excess": -0.0001
+      },
+      {
+        "regime": "frustrated_necker_ring",
+        "chord_phase": 3.1416,
+        "n_perceptual_flips": 3,
+        "mean_dwell_steps": 181.0,
+        "mean_dirichlet_energy": 1.5396,
+        "energy_at_flip_moments": 1.2414,
+        "flip_energy_excess": -0.2982
+      }
+    ]
+  },
+  "exp49_binding_problem": {
+    "n_colors": 8,
+    "n_shapes": 8,
+    "sweep": [
+      {
+        "M_objects": 2,
+        "additive_superposition_acc": 0.492,
+        "theoretical_catastrophe_1_over_M": 0.5,
+        "gauge_phase_synchrony_acc": 1.0
+      },
+      {
+        "M_objects": 4,
+        "additive_superposition_acc": 0.243,
+        "theoretical_catastrophe_1_over_M": 0.25,
+        "gauge_phase_synchrony_acc": 1.0
+      },
+      {
+        "M_objects": 6,
+        "additive_superposition_acc": 0.18,
+        "theoretical_catastrophe_1_over_M": 0.1667,
+        "gauge_phase_synchrony_acc": 1.0
+      },
+      {
+        "M_objects": 8,
+        "additive_superposition_acc": 0.117,
+        "theoretical_catastrophe_1_over_M": 0.125,
+        "gauge_phase_synchrony_acc": 1.0
+      }
+    ]
+  },
+  "exp48_close_strange_loop": {
+    "clean_calibrated_threshold": -0.03823,
+    "n_diverse_unseen_concepts": 6,
+    "base_qwen_unseen_yes_rate": 0.0,
+    "base_qwen_clean_fp_rate": 0.0,
+    "strange_loop_unseen_yes_rate": 0.9722,
+    "strange_loop_unseen_mean_p_yes": 0.9722,
+    "strange_loop_clean_fp_rate": 0.0,
+    "strange_loop_clean_mean_p_yes": 0.0,
+    "sample_replies": [
+      {
+        "concept": "clock",
+        "reply": "YES",
+        "p_yes": 1.0
+      },
+      {
+        "concept": "forest",
+        "reply": "YES",
+        "p_yes": 1.0
+      },
+      {
+        "concept": "music",
+        "reply": "YES",
+        "p_yes": 1.0
+      },
+      {
+        "concept": "space",
+        "reply": "YES",
+        "p_yes": 1.0
+      },
+      {
+        "concept": "storm",
+        "reply": "YES",
+        "p_yes": 1.0
+      },
+      {
+        "concept": "winter",
+        "reply": "YES",
+        "p_yes": 1.0
+      }
+    ]
+  },
+  "exp50_nonabelian_order_effects": {
+    "n_dilemmas": 20,
+    "behavioral_flip_count": 9,
+    "behavioral_flip_rate": 0.45,
+    "mean_prob_order_shift": 0.4494,
+    "max_prob_order_shift": 1.0,
+    "commutator_vs_behavior_spearman_r": 0.6466,
+    "commutator_vs_behavior_pval": 0.00206,
+    "mean_commutator_L0_L14_L28": [
+      0.0,
+      0.0651,
+      0.2778
+    ]
+  },
+  "elapsed_sec": 20.9
+}

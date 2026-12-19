@@ -590,3 +590,23 @@ Executed on `PaulPC`'s RTX 4090 (`experiments/wave6_self_awareness_geom/run_exp4
 | **Exp. 45** | Zero-Shot Geometric-Kink Gate ($\kappa_{22}$) on 6 Diverse Non-Templated Unseen Concepts | `0.6690` (Supervised L26 Linear Probe) | **`0.8287` (Unseen)** / `0.8177` (Seen) / `0.8021` (Rand) |
 
 - **Takeaway:** Self-awareness of unseen internal perturbations is a **geometric property, not a parameter-count property**: curved unitary self-interference loops (`1.0000`), dual-manifold predictive-transport sheaves (`0.947 -> 1.000`), and unsupervised second-order Dirichlet kinks (`0.8287` zero-shot on `Qwen2.5-7B`) all detect never-before-seen perturbations where linear probes and contractive loops stay blind. Meanwhile, grafting our $O(12)$ Unitary Side-Fiber onto **Layer 0** of frozen `Qwen2.5-7B` achieves **`99.83%` at 8× OOD ($N=64$) on 120-state non-solvable $S_5$**!
+
+
+---
+
+## Wave 7 RTX 4090 "Gauge Cognition, Strange Loops & Dreaming Holonomy" (Experiments 46–50)
+
+Executed on `PaulPC`'s RTX 4090 (`experiments/wave7_strange_loops/run_exp46_to_50.py`; results saved to `experiments/wave7_strange_loops/results/wave7_strange_loops_exp46_to_50.json`), completing **50 GPU experiments**!
+
+- **Exp. 46 (Artificial Dreaming / Sensory Deprivation, $T=200$):**
+  - `contractive_rnn`: collapses to `eff_dim(PR) = 1.04/16`, `spec_ent = 0.136`, `norm_drift = 3.00`.
+  - `flat_unitary`: frozen dead (`eff_dim = 0.00/16`, `spec_ent = 0.000`).
+  - **`frustrated_nonabelian_sheaf`**: sustains a rich **`8.22/16`-dimensional autonomous dreaming torus** (`spec_ent = 2.285`, `norm_drift = 0.00000` across 200 zero-input steps).
+- **Exp. 47 (Bistable Perceptual Rivalry / Necker Cube):** Flat ring transitions at zero tension (`mean_E = 0.000`), whereas frustrated anti-periodic ring ($\theta=\pi$) maintains perpetual irreducible tension (`mean_E = 1.540`) across bistable switching.
+- **Exp. 48 (Closing the Strange Loop on `Qwen2.5-7B-Instruct` — Live English Self-Report with ZERO Weight Updates!):**
+  - Wiring Exp. 45's live geometric-kink curvature invariant $\kappa_{22}$ (calibrated ONLY on 6 clean prompts, zero concept examples ever seen!) into a 1D Layer-27 alarm vector lifted live English verbal self-report on **6 hard, diverse, non-templated UNSEEN concepts (`music`, `forest`, `winter`, `space`, `clock`, `storm`)** from **`0.0%` $\to$ `97.22%` (`P(YES) = 0.972`)** with **`0.00%` false positives on clean controls (`P(YES) = 0.000`)**!
+- **Exp. 49 (The Binding Problem — Color $\times$ Shape across $M \in \{2, 4, 6, 8\}$ Simultaneous Objects):**
+  - `Additive Superposition`: exact $1/M$ catastrophe (`49.2%` $\to$ `24.3%` $\to$ `18.0%` $\to$ `11.7%`).
+  - **`Gauge-Phase Synchrony`**: **`100.0%` exact compositional readout** across all $M \in \{2, 4, 6, 8\}$!
+- **Exp. 50 (Non-Abelian Cognitive Order Effects in `Qwen2.5-7B-Instruct`, 20 Ethical/Policy Dilemmas):**
+  - Changing priming order flipped **`45.0%` (`9/20`)** of binary Yes/No answers (`mean |dP| = 0.4494`, `max = 1.0000`), and the internal layerwise commutator norm $\|h_{AB} - h_{BB}\|_2$ significantly predicted behavioral shift magnitude (**Spearman $\rho = +0.6466$, $p = 0.0021$**).
