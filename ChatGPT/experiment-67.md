@@ -20,9 +20,11 @@ The [Experiment 64 script](../experiments/wave12_exact_horizon/run_exp64_to_66.p
 
 Both runs used 3,000 sampled examples at each of lengths 2, 4, 6 and 8. Each independent token selected the identity, one of four adjacent swaps, a five-cycle, a three-cycle or a four-cycle with equal probability. Each operation acts on the left. The model predicts one of 120 final permutations. The composition table generates labels. The recurrent evaluation loop accumulates in FP64 after constructing token matrices.
 
-The reported change replaces a Cayley parameterization and reflection gate in dimension 10 with $R_t=\\exp(g_t A_t)$ in $SO(12)$, where $A_t^\\top=-A_t$, and adds high-precision polishing. A reflection can be represented in one extra dimension by mapping $Q$ to $\\operatorname{diag}(Q,\\det Q)$. For a hyperplane reflection this gives a half-turn. Representability alone does not show that training found this embedding.
+The reported change replaces a Cayley parameterization and reflection gate in dimension 10 with $R_t=\exp(g_t A_t)$ in $SO(12)$, where $A_t^\top=-A_t$, and adds high-precision polishing. A reflection can be represented in one extra dimension by mapping $Q$ to $\operatorname{diag}(Q,\det Q)$. For a hyperplane reflection this gives a half-turn. Representability alone does not show that training found this embedding.
 
-Confirm the v4.5 sampling protocol, loss, polishing data, precision and seed counts before comparing runs. Record the dual-register results separately when available. The supplied accuracy series covers only $S_5$.
+The 8,893-parameter $S_5$ run disables the activation gate, sets the PyTorch seed to 6701 and uses 140 initial epochs followed by 200 polishing epochs. The coefficient on the geometric loss rises from 2 to 12. Training and test samples differ between versions. All 2,880 sampled final labels across nine lengths were correct for v4.5.
+
+The dual-register entry in the JSON is a different model. The [67B follow-up](../experiments/wave13_matrixexp_llm3d/run_exp67b_68_fix.py) replaces that entry with Cayley plus detached polishing, scoring 15% at 8,192. Do not attribute that score to MatrixExp or extend the $S_5$ result to both tasks.
 
 ## Proposed experiments
 
@@ -43,7 +45,7 @@ These numbers are suggestions for planning. None of the following runs is claime
 ## Measurements to save
 
 1. **Accuracy.** Save correct and total counts for final states, individual prefixes and entire trajectories. Report uncertainty across test samples and variation across training seeds separately. For illustration, zero errors in 160 independent trials still allows an error rate up to about 1.85% at a one-sided 95% confidence level. This applies separately to the longest v4.5 test under independent sampling.
-2. **Orthogonality.** Record $\\lVert R^\\top R-I\\rVert_F$ per symbol, together with the aggregation rule and dtype. A wrong rotation can preserve all lengths.
+2. **Orthogonality.** Record $\lVert R^\top R-I\rVert_F$ per symbol, together with the aggregation rule and dtype. A wrong rotation can preserve all lengths.
 3. **Path spread.** Both scripts return the square root of the final training minibatch’s mean squared distance to normalized class prototypes. The logged value is sensitive to batch composition. Recompute it on identical held-out paths at each length. For a separate consistency check, compare hidden states reached by different words with the same product. Use held-out paths to avoid measuring memorization of the prototypes.
 4. **Group action.** Choose a representative word for each element and compose its learned matrices to define $M_g$. Compare $M_{gh}$ with $M_g M_h$ over all 14,400 pairs under the same multiplication convention. Repeat with alternate representatives. Report both full-matrix discrepancies and discrepancies on reachable states, since unused dimensions can inflate the former.
 5. **Failure length.** Predefine a threshold such as the first tested length below 99% final-state accuracy. Record runs still above threshold at the largest test as lower bounds. Compare inverse-spread and inverse-square-spread predictions against held-out data. A single successful horizon cannot determine the exponent.
