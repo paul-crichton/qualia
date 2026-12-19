@@ -23,8 +23,10 @@ import {
 import { NetworkEditor } from './components/NetworkEditor';
 import { ManifoldViewer3D } from './components/ManifoldViewer3D';
 import { TelemetryDashboard } from './components/TelemetryDashboard';
+import { GpuTelemetryReplay } from './components/GpuTelemetryReplay';
 
 export function App() {
+  const [viewMode, setViewMode] = useState<'simulator' | 'gpu-replay'>('simulator');
   const initialPreset = getPreset('frustrated-cortical');
   const [presetId, setPresetId] = useState<PresetId>(initialPreset.id);
   const [network, setNetwork] = useState<SheafNetwork>(() => initialPreset.build(1));
@@ -231,59 +233,111 @@ export function App() {
     return () => window.clearInterval(id);
   }, [isPlaying, stepSimulation, presetDef.thermalJitter]);
 
+  const handleLaunchPresetFromReplay = useCallback(
+    (id: PresetId, customBridge?: number) => {
+      handleSelectPreset(id);
+      if (customBridge !== undefined) {
+        window.setTimeout(() => {
+          handleChangeBridgeWeight(customBridge);
+        }, 0);
+      }
+      setViewMode('simulator');
+    },
+    [handleSelectPreset, handleChangeBridgeWeight]
+  );
+
   return (
-    <div className="w-screen h-screen bg-[#080a0f] text-slate-100 flex flex-col lg:flex-row overflow-hidden">
-      {/* LEFT PANE: Interactive Network & Gauge Editor */}
-      <div className="w-full lg:w-[440px] xl:w-[490px] h-[48vh] lg:h-full shrink-0">
-        <NetworkEditor
-          network={network}
-          presetId={presetId}
-          analysis={liveAnalysis}
-          boundaries={boundaries}
-          tauIso={tauIso}
-          diffusionTau={diffusionTau}
-          bridgeWeight={bridgeWeight}
-          hasBridge={hasBridge}
-          isPlaying={isPlaying}
-          gaugeFlash={gaugeFlash}
-          onSelectPreset={handleSelectPreset}
-          onChangeStalkDim={handleChangeStalkDim}
-          onChangeTauIso={setTauIso}
-          onChangeDiffusionTau={setDiffusionTau}
-          onChangeBridgeWeight={handleChangeBridgeWeight}
-          onTogglePlay={() => setIsPlaying((p) => !p)}
-          onStepOnce={stepSimulation}
-          onRandomGauge={handleRandomGauge}
-          onFlattenTree={handleFlattenTree}
-          onUpdateNetwork={commitTopologyNetwork}
-          onAdjustMetaCount={handleAdjustMetaCount}
-        />
-      </div>
-
-      {/* RIGHT COLUMN: Top 3D Manifold Viewer + Bottom Telemetry Dashboard */}
-      <div className="flex-1 flex flex-col min-w-0 min-h-0 h-[52vh] lg:h-full">
-        {/* TOP-RIGHT PANE: 3D Experiential Geometry Viewer */}
-        <div className="flex-[1.35] min-h-0">
-          <ManifoldViewer3D
-            network={network}
-            analysis={liveAnalysis}
-            boundaries={boundaries}
-            geometry={liveGeometry}
-            diffusionTau={diffusionTau}
-          />
+    <div className="w-screen h-screen bg-[#080a0f] text-slate-100 flex flex-col overflow-hidden">
+      {/* Compact Top Mode Switcher Bar */}
+      <div className="h-9 shrink-0 border-b border-slate-800 bg-[#0b0e14] px-3 flex items-center justify-between font-mono text-[11px]">
+        <div className="flex items-center gap-2">
+          <span className="font-bold tracking-wider text-cyan-400">SHEAFMIND</span>
+          <span className="text-slate-600">|</span>
+          <span className="text-slate-400 hidden sm:inline">Cellular Sheaf &amp; Discrete Gauge Workbench</span>
         </div>
-
-        {/* BOTTOM-RIGHT PANE: Live Telemetry & Theory Dashboard */}
-        <div className="flex-1 min-h-[210px] max-h-[340px]">
-          <TelemetryDashboard
-            analysis={liveAnalysis}
-            boundaries={boundaries}
-            tauIso={tauIso}
-            telemetry={telemetry}
-            stalkDim={network.stalkDim}
-          />
+        <div className="flex items-center gap-1.5">
+          <button
+            onClick={() => setViewMode('simulator')}
+            className={`px-2.5 py-1 border cursor-pointer transition-colors ${
+              viewMode === 'simulator'
+                ? 'border-cyan-400 bg-cyan-950/60 text-cyan-200'
+                : 'border-slate-800 bg-transparent text-slate-400 hover:text-slate-200'
+            }`}
+          >
+            3D SIMULATOR
+          </button>
+          <button
+            onClick={() => setViewMode('gpu-replay')}
+            className={`px-2.5 py-1 border cursor-pointer transition-colors ${
+              viewMode === 'gpu-replay'
+                ? 'border-emerald-400 bg-emerald-950/60 text-emerald-200'
+                : 'border-slate-800 bg-transparent text-slate-400 hover:text-slate-200'
+            }`}
+          >
+            REAL GPU REPLAY (EXP. 1–38)
+          </button>
         </div>
       </div>
+
+      {viewMode === 'gpu-replay' ? (
+        <div className="flex-1 min-h-0">
+          <GpuTelemetryReplay onLaunchPresetIn3D={handleLaunchPresetFromReplay} />
+        </div>
+      ) : (
+        <div className="flex-1 min-h-0 flex flex-col lg:flex-row overflow-hidden">
+          {/* LEFT PANE: Interactive Network & Gauge Editor */}
+          <div className="w-full lg:w-[440px] xl:w-[490px] h-[48vh] lg:h-full shrink-0">
+            <NetworkEditor
+              network={network}
+              presetId={presetId}
+              analysis={liveAnalysis}
+              boundaries={boundaries}
+              tauIso={tauIso}
+              diffusionTau={diffusionTau}
+              bridgeWeight={bridgeWeight}
+              hasBridge={hasBridge}
+              isPlaying={isPlaying}
+              gaugeFlash={gaugeFlash}
+              onSelectPreset={handleSelectPreset}
+              onChangeStalkDim={handleChangeStalkDim}
+              onChangeTauIso={setTauIso}
+              onChangeDiffusionTau={setDiffusionTau}
+              onChangeBridgeWeight={handleChangeBridgeWeight}
+              onTogglePlay={() => setIsPlaying((p) => !p)}
+              onStepOnce={stepSimulation}
+              onRandomGauge={handleRandomGauge}
+              onFlattenTree={handleFlattenTree}
+              onUpdateNetwork={commitTopologyNetwork}
+              onAdjustMetaCount={handleAdjustMetaCount}
+            />
+          </div>
+
+          {/* RIGHT COLUMN: Top 3D Manifold Viewer + Bottom Telemetry Dashboard */}
+          <div className="flex-1 flex flex-col min-w-0 min-h-0 h-[52vh] lg:h-full">
+            {/* TOP-RIGHT PANE: 3D Experiential Geometry Viewer */}
+            <div className="flex-[1.35] min-h-0">
+              <ManifoldViewer3D
+                network={network}
+                analysis={liveAnalysis}
+                boundaries={boundaries}
+                geometry={liveGeometry}
+                diffusionTau={diffusionTau}
+              />
+            </div>
+
+            {/* BOTTOM-RIGHT PANE: Live Telemetry & Theory Dashboard */}
+            <div className="flex-1 min-h-[210px] max-h-[340px]">
+              <TelemetryDashboard
+                analysis={liveAnalysis}
+                boundaries={boundaries}
+                tauIso={tauIso}
+                telemetry={telemetry}
+                stalkDim={network.stalkDim}
+              />
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   );
 }
