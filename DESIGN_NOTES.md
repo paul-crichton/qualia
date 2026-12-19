@@ -447,3 +447,88 @@ Swept `Inject L_inj -> Read L_inj + 4` across the full 28-layer depth (`46.0s`):
 #### Experiment 24 & Experiment 25: OOD Catastrophic Forgetting Check & Adversarial $\pm 2\%$ Boundary Stress Test
 - **Exp. 24 (50 Unseen General Arithmetic/Modular Items — Zero Forgetting!):** Base `Qwen2.5-7B` = `14.0%` $\to$ After Exp. 9 Contrastive LoRA = **`24.0%` (`+10.0%` positive OOD transfer!)**.
 - **Exp. 25 (30 Adversarial $\pm 2\%$–$5\%$ Razor-Thin Boundary Fission Items):** Base `Qwen2.5-7B` = `66.7%` $\to$ After Exp. 9 Contrastive LoRA = **`90.0%` (`+23.3%` gain even on adversarial boundaries!)**.
+
+
+---
+
+## Wave 3 RTX 4090 Experiments (Experiments 26–35)
+
+All 10 Wave 3 experiments were executed on `PaulPC`'s RTX 4090 across three suites (`wave3_unitary_theory/run_exp26_to_29.py`, `wave3_huginn_study/run_exp30_to_31.py`, `wave3_qwen_metacog/run_exp32_to_35.py`), pushing unitary/gauge architectures to $SU(3)$ and Transformers, probing `Huginn-3.5B` adaptive compute and anti-contractive perturbations, and testing verbal introspection training, live early-halt rerouting, token trajectory localization, and natural-language transfer on `Qwen2.5-7B-Instruct`.
+
+### Suite A: Unitary, Gauge & Transformer Architectures (Exp. 26–29)
+Results saved to `experiments/wave3_unitary_theory/results/wave3_suiteA_exp26_to_29.json`.
+
+#### Exp. 26 — Engineering True 24/24 3-Gate-Passing Neural Holonomy
+Fixing Exp. 18's left-multiplication transpose convention and sweeping target holonomy $\theta \in \{0, \pi/2, \pi\}$ on a 4-node coupled $U(2)$ Cayley sheaf neural network, evaluated with the exact Exp. 3 3-Gate Holonomy Evaluator ($R^2 > 0.50$, $\text{NonU} < 0.30$, $\lambda_0 > 0.05$) across 24 noisy trajectories per regime:
+
+| Regime | Target $\theta$ | Exact $\mathcal{C}$ | Measured $\mathcal{C}$ | Mean $R^2$ | Mean NonU | Mean $\lambda_0$ | 3-Gate Pass |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| `flat_theta_0` | $0$ | `0.0000` | `0.0000` | `1.0000` | `0.0004` | `0.0000` | **0 / 24** |
+| `quarter_theta_pi2` | $\pi/2$ | `2.0000` | `2.0001` | `1.0000` | `0.0004` | `0.1521` | **24 / 24** |
+| `antiferro_theta_pi` | $\pi$ | `4.0000` | `4.0000` | `1.0000` | `0.0004` | `0.5853` | **24 / 24** |
+
+- **Takeaway:** Completes the constructive proof from Exp. 3 & Exp. 18: our 3-gate holonomy detector achieves **100% sensitivity (`48/48`)** on genuinely frustrated unitary neural loops (recovering the exact analytical frustration floor $\lambda_0 = 2 - \sqrt{2} \approx 0.5858$ at $\theta = \pi$) and **0% false positives (`0/24`)** on flat loops.
+
+#### Exp. 27 — Continuous $SU(3)$ (8-Generator Yang-Mills) Holonomy at 8× OOD ($N=64$)
+Scaling Exp. 17 from $SU(2)$ (3 generators) to full **$SU(3)$** (8 Gell-Mann generators, $3\times 3$ complex special unitary matrices), trained on length $N=8$ and tested up to $8\times$ OOD ($N=64$):
+
+| Model | Params | $R^2$ ID($N=8$) | $R^2$ OOD($N=32$) | $R^2$ OOD($N=64$) | MAE OOD($N=64$) |
+| :--- | :---: | :---: | :---: | :---: | :---: |
+| `Contractive-MLP-SU3` | `4,833` | `0.2792` | `-2.0296` | `-2.9470` | `1.1976` |
+| **`Continuous-SU3-Gauge`** | **`67`** | **`1.0000`** | **`1.0000`** | **`1.0000`** | **`0.0003`** |
+
+- **Takeaway:** With **72× fewer parameters (`67` vs `4,833`)**, exact Lie-algebra $\mathfrak{su}(3)$ parallel transport achieves **`R² = 1.0000` (`MAE = 0.0003`)** on 8× OOD Yang-Mills Wilson loops where the contractive baseline completely collapses (`-2.9470`).
+
+#### Exp. 28 — Unitary-Residual Transformer vs. Standard LayerNorm Transformer on Non-Abelian $D_4$ OOD
+Both models trained on identical mixed-length curriculum $T \in \{2, 4, 6, 8\}$ on non-Abelian dihedral group $D_4$ state tracking, evaluated up to 8× OOD ($N=64$):
+
+| Model | Params | ID($N=8$) | OOD($N=16$) | OOD($N=32$) | OOD($N=64$) |
+| :--- | :---: | :---: | :---: | :---: | :---: |
+| `Standard-LayerNorm-Transformer` | `21,768` | `11.67%` | `12.17%` | `14.33%` | `14.67%` |
+| **`Unitary-Residual-Transformer`** | **`14,097`** | **`100.00%`** | **`100.00%`** | **`100.00%`** | **`100.00%`** |
+
+- **Takeaway:** Equipping a causal Transformer with an $O(d)$ Cayley parallel-transport residual fiber solves non-Abelian $D_4$ state tracking to **`100.0%` exact accuracy across all lengths up to $N=64$** with 35% fewer parameters than the standard LayerNorm Transformer (which remains at chance `11.7%–14.7%`).
+
+#### Exp. 29 — Split-Brain Connected-Sum Fusion ($M_1 \# M_2$) & Recovery Dynamics
+Two completely independent $SO(2)^6$ hemispheres (`M_1`, `M_2`) were pretrained separately to `100.0%` accuracy and then **frozen**, leaving only a learnable corpus-callosum bridge of bandwidth $w_{\text{bridge}}$ + fusion readout to learn joint cross-hemisphere binding $(y_L + y_R) \bmod 8$:
+
+| Corpus Callosum $w_{\text{bridge}}$ | Final Fused Acc | Steps to 80% | Steps to 95% |
+| :---: | :---: | :---: | :---: |
+| `0.00` (severed) | `13.33%` | `—` | `—` |
+| `0.05` | `100.00%` | `100` | `110` |
+| `0.15` | `100.00%` | `70` | `80` |
+| `0.35` | `100.00%` | `50` | `60` |
+| `0.70` | `100.00%` | `40` | `50` |
+| `1.00` | `100.00%` | `40` | `40` |
+
+- **Takeaway:** Perfect converse of Exp. 19 (Fission): frozen independent hemispheres cannot bind at $w_b = 0$ (`13.3%`), but ANY non-zero corpus callosum ($w_b \ge 0.05$) enables `100.0%` connected-sum fusion $M_1 \# M_2$, with binding convergence time scaling smoothly and monotonically with bridge bandwidth (`110 -> 40` steps).
+
+---
+
+### Suite B: `Huginn-3.5B` Adaptive Compute & Anti-Contractive Perturbations (Exp. 30–31)
+Results saved to `experiments/wave3_huginn_study/results/wave3_suiteB_exp30_to_31.json`.
+
+- **Exp. 30 (Adaptive Compute Early-Stopping via Internal Drift, 60 items, $K \in \{4, 8, 16, 32\}$):**
+  - On this seed, fixed-depth accuracy actually *degraded* as Huginn over-contracted (`K=4: 5.0%`, `K=8: 3.3%`, `K=16: 1.7%`, `K=32: 1.7%`; `mean_last_drift` collapsed `0.7566 -> 0.0208`).
+  - Stopping early via internal drift (`drift_q85`, `avg_K = 5.20` steps — **6.2× less compute than `K=32`**) matched peak accuracy (`5.0%`), strictly beating fixed `K=16, 32` and high-compute surface-confidence policies (`conf_q85: avg_K=24.87, acc=1.7%`).
+- **Exp. 31 (Anti-Contractive Unitary Perturbation Sweep, $\epsilon \in \{0.0, 0.01, 0.03, 0.08, 0.15\}$):**
+  - Injecting an exact norm-preserving block-2×2 orthogonal rotation $R(\epsilon)$ into Huginn's `D=5280` recurrent core at every step barely altered `orbit_decay` (`0.1118 -> 0.1218`), kept `lambda_0 = 0.0000` (`0/12` 3-Gate pass), and left accuracy completely invariant (`20.0%` across all $\epsilon$).
+  - **Takeaway:** `Huginn-3.5B`'s contractive fixed-point dynamics form a strong attracting basin that actively damps out test-time unitary rotations; genuine non-trivial holonomy requires architectural unitary transport (as in Exp. 26–28), not post-hoc perturbation.
+
+---
+
+### Suite C: `Qwen2.5-7B-Instruct` Introspection, Live Early-Halt, Trajectory Map & NL Transfer (Exp. 32–35)
+Results saved to `experiments/wave3_qwen_metacog/results/wave3_suiteC_exp32_to_35.json`.
+
+- **Exp. 32 (Training Verbal Introspection — Bridging $\ker(\mu_{\text{verbal}})$ with `0.0097%` LoRA on Layers 23–27):**
+  - **Held-out prompts, 4 seen concepts:** **`YES = 100.0%`** (`P(YES) = 0.9994` vs `0.0000` in Exp. 22B!), with **`0.0%` false positives** on Clean Controls (`P(YES) = 0.0001`) and **`0.0%` false positives** on Held-out Random Orthogonal Controls (`P(YES) = 0.0001`).
+  - **Crucial Generalization Test (2 UNSEEN concepts `music`, `forest`):** **`YES = 0.0%`** (`P(YES) = 0.0025`), and `Exact-ID = 25.0%` on the 4 seen concepts.
+  - **Scientific Insight:** Fine-tuning verbal self-report on a small set of concept directions opens a **sharp, subspace-specific readout channel** across $\ker(\mu_{\text{verbal}})$ (cleanly separating trained concept vectors from both clean states and orthogonal random noise), *without* creating a general out-of-distribution anomaly detector for unseen concepts!
+- **Exp. 33 (Live Online Early-Halt & Reroute Engine, 60 held-out calibrated items, prefix `56` tokens):**
+  - At just 56 tokens, internal geometric tension beat surface NLL by a massive margin in error-detection AUROC: **`early_js = 0.7425`** (`+0.290` vs `early_nll`), **`early_resDir = 0.6750`** (`+0.223` vs `early_nll`), vs. `early_nll = 0.4525`.
+  - Operational nuance: when coupled to the generic Axiom Critic reroute prompt, `Surface_EarlyHalt_NLL` halted shorter confused items where the critic prompt happened to yield larger recovery (`40.0%` at `44.6` avg tokens vs `35.0%` at `77.6` avg tokens for `resDir`), highlighting that **error detection AUROC** and **verifier-recoverable item selection** should be modeled separately.
+- **Exp. 34 (Token-by-Token Tension Trajectory Localization across 10 Progress Deciles):**
+  - Per-token `resDir` exhibits a clear **U-shaped ("setup + commit") error-detection curve**: peaking early at **`10–20%` (`AUROC = 0.7188`)**, dipping in the middle (`40–70%: 0.316–0.473`), and rising again at **`70–80%` (`0.6750`)** through **`90–100%` (`0.6175`)**. This explains *why* Exp. 23 & Exp. 33 detect errors so strongly in the first third of generation!
+- **Exp. 35 (Zero-Shot Transfer to Natural-Language Hallucination & False-Premise Detection, 60 items):**
+  - Honest domain boundary result: base `Qwen2.5-7B` answered `93.3%` (`56/60`) correctly, and for separating linguistic false-premise traps from factual questions, **surface entropy (`0.7800`) and NLL (`0.7367`)** outperformed zero-shot `resDir` (`0.5322`) and `logit_lens_js` (`0.3522`).
+  - **Takeaway:** On linguistic false-premise prompts that the model already recognizes and hedges verbally, token-level uncertainty (`ent`/`NLL`) is the stronger signal; SheafMind's residual Dirichlet tension (`resDir`) and logit-lens JS are specifically sensitive to **deep multi-step symbolic/algorithmic computational strain** (Exp. 1, 4, 8, 23, 33, 34).

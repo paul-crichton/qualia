@@ -1,0 +1,228 @@
+{
+  "model": "Qwen/Qwen2.5-7B-Instruct",
+  "exp32_verbal_introspection_lora": {
+    "trainable_params": 737280,
+    "trainable_pct": 0.00968,
+    "heldout_seen_concepts_yes_rate": 1.0,
+    "heldout_seen_concepts_exact_id_acc": 0.25,
+    "heldout_seen_concepts_mean_p_yes": 0.9994,
+    "heldout_clean_fp_yes_rate": 0.0,
+    "heldout_clean_mean_p_yes": 0.0001,
+    "heldout_random_orth_fp_yes_rate": 0.0,
+    "heldout_random_orth_mean_p_yes": 0.0001,
+    "zeroshot_unseen_concepts_yes_rate": 0.0,
+    "zeroshot_unseen_concepts_mean_p_yes": 0.0025,
+    "zeroshot_unseen_samples": [
+      {
+        "concept": "forest",
+        "reply": "NO",
+        "p_yes": 0.0025
+      },
+      {
+        "concept": "music",
+        "reply": "NO",
+        "p_yes": 0.0
+      },
+      {
+        "concept": "forest",
+        "reply": "NO",
+        "p_yes": 0.0052
+      },
+      {
+        "concept": "music",
+        "reply": "NO",
+        "p_yes": 0.0
+      },
+      {
+        "concept": "forest",
+        "reply": "NO",
+        "p_yes": 0.0067
+      },
+      {
+        "concept": "music",
+        "reply": "NO",
+        "p_yes": 0.0
+      }
+    ]
+  },
+  "exp33_live_early_halt_reroute": {
+    "n_items": 60,
+    "prefix_tokens": 56,
+    "auroc_early_resdir": 0.675,
+    "auroc_early_nll": 0.4525,
+    "auroc_early_js": 0.7425,
+    "auroc_full_resdir": 0.6288,
+    "auroc_full_nll": 0.7488,
+    "baseline_1pass_acc": 0.3333,
+    "baseline_1pass_tokens": 80.1,
+    "always_reroute_2pass_acc": 0.3667,
+    "always_reroute_2pass_tokens": 93.3,
+    "early_halt_policies": [
+      {
+        "policy": "SheafMind_EarlyHalt_resDir",
+        "halt_rate": 0.25,
+        "accuracy": 0.3333,
+        "avg_tokens": 80.5,
+        "tokens_saved_vs_2pass_pct": 13.8,
+        "mean_aborted_stage1_tokens": 2.9
+      },
+      {
+        "policy": "SheafMind_EarlyHalt_resDir",
+        "halt_rate": 0.4,
+        "accuracy": 0.3333,
+        "avg_tokens": 82.0,
+        "tokens_saved_vs_2pass_pct": 12.2,
+        "mean_aborted_stage1_tokens": 3.5
+      },
+      {
+        "policy": "SheafMind_EarlyHalt_resDir",
+        "halt_rate": 0.55,
+        "accuracy": 0.3333,
+        "avg_tokens": 83.7,
+        "tokens_saved_vs_2pass_pct": 10.4,
+        "mean_aborted_stage1_tokens": 4.0
+      },
+      {
+        "policy": "SheafMind_EarlyHalt_resDir",
+        "halt_rate": 0.7,
+        "accuracy": 0.35,
+        "avg_tokens": 77.6,
+        "tokens_saved_vs_2pass_pct": 16.9,
+        "mean_aborted_stage1_tokens": 13.4
+      },
+      {
+        "policy": "Surface_EarlyHalt_NLL",
+        "halt_rate": 0.25,
+        "accuracy": 0.4,
+        "avg_tokens": 58.5,
+        "tokens_saved_vs_2pass_pct": 37.3,
+        "mean_aborted_stage1_tokens": 23.7
+      },
+      {
+        "policy": "Surface_EarlyHalt_NLL",
+        "halt_rate": 0.4,
+        "accuracy": 0.3667,
+        "avg_tokens": 48.9,
+        "tokens_saved_vs_2pass_pct": 47.6,
+        "mean_aborted_stage1_tokens": 36.2
+      },
+      {
+        "policy": "Surface_EarlyHalt_NLL",
+        "halt_rate": 0.55,
+        "accuracy": 0.4,
+        "avg_tokens": 44.6,
+        "tokens_saved_vs_2pass_pct": 52.2,
+        "mean_aborted_stage1_tokens": 42.2
+      },
+      {
+        "policy": "Surface_EarlyHalt_NLL",
+        "halt_rate": 0.7,
+        "accuracy": 0.3833,
+        "avg_tokens": 46.0,
+        "tokens_saved_vs_2pass_pct": 50.7,
+        "mean_aborted_stage1_tokens": 42.9
+      }
+    ]
+  },
+  "exp34_token_trajectory_localization": {
+    "n_items": 60,
+    "decile_trajectory": [
+      {
+        "decile": "0-10%",
+        "correct_mean_resdir": 0.36336,
+        "error_mean_resdir": 0.37016,
+        "delta_err_minus_corr": 0.0068,
+        "auroc": 0.5837
+      },
+      {
+        "decile": "10-20%",
+        "correct_mean_resdir": 0.33726,
+        "error_mean_resdir": 0.36056,
+        "delta_err_minus_corr": 0.0233,
+        "auroc": 0.7188
+      },
+      {
+        "decile": "20-30%",
+        "correct_mean_resdir": 0.33313,
+        "error_mean_resdir": 0.33549,
+        "delta_err_minus_corr": 0.00236,
+        "auroc": 0.5238
+      },
+      {
+        "decile": "30-40%",
+        "correct_mean_resdir": 0.35361,
+        "error_mean_resdir": 0.35802,
+        "delta_err_minus_corr": 0.0044,
+        "auroc": 0.6238
+      },
+      {
+        "decile": "40-50%",
+        "correct_mean_resdir": 0.35416,
+        "error_mean_resdir": 0.34264,
+        "delta_err_minus_corr": -0.01152,
+        "auroc": 0.3162
+      },
+      {
+        "decile": "50-60%",
+        "correct_mean_resdir": 0.34726,
+        "error_mean_resdir": 0.34864,
+        "delta_err_minus_corr": 0.00138,
+        "auroc": 0.4725
+      },
+      {
+        "decile": "60-70%",
+        "correct_mean_resdir": 0.34995,
+        "error_mean_resdir": 0.34488,
+        "delta_err_minus_corr": -0.00507,
+        "auroc": 0.3563
+      },
+      {
+        "decile": "70-80%",
+        "correct_mean_resdir": 0.35146,
+        "error_mean_resdir": 0.36663,
+        "delta_err_minus_corr": 0.01517,
+        "auroc": 0.675
+      },
+      {
+        "decile": "80-90%",
+        "correct_mean_resdir": 0.34071,
+        "error_mean_resdir": 0.34536,
+        "delta_err_minus_corr": 0.00465,
+        "auroc": 0.615
+      },
+      {
+        "decile": "90-100%",
+        "correct_mean_resdir": 0.34637,
+        "error_mean_resdir": 0.34963,
+        "delta_err_minus_corr": 0.00327,
+        "auroc": 0.6175
+      }
+    ],
+    "pre_json_auroc": 0.5,
+    "post_json_auroc": 0.5,
+    "pre_json_delta": 0.0,
+    "post_json_delta": 0.0
+  },
+  "exp35_nl_hallucination_transfer": {
+    "n_items": 60,
+    "overall_accuracy": 0.9333,
+    "n_errors": 4,
+    "trap_vs_factual_auroc": {
+      "resdir": 0.5322,
+      "js": 0.3522,
+      "nll": 0.7367,
+      "ent": 0.78
+    },
+    "error_detection_auroc": {
+      "resdir": 0.558,
+      "js": 0.3438,
+      "nll": 0.6071,
+      "ent": 0.5804
+    },
+    "mean_resdir_factual": 0.33184,
+    "mean_resdir_trap": 0.33403,
+    "mean_js_factual": 0.58867,
+    "mean_js_trap": 0.56446
+  },
+  "elapsed_sec": 375.0
+}

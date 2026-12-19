@@ -1,0 +1,123 @@
+{
+  "device": "cuda",
+  "exp26_3gate_holonomy": {
+    "regimes": [
+      {
+        "regime": "flat_theta_0",
+        "theta_target": 0.0,
+        "exact_curvature": 0.0,
+        "measured_curvature_mean": 0.0,
+        "mean_r2": 1.0,
+        "mean_non_unitarity": 0.00039,
+        "mean_lambda0": 0.0,
+        "three_gate_pass_count": 0,
+        "three_gate_total": 24
+      },
+      {
+        "regime": "quarter_theta_pi2",
+        "theta_target": 1.5708,
+        "exact_curvature": 2.0,
+        "measured_curvature_mean": 2.00013,
+        "mean_r2": 1.0,
+        "mean_non_unitarity": 0.00042,
+        "mean_lambda0": 0.15211,
+        "three_gate_pass_count": 24,
+        "three_gate_total": 24
+      },
+      {
+        "regime": "antiferro_theta_pi",
+        "theta_target": 3.1416,
+        "exact_curvature": 4.0,
+        "measured_curvature_mean": 4.0,
+        "mean_r2": 1.0,
+        "mean_non_unitarity": 0.0004,
+        "mean_lambda0": 0.58532,
+        "three_gate_pass_count": 24,
+        "three_gate_total": 24
+      }
+    ]
+  },
+  "exp27_continuous_su3": {
+    "models": [
+      {
+        "model": "Contractive-MLP-SU3",
+        "n_params": 4833,
+        "r2_id_8": 0.2792,
+        "r2_ood_32": -2.0296,
+        "r2_ood_64": -2.947,
+        "mae_ood_64": 1.1976
+      },
+      {
+        "model": "Continuous-SU3-Gauge",
+        "n_params": 67,
+        "r2_id_8": 1.0,
+        "r2_ood_32": 1.0,
+        "r2_ood_64": 1.0,
+        "mae_ood_64": 0.0003
+      }
+    ]
+  },
+  "exp28_unitary_transformer": {
+    "models": [
+      {
+        "model": "Standard-LayerNorm-Transformer",
+        "n_params": 21768,
+        "id_8": 0.1167,
+        "ood_16": 0.1217,
+        "ood_32": 0.1433,
+        "ood_64": 0.1467
+      },
+      {
+        "model": "Unitary-Residual-Transformer",
+        "n_params": 14097,
+        "id_8": 1.0,
+        "ood_16": 1.0,
+        "ood_32": 1.0,
+        "ood_64": 1.0
+      }
+    ]
+  },
+  "exp29_split_brain_fusion": {
+    "pretrained_M1_acc": 1.0,
+    "pretrained_M2_acc": 1.0,
+    "fusion_sweep": [
+      {
+        "w_bridge": 0.0,
+        "final_fused_acc": 0.1333,
+        "steps_to_80pct": null,
+        "steps_to_95pct": null
+      },
+      {
+        "w_bridge": 0.05,
+        "final_fused_acc": 1.0,
+        "steps_to_80pct": 100,
+        "steps_to_95pct": 110
+      },
+      {
+        "w_bridge": 0.15,
+        "final_fused_acc": 1.0,
+        "steps_to_80pct": 70,
+        "steps_to_95pct": 80
+      },
+      {
+        "w_bridge": 0.35,
+        "final_fused_acc": 1.0,
+        "steps_to_80pct": 50,
+        "steps_to_95pct": 60
+      },
+      {
+        "w_bridge": 0.7,
+        "final_fused_acc": 1.0,
+        "steps_to_80pct": 40,
+        "steps_to_95pct": 50
+      },
+      {
+        "w_bridge": 1.0,
+        "final_fused_acc": 1.0,
+        "steps_to_80pct": 40,
+        "steps_to_95pct": 40
+      }
+    ]
+  },
+  "elapsed_sec": 257.4
+}
