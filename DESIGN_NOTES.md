@@ -751,3 +751,26 @@ Four-way architectural progression on plain-English 3D flight maneuvers (`PITCH`
 ### Key Scientific Takeaways
 1. **Barrington's Theorem ($\mathrm{NC}^1$-Completeness) at 1,024× OOD:** Both $A_5$ (60 states, `5,799` params) and $A_6$ (360 states, `11,725` params) — the two smallest non-Abelian *simple* groups — achieve **100.00% exact accuracy across every horizon up to `N = 8,192`** with zero errors, while a 103× larger `Standard-MiniGPT` (`595,644` params) collapses to `8.5%` at `N = 8` and `2.75%` at `N = 64` on $A_5$.
 2. **Exact Grokking Diagnostic via `RMS_spread`:** At `|G| = 720` ($S_6$), 8K samples/length for 180 epochs reached `96.75%` in-distribution (`N = 8`) *without* crossing the Holonomy Grokking threshold — immediately flagged by `RMS_spread = 0.3419` (vs. `< 0.015` for all grokked groups $SO(3), A_5, S_5, A_6$). Thus `RMS_spread` on short training sequences acts as an **exact zero-OOD-data certificate** predicting whether a unitary fiber will generalize to `N = 8,192` or fail at `N = 64`.
+
+
+---
+
+## Wave 15 (Experiment 70): Barrington $\mathrm{NC}^1$ Boolean-Circuit Execution & 5-Seed $S_5$ Polish Ablation
+
+**Script:** `experiments/wave15_barrington_ablation/run_exp70_barrington_and_ablation.py`
+**Results:** `experiments/wave15_barrington_ablation/results/exp70_barrington_and_ablation.json` (`1281.0s` on RTX 4090)
+
+### Experiment 70A — Barrington's Theorem (1989) $\mathrm{NC}^1$ Boolean-Circuit Execution on `5,799`-Parameter $A_5$ Fiber
+Compiled random balanced AND/OR/NOT Boolean formulas directly into $A_5$ commutator programs and executed them on our `5,799`-parameter `MatrixExp-SO(10)` $A_5$ fiber (trained ONLY on random length-$\le 8$ $A_5$ words):
+- **Depth 2** (`100` circuits, `mean=88.1`, `max=169` $A_5$ tokens): **`100.00%` Boolean Acc | `100.00%` Exact $A_5$ State**
+- **Depth 3** (`100` circuits, `mean=348.3`, `max=532` $A_5$ tokens): **`100.00%` Boolean Acc | `100.00%` Exact $A_5$ State**
+- **Depth 4** (`100` circuits, `mean=1,404.9`, `max=1,981` $A_5$ tokens): **`100.00%` Boolean Acc | `100.00%` Exact $A_5$ State**
+- **Depth 5** (`40` circuits, `mean=5,612.4`, **`max=7,012` $A_5$ tokens**): **`100.00%` Boolean Acc | `100.00%` Exact $A_5$ State**
+- **Total:** **340/340 (`100.00%`) compiled $\mathrm{NC}^1$ Boolean circuits executed with zero errors!**
+
+### Experiment 70B — 5-Seed Matched-Epoch Ablation of Stage-2 Geometric Precision Polish (`MatrixExp-SO(12)` on 120-State $S_5$, 340 Total Epochs)
+Directly isolates what our Stage-2 Geometric Precision Polish adds beyond standard Path Development / matrix-exponential training (Lou et al., TMLR 2024):
+| Condition (5 Independent Seeds, 340 Epochs) | `N = 8` | `N = 64` | `N = 512` | `N = 2,048` | **`N = 8,192` (1,024× OOD)** | Held-Out `N=8` `RMS_spread` |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: |
+| **`Polish_ON` (Stage-2 Geo Polish)** | **100.00% ± 0.00%** | **100.00% ± 0.00%** | **100.00% ± 0.00%** | **100.00% ± 0.00%** | **100.00% ± 0.00%** *(5/5 perfect!)* | **`0.002793`** *(58.8× tighter!)* |
+| **`Polish_OFF` (Pure CE, matched 340 ep)** | 99.70% ± 0.67% | 93.30% ± 14.98% | 81.30% ± 40.43% | 57.50% ± 43.40% | 41.50% ± 53.15% *(3/5 collapse to 0.6–5.6%)* | `0.164319` |
