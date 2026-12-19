@@ -222,4 +222,12 @@ export const UNITARY_OOD_ROWS: UnitaryOodRow[] = [
     unitaryOod64: '100.0%',
     contractiveOod64: '14.7%',
   },
+  {
+    exp: 'Exp. 39',
+    task: 'Non-Solvable S_5 (120 states, ∉ TC⁰)',
+    unitaryParams: 32965,
+    contractiveParams: 83576,
+    unitaryOod64: '99.6%',
+    contractiveOod64: '0.3%',
+  },
 ];

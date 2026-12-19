@@ -274,7 +274,7 @@ export function App() {
                 : 'border-slate-800 bg-transparent text-slate-400 hover:text-slate-200'
             }`}
           >
-            REAL GPU REPLAY (EXP. 1–38)
+            REAL GPU REPLAY (EXP. 1–41)
           </button>
         </div>
       </div>

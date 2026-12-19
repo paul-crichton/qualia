@@ -48,14 +48,33 @@ def fig1_unitary_vs_contractive_ood():
     """Fig. 1: 8x OOD (N=64) Generalization — Unitary/Gauge vs. Contractive Baselines."""
     w3a = load_json("experiments/wave3_unitary_theory/results/wave3_suiteA_exp26_to_29.json")
     w2a = load_json("experiments/wave2_unitary_theory/results/wave2_exp16_to_19_summary.json")
+    w5 = load_json("experiments/wave5_frontier/results/wave5_frontier_exp39_to_41.json")
 
-    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(9.2, 3.6))
+    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(9.6, 3.7))
 
     # Panel A: Discrete Group State Tracking at 8x OOD (N=64)
-    tasks = [r"$\mathbb{Z}_8$" + "\n(Exp. 7)", r"$D_4$" + "\n(Exp. 7)", r"$\mathbb{Z}_8 \times D_4$" + "\n(Exp. 16)", r"$D_4$ Transf." + "\n(Exp. 28)"]
+    tasks = [
+        r"$\mathbb{Z}_8$" + "\n(Exp. 7)",
+        r"$D_4$" + "\n(Exp. 7)",
+        r"$\mathbb{Z}_8 \times D_4$" + "\n(Exp. 16)",
+        r"$D_4$ Trf." + "\n(Exp. 28)",
+        r"$S_5$ Trf." + "\n(Exp. 39)",
+    ]
     # Exact recorded OOD(64) accuracies
-    contractive_acc = [14.2, 23.0, 1.8, 100.0 * w3a["exp28_unitary_transformer"]["models"][0]["ood_64"]]
-    unitary_acc = [100.0, 99.2, 72.0, 100.0 * w3a["exp28_unitary_transformer"]["models"][1]["ood_64"]]
+    contractive_acc = [
+        14.2,
+        23.0,
+        1.8,
+        100.0 * w3a["exp28_unitary_transformer"]["models"][0]["ood_64"],
+        100.0 * w5["exp39_s5_unitary_transformer"]["models"][0]["ood_64"],
+    ]
+    unitary_acc = [
+        100.0,
+        99.2,
+        72.0,
+        100.0 * w3a["exp28_unitary_transformer"]["models"][1]["ood_64"],
+        100.0 * w5["exp39_s5_unitary_transformer"]["models"][1]["ood_64"],
+    ]
 
     x = np.arange(len(tasks))
     w = 0.35

@@ -1,0 +1,97 @@
+{
+  "device": "cuda",
+  "exp39_s5_unitary_transformer": {
+    "group": "S_5 (120 elements, non-solvable)",
+    "models": [
+      {
+        "model": "Standard-LayerNorm-Transformer-S5",
+        "n_params": 83576,
+        "chance": 0.0083,
+        "id_8": 0.039,
+        "ood_16": 0.006,
+        "ood_32": 0.01,
+        "ood_64": 0.003
+      },
+      {
+        "model": "Unitary-Residual-Transformer-S5",
+        "n_params": 32965,
+        "chance": 0.0083,
+        "id_8": 1.0,
+        "ood_16": 0.999,
+        "ood_32": 0.996,
+        "ood_64": 0.996
+      }
+    ]
+  },
+  "exp40_qwen_unitary_side_fiber": {
+    "task": "Natural-language D_4 tracking on frozen Qwen2.5-7B L18",
+    "models": [
+      {
+        "model": "Frozen-Qwen7B + Contractive-Readout",
+        "adapter_params": 254920,
+        "id_6": 0.15,
+        "ood_16": 0.125,
+        "ood_32": 0.15,
+        "ood_64": 0.075
+      },
+      {
+        "model": "Frozen-Qwen7B + Unitary-Side-Fiber",
+        "adapter_params": 127185,
+        "id_6": 0.225,
+        "ood_16": 0.1125,
+        "ood_32": 0.0875,
+        "ood_64": 0.1125
+      }
+    ]
+  },
+  "exp41_introspection_k_scaling": {
+    "n_unseen_concepts": 16,
+    "sweep": [
+      {
+        "K_train_concepts": 4,
+        "seen_yes_rate": 1.0,
+        "seen_mean_p_yes": 1.0,
+        "clean_fp_rate": 0.0,
+        "clean_mean_p_yes": 0.0,
+        "rand_orth_fp_rate": 0.0,
+        "rand_orth_mean_p_yes": 0.0,
+        "unseen16_yes_rate": 1.0,
+        "unseen16_mean_p_yes": 1.0
+      },
+      {
+        "K_train_concepts": 16,
+        "seen_yes_rate": 1.0,
+        "seen_mean_p_yes": 1.0,
+        "clean_fp_rate": 0.0,
+        "clean_mean_p_yes": 0.0,
+        "rand_orth_fp_rate": 0.0,
+        "rand_orth_mean_p_yes": 0.0,
+        "unseen16_yes_rate": 1.0,
+        "unseen16_mean_p_yes": 1.0
+      },
+      {
+        "K_train_concepts": 32,
+        "seen_yes_rate": 1.0,
+        "seen_mean_p_yes": 1.0,
+        "clean_fp_rate": 0.0,
+        "clean_mean_p_yes": 0.0,
+        "rand_orth_fp_rate": 0.0,
+        "rand_orth_mean_p_yes": 0.0,
+        "unseen16_yes_rate": 1.0,
+        "unseen16_mean_p_yes": 1.0
+      },
+      {
+        "K_train_concepts": 64,
+        "seen_yes_rate": 1.0,
+        "seen_mean_p_yes": 1.0,
+        "clean_fp_rate": 0.0,
+        "clean_mean_p_yes": 0.0,
+        "rand_orth_fp_rate": 0.0,
+        "rand_orth_mean_p_yes": 0.0,
+        "unseen16_yes_rate": 1.0,
+        "unseen16_mean_p_yes": 1.0
+      }
+    ]
+  },
+  "elapsed_sec": 352.9
+}
