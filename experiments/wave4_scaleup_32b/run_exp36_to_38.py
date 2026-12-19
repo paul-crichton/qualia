@@ -52,8 +52,8 @@ HF_CACHE = os.environ.get("HF_HOME", r"E:\Qualia\hf_cache")
 
 
 def get_decoder_backbone(model):
-    """Handles standard CausalLM (model.model.layers) and multimodal CausalLM (model.model.language_model.layers)."""
-    base = model.base_model.model if hasattr(model, "base_model") else model
+    """Handles standard CausalLM (model.model.layers), PEFT-wrapped CausalLM, and multimodal CausalLM."""
+    base = model.base_model.model if hasattr(model, "peft_config") else model
     if hasattr(base, "model") and hasattr(base.model, "layers"):
         return base.model.layers, base.model.norm, base.lm_head
     if hasattr(base, "model") and hasattr(base.model, "language_model") and hasattr(base.model.language_model, "layers"):
@@ -473,15 +473,24 @@ def load_4bit_model(model_id: str):
     tok = AutoTokenizer.from_pretrained(model_id, cache_dir=HF_CACHE, trust_remote_code=True)
     if tok.pad_token_id is None:
         tok.pad_token_id = tok.eos_token_id
-    model = AutoModelForCausalLM.from_pretrained(
-        model_id,
-        device_map="auto",
-        cache_dir=HF_CACHE,
-        trust_remote_code=True,
-    )
+    try:
+        model = AutoModelForCausalLM.from_pretrained(
+            model_id,
+            device_map="auto",
+            cache_dir=HF_CACHE,
+            trust_remote_code=True,
+        )
+    except ValueError:
+        from transformers import AutoModelForImageTextToText
+        model = AutoModelForImageTextToText.from_pretrained(
+            model_id,
+            device_map="auto",
+            cache_dir=HF_CACHE,
+            trust_remote_code=True,
+        )
     model.eval()
     vram_gb = torch.cuda.memory_allocated() / (1024 ** 3)
-    print(f">>> Loaded {model_id} | GPU VRAM allocated: {vram_gb:.2f} GB", flush=True)
+    print(f">>> Loaded {model_id} ({type(model).__name__}) | GPU VRAM allocated: {vram_gb:.2f} GB", flush=True)
     return model, tok
 
 
@@ -506,12 +515,12 @@ def main() -> None:
     out_path = OUT_DIR / "wave4_scaleup_exp36_to_38.json"
     out_path.write_text(json.dumps(summary, indent=2), encoding="utf-8")
 
-    # --- EXP 38: Qwen3.5-27B (4-bit NF4, Hybrid Gated-DeltaNet + Attention) ---
-    m27_id = "unsloth/Qwen3.5-27B-bnb-4bit"
+    # --- EXP 38: Google Gemma-3-27B-IT (4-bit NF4, Cross-Family 27B Scale-Up) ---
+    m27_id = "unsloth/gemma-3-27b-it-bnb-4bit"
     try:
         model27, tok27 = load_4bit_model(m27_id)
-        summary["exp38_qwen35_27b_tension"] = run_tension_and_trajectory(model27, tok27, "Qwen3.5-27B-4bit", n_items=40)
-        summary["exp38_qwen35_27b_introspection"] = run_introspection_suite(model27, tok27, "Qwen3.5-27B-4bit", train_qlora=False)
+        summary["exp38_gemma3_27b_tension"] = run_tension_and_trajectory(model27, tok27, "Gemma3-27B-4bit", n_items=40)
+        summary["exp38_gemma3_27b_introspection"] = run_introspection_suite(model27, tok27, "Gemma3-27B-4bit", train_qlora=False)
         del model27, tok27
         gc.collect()
         torch.cuda.empty_cache()
