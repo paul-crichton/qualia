@@ -250,26 +250,31 @@ def run_exp43_dual_self_model(device: str) -> Dict[str, Any]:
 # EXP 44: Pre-Attention (Layer 0) Unitary Side-Fiber on Frozen Qwen2.5-7B (D_4 & S_5!)
 # ============================================================================
 
-S5_WORDS = ["id", "swap01", "swap12", "swap23", "swap34", "cyc5", "cyc3", "cyc4"]
+# 8 guaranteed single-token distinct English words in Qwen2.5 tokenizer (no colliding final digit subtokens!)
+UNIQUE_MOVE_WORDS = ["north", "south", "east", "west", "alpha", "beta", "gamma", "delta"]
 
 
 @torch.no_grad()
 def extract_qwen_layer0_group_features(model, tokenizer, group: str, n_samples: int, seq_len: int, seed: int):
     """Extracts FROZEN Qwen2.5-7B Layer-0 (pre-attention embedding) vectors at each move token."""
     rng = np.random.default_rng(seed)
-    words = D4_WORDS if group == "D4" else S5_WORDS
+    words = UNIQUE_MOVE_WORDS
     table = D4_TABLE if group == "D4" else S5_STEP_TABLE
     toks = rng.integers(0, len(words), size=(n_samples, seq_len), dtype=np.int64)
     states = np.zeros(n_samples, dtype=np.int64)
     for t in range(seq_len):
         states = table[toks[:, t], states]
 
-    # Pre-compute the exact frozen Layer-0 embedding vector of each move word's final subtoken!
+    # Pre-compute the exact frozen Layer-0 embedding vector of each unique move word!
     embed_weight = model.model.embed_tokens.weight  # [V, D]
     word_embs = []
+    seen_ids = set()
     for w in words:
         wids = tokenizer.encode(" " + w, add_special_tokens=False)
-        word_embs.append(embed_weight[wids[-1]].detach().float().cpu())
+        tid = wids[-1]
+        assert tid not in seen_ids, f"Colliding token id for word {w}: {wids}"
+        seen_ids.add(tid)
+        word_embs.append(embed_weight[tid].detach().float().cpu())
     word_emb_table = torch.stack(word_embs, dim=0)  # [8, D]
 
     feats = word_emb_table[torch.tensor(toks, dtype=torch.long)]  # [N, seq_len, D]
@@ -479,15 +484,16 @@ def run_exp45_geometric_kink_gate(model, tokenizer) -> Dict[str, Any]:
         active_vec[0] = torch.tensor(vec, dtype=torch.bfloat16, device="cuda") if vec is not None else None
         out = model(**inp, output_hidden_states=True, use_cache=False)
         hs = out.hidden_states
-        # Layer 21, 22 (post-hook!), 23 normalized states at final token
-        h21 = F.normalize(hs[l_inj][0, -1, :].float(), dim=-1)      # output of layer 21
-        h22 = F.normalize(hs[l_inj + 1][0, -1, :].float(), dim=-1)  # output of layer 22 (with injection!)
-        h23 = F.normalize(hs[l_inj + 2][0, -1, :].float(), dim=-1)  # output of layer 23
-        dir_in = float((h22 - h21).pow(2).sum().item())
-        dir_out = float((h23 - h22).pow(2).sum().item())
-        # Local geometric kink: excess Dirichlet jump entering/exiting layer 22!
-        kink_sum = dir_in + dir_out
-        kink_diff = dir_in - float((F.normalize(hs[l_inj - 1][0, -1, :].float(), dim=-1) - h21).pow(2).sum().item())
+        # In transformers 5.x, output_hidden_states records hs[l_inj+1] BEFORE our forward hook mutates it,
+        # so the injected perturbation appears in hs[l_inj+2] (layer 23 output) relative to hs[l_inj+1] (layer 22 pre-hook)!
+        h21 = F.normalize(hs[l_inj][0, -1, :].float(), dim=-1)      # layer 21 output
+        h22 = F.normalize(hs[l_inj + 1][0, -1, :].float(), dim=-1)  # layer 22 pre-hook
+        h23 = F.normalize(hs[l_inj + 2][0, -1, :].float(), dim=-1)  # layer 23 post-injection!
+        dir_prev = float((h22 - h21).pow(2).sum().item())
+        dir_post = float((h23 - h22).pow(2).sum().item())
+        # Discrete second-order geometric curvature kink across the injection boundary!
+        kink_sum = dir_post
+        kink_diff = dir_post - dir_prev
         h26 = hs[27][0, -1, :].float().cpu().numpy()
         del out
         return kink_sum, kink_diff, h26
