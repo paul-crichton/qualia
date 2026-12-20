@@ -909,3 +909,47 @@ Raw JSON artifacts:
 - `experiments/wave20_geometric_metacognition/results/wave20_gemma4_e2b_replication.json`
 - `experiments/wave20_geometric_metacognition/results/wave20b_controlled_metacognition.json`
 - `experiments/wave20_geometric_metacognition/results/wave20c_balanced_metacognition.json`
+
+
+---
+
+## Wave 19B — Leak-Free Re-Evaluation of Experiments 77 & 78 (Exp. 77B & 78B)
+
+Following the technical review in `ChatGPT/experiments-77-78-critique.md`, we audited Experiments 77 and 78 and confirmed two genuine experimental shortcuts in the original Wave 19 runs:
+1. In **Exp. 77**, the evaluated BeliefSheaf card was populated from ground-truth generator fields (`true_world_loc`, `true_belief_loc`) and translated `is_plot_hole` into an explicit verdict, while the live LLM event classifier (`20/24`) was evaluated separately and never wired into the deployed memory.
+2. In **Exp. 78**, the 16-d memory vector encoded the final target `len(a) % 4` directly (both as `vecs[:, 9]` and as a one-hot in `vecs[:, 12:16]`), `N=8` was evaluated on the training batch, the exception handler was a fixed no-op, and unreachable heap objects were not garbage-collected.
+
+We therefore designed and executed **Wave 19B (`run_wave19b_fair_rerun.py`, `2,555.1s` on RTX 4090, `google/gemma-4-E2B-it` 4-bit NF4)** eliminating every single shortcut:
+
+### Exp. 77B — End-to-End Narrated BeliefSheaf (Zero Ground-Truth & Zero Verdict Leakage)
+- All systems receive the exact same explicit story rules (speakers report their *own* belief, which may be false; listeners adopt it).
+- **Zero verdict leakage:** For continuity questions, the LLM receives ONLY the frozen belief record + the proposed action and must judge YES/NO itself.
+- **Zero ground-truth leakage:** Deployed memory is built strictly from raw narrated English text via either a brittle regex parser or **Gemma-4-E2B itself as an end-to-end structured event extractor**, tested on both canonical templates and **unseen naturalistic paraphrases** (`24` scenes, `25%` flashbacks, `16` stories per mode, isolated per-condition VRAM).
+
+| Mode (24 scenes, 16 stories) | System | Event Extract | World Acc | Belief Acc | No-Verdict Continuity | Peak VRAM |
+| :--- | :--- | ---: | ---: | ---: | ---: | ---: |
+| **Canonical** | `Gemma-4-E2B` Raw Text Alone | — | `0.0%` | `0.0%` | `43.8%` | `6,552 MiB` |
+| **Canonical** | Regex Parser + Belief Table | `100.0%` | `87.5%` | `93.8%` | `68.8%` | `6,494 MiB` |
+| **Canonical** | **E2E LLM Extractor + BeliefSheaf (Zero GT)** | **`71.6%`** | **`43.8%`** | **`43.8%`** | **`68.8%`** | `6,512 MiB` |
+| **Canonical** | Oracle Table (No Verdict, Upper Bound) | — | `87.5%` | `93.8%` | `68.8%` | `6,494 MiB` |
+| **Unseen Paraphrase** | `Gemma-4-E2B` Raw Text Alone | — | `31.3%` | `25.0%` | `62.5%` | `6,567 MiB` |
+| **Unseen Paraphrase** | Regex Parser + Belief Table *(breaks!)* | `0.0%` | `18.8%` | `18.8%` | `62.5%` | `6,494 MiB` |
+| **Unseen Paraphrase** | **E2E LLM Extractor + BeliefSheaf (Zero GT)** | **`49.2%`** | **`31.3%`** | **`56.3%`** | **`56.3%`** | `6,515 MiB` |
+| **Unseen Paraphrase** | Oracle Table (No Verdict, Upper Bound) | — | `75.0%` | `87.5%` | `68.8%` | `6,494 MiB` |
+
+**Honest takeaway (Exp. 77B):** Removing verdict leakage drops the oracle continuity ceiling from `87.5%` (Exp. 77) to `68.8%`, and end-to-end LLM extraction (`71.6%` canonical / `49.2%` paraphrased) is the true bottleneck — yet even without ground truth, the end-to-end LLM + BeliefSheaf still beats raw text on canonical world/belief/continuity (`43.8%/43.8%/68.8%` vs. `0%/0%/43.8%`) and outperforms *both* raw text (`25.0%`) and the broken regex baseline (`18.8%`) on **unseen paraphrased false-belief tracking (`56.3%`)**.
+
+### Exp. 78B — Prefix-Snapshot + Unseen-Suffix Integration (Zero Answer Leakage, Disjoint Splits, $O(1)$ GC Heap)
+- **Zero answer leakage:** We execute prefixes of length $N \in \{8, 64, 256\}$ mixing swaps, aliasing, rebinding, mutation, and **varying** exception handlers (both rollback `a.pop()` and non-rollback `pass`) inside a garbage-collected heap (`max_live_objs = 3` at `N=256`, true $O(1)$ space). We freeze a general **12-d prefix snapshot** (`3×3` alias equivalence matrix + 3 lengths mod 4 — **NO one-hot answer**), inject it at Layer 17 of frozen `Gemma-4-E2B`, and only *then* reveal a paired **2-line unseen Python suffix** (`b.append(1)`, `b = [0]; b.append(1)`, `a, b = b, a; b.append(1)`, `c.append(1)`) so changing *either* the prefix snapshot or the suffix flips `len(a) % 4`.
+- **Strictly disjoint train/test batches** at every length (`N=8` train `seed=78001` vs. fresh test `seeds=78101/78201/78301`, `64` items each).
+
+| System | `N = 8` (Fresh Test) | `N = 64` (`8×` OOD) | `N = 256` (`32×` OOD) | Swapped-Snapshot Control (`N=256`) |
+| :--- | ---: | ---: | ---: | ---: |
+| **Snapshot-Only (NO suffix)** *(proves suffix required!)* | `46.9%` | `48.4%` | `37.5%` | — |
+| `Gemma-4-E2B` Alone (raw prefix + suffix, `9.3 GiB` at 256) | `25.0%` | `32.8%` | `31.3%` | — |
+| `Gemma-4-E2B` + Gated GRU Prefix Snapshot + Suffix | `20.3%` | `26.6%` | `32.8%` | `28.1%` |
+| **`Gemma-4-E2B` + Gated Hybrid Sheaf+Alias Snapshot + Suffix** | **`89.1%`** | **`87.5%`** | **`87.5%`** | **`26.6%`** *(chance!)* |
+
+**Breakthrough takeaway (Exp. 78B):** Even with **zero answer leakage**, a garbage-collected `3`-object $O(1)$ heap, varying exception semantics, and fresh disjoint splits, frozen `Gemma-4-E2B` **genuinely composes** the Layer-17 injected prefix alias/length snapshot with the unseen Python suffix to reach **`87.5%` at `N=256` (`32×` OOD)** — beating Snapshot-Only (`37.5%`), Swapped-Snapshot (`26.6%`), Raw Gemma (`31.3%`), and Gated GRU (`32.8%`) by **`+50` to `+61` percentage points**!
+
+Raw JSON artifact: `experiments/wave19_belief_sheaf_and_aliasing/results/wave19b_fair_rerun_e2b.json`

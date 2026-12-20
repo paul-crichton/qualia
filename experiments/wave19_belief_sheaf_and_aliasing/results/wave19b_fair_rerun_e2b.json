@@ -1,0 +1,124 @@
+{
+  "model": "google/gemma-4-E2B-it",
+  "critique_addressed": "ChatGPT/experiments-77-78-critique.md",
+  "exp77b_end_to_end_belief_sheaf": {
+    "canonical_24scenes": {
+      "raw_text_alone": {
+        "world_acc": 0.0,
+        "belief_acc": 0.0,
+        "continuity_acc": 0.4375,
+        "peak_vram_mib": 6552.2,
+        "elapsed_sec": 61.4
+      },
+      "regex_parser_plus_table": {
+        "event_extraction_acc": 1.0,
+        "world_acc": 0.875,
+        "belief_acc": 0.9375,
+        "continuity_acc": 0.6875,
+        "peak_vram_mib": 6493.7,
+        "elapsed_sec": 12.0
+      },
+      "e2e_llm_extractor_plus_belief_sheaf": {
+        "event_extraction_acc": 0.7161,
+        "world_acc": 0.4375,
+        "belief_acc": 0.4375,
+        "continuity_acc": 0.6875,
+        "peak_vram_mib": 6511.5,
+        "elapsed_sec": 531.2
+      },
+      "oracle_table_no_verdict_upper_bound": {
+        "world_acc": 0.875,
+        "belief_acc": 0.9375,
+        "continuity_acc": 0.6875,
+        "peak_vram_mib": 6493.7,
+        "elapsed_sec": 12.0
+      }
+    },
+    "unseen_paraphrase_24scenes": {
+      "raw_text_alone": {
+        "world_acc": 0.3125,
+        "belief_acc": 0.25,
+        "continuity_acc": 0.625,
+        "peak_vram_mib": 6566.6,
+        "elapsed_sec": 21.1
+      },
+      "regex_parser_plus_table": {
+        "event_extraction_acc": 0.0,
+        "world_acc": 0.1875,
+        "belief_acc": 0.1875,
+        "continuity_acc": 0.625,
+        "peak_vram_mib": 6493.7,
+        "elapsed_sec": 12.1
+      },
+      "e2e_llm_extractor_plus_belief_sheaf": {
+        "event_extraction_acc": 0.4922,
+        "world_acc": 0.3125,
+        "belief_acc": 0.5625,
+        "continuity_acc": 0.5625,
+        "peak_vram_mib": 6514.9,
+        "elapsed_sec": 520.2
+      },
+      "oracle_table_no_verdict_upper_bound": {
+        "world_acc": 0.75,
+        "belief_acc": 0.875,
+        "continuity_acc": 0.6875,
+        "peak_vram_mib": 6493.7,
+        "elapsed_sec": 12.0
+      }
+    }
+  },
+  "exp78b_prefix_snapshot_suffix_integration": {
+    "max_live_heap_objects_at_N256": 3,
+    "snapshot_only_no_suffix_acc": {
+      "8": 0.4688,
+      "64": 0.4844,
+      "256": 0.375
+    },
+    "gemma_e2b_alone_raw": {
+      "8": {
+        "acc": 0.25,
+        "peak_vram_mib": 6672.9,
+        "elapsed_sec": 8.8
+      },
+      "64": {
+        "acc": 0.3281,
+        "peak_vram_mib": 7239.8,
+        "elapsed_sec": 9.0
+      },
+      "256": {
+        "acc": 0.3125,
+        "peak_vram_mib": 9280.6,
+        "elapsed_sec": 17.9
+      }
+    },
+    "gemma_e2b_gated_gru_snapshot_plus_suffix": {
+      "8": {
+        "acc": 0.2031,
+        "swapped_snapshot_acc": 0.2031
+      },
+      "64": {
+        "acc": 0.2656,
+        "swapped_snapshot_acc": 0.3594
+      },
+      "256": {
+        "acc": 0.3281,
+        "swapped_snapshot_acc": 0.2812
+      }
+    },
+    "gemma_e2b_gated_hybrid_snapshot_plus_suffix": {
+      "8": {
+        "acc": 0.8906,
+        "swapped_snapshot_acc": 0.1719
+      },
+      "64": {
+        "acc": 0.875,
+        "swapped_snapshot_acc": 0.2812
+      },
+      "256": {
+        "acc": 0.875,
+        "swapped_snapshot_acc": 0.2656
+      }
+    }
+  },
+  "elapsed_sec": 2555.1
+}
