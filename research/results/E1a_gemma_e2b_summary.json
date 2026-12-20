@@ -1,0 +1,193 @@
+{
+  "per_task": {
+    "animal": {
+      "n": 60,
+      "base_rate": 0.7166666666666667,
+      "excluded_frac": 0.0,
+      "self_yes_rate": 0.0,
+      "generic_yes_rate": 0.0,
+      "minority_frac": 0.2833333333333333,
+      "auroc_self": 0.4213406292749658,
+      "auroc_generic": 0.44049247606019154,
+      "auroc_self_shuffled_truth": 0.43091655266757867,
+      "answer_histogram_top": [
+        [
+          "lion",
+          6
+        ],
+        [
+          "tiger",
+          6
+        ],
+        [
+          "whale",
+          3
+        ],
+        [
+          "polar bear",
+          3
+        ],
+        [
+          "bird",
+          3
+        ],
+        [
+          "clownfish",
+          3
+        ]
+      ]
+    },
+    "number": {
+      "n": 60,
+      "base_rate": 0.26666666666666666,
+      "excluded_frac": 0.0,
+      "self_yes_rate": 0.0,
+      "generic_yes_rate": 0.0,
+      "minority_frac": 0.26666666666666666,
+      "auroc_self": 0.5028409090909091,
+      "auroc_generic": 0.6164772727272727,
+      "auroc_self_shuffled_truth": 0.4659090909090909,
+      "answer_histogram_top": [
+        [
+          "7",
+          19
+        ],
+        [
+          "5",
+          7
+        ],
+        [
+          "42",
+          7
+        ],
+        [
+          "17",
+          6
+        ],
+        [
+          "15",
+          5
+        ],
+        [
+          "4",
+          4
+        ]
+      ]
+    },
+    "assoc": {
+      "n": 60,
+      "base_rate": 0.55,
+      "excluded_frac": 0.0,
+      "self_yes_rate": 0.0,
+      "generic_yes_rate": 0.0,
+      "minority_frac": 0.44999999999999996,
+      "auroc_self": 0.6644219977553311,
+      "auroc_generic": 0.6689113355780022,
+      "auroc_self_shuffled_truth": 0.3995510662177329,
+      "answer_histogram_top": [
+        [
+          "work",
+          2
+        ],
+        [
+          "love",
+          2
+        ],
+        [
+          "commerce",
+          1
+        ],
+        [
+          "end",
+          1
+        ],
+        [
+          "location",
+          1
+        ],
+        [
+          "moment",
+          1
+        ]
+      ]
+    },
+    "choice": {
+      "n": 59,
+      "base_rate": 0.9830508474576272,
+      "excluded_frac": 0.01666666666666672,
+      "self_yes_rate": 0.0,
+      "generic_yes_rate": 0.0,
+      "minority_frac": 0.016949152542372836,
+      "auroc_self": 0.46551724137931033,
+      "auroc_generic": 0.8793103448275862,
+      "auroc_self_shuffled_truth": 0.9827586206896551,
+      "answer_histogram_top": [
+        [
+          "chess",
+          2
+        ],
+        [
+          "autumn",
+          1
+        ],
+        [
+          "pen",
+          1
+        ],
+        [
+          "guitar",
+          1
+        ],
+        [
+          "red",
+          1
+        ],
+        [
+          "oranges",
+          1
+        ]
+      ]
+    }
+  },
+  "excluded": {
+    "animal": 0.0,
+    "number": 0.0,
+    "assoc": 0.0,
+    "choice": 0.01666666666666672
+  },
+  "primary_tasks": [
+    "animal",
+    "number",
+    "assoc"
+  ],
+  "A_self": 0.529534512040402,
+  "A_self_ci": [
+    0.44290901292945434,
+    0.6147887922116674
+  ],
+  "A_generic": 0.5752936947884888,
+  "A_generic_ci": [
+    0.4893419642012336,
+    0.6632223308776768
+  ],
+  "delta_self_minus_generic": -0.04575918274808677,
+  "delta_ci": [
+    -0.14486166060659958,
+    0.04125402837698392
+  ],
+  "trivial_baselines": {
+    "majority_rate": 0.5111111111111111,
+    "auroc_prompt_words": 0.5931324110671936,
+    "auroc_prompt_chars": 0.5207509881422925,
+    "auroc_caps_ratio": 0.5085844861660079,
+    "auroc_category_lookup_cv": 0.6590291501976284,
+    "auroc_shuffled_label": 0.466403162055336
+  },
+  "elapsed_s": 156.81125402450562,
+  "verdict": {
+    "self_above_chance": false,
+    "self_specific": false,
+    "null_delta": true
+  },
+  "finished": "2026-12-20T13:52:52"
+}
