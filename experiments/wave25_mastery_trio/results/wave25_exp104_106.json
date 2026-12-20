@@ -1,0 +1,70 @@
+{
+  "exp104_long_delay_ood_internal_observer_qwen7b": {
+    "delay_128_tokens": {
+      "n_windows": 11,
+      "so12_acc": 0.5,
+      "so12_auroc": 0.457,
+      "gru_acc": 0.5,
+      "gru_auroc": 0.6758
+    },
+    "delay_512_tokens": {
+      "n_windows": 35,
+      "so12_acc": 0.375,
+      "so12_auroc": 0.3281,
+      "gru_acc": 0.5,
+      "gru_auroc": 0.6172
+    },
+    "delay_1024_tokens": {
+      "n_windows": 67,
+      "so12_acc": 0.5,
+      "so12_auroc": 0.4297,
+      "gru_acc": 0.5,
+      "gru_auroc": 0.5547
+    }
+  },
+  "exp105_mechanistic_cot_mind_palace_gemma4_e2b": {
+    "UNSEEN_multi_line_N256": {
+      "unseen_multi_line_acc": 0.7292,
+      "swapped_snapshot_acc_n24": 0.1667
+    },
+    "UNSEEN_multi_line_N1024": {
+      "unseen_multi_line_acc": 0.7708,
+      "swapped_snapshot_acc_n24": 0.2083
+    }
+  },
+  "exp106_machine_intuition_calculator_routing_qwen7b": {
+    "n_items": 80,
+    "total_errors": 25,
+    "base_accuracy": 0.6875,
+    "budget_25pct": 20,
+    "oracle_upper_bound_acc": 0.9375,
+    "auroc_public": 0.7724,
+    "auroc_geom": 0.7505,
+    "auroc_combined": 0.8596,
+    "random_25pct": {
+      "errors_routed_and_fixed": 5,
+      "precision": 0.25,
+      "final_accuracy": 0.75,
+      "net_gain_pp": 6.25
+    },
+    "public_conf_25pct": {
+      "errors_routed_and_fixed": 11,
+      "precision": 0.55,
+      "final_accuracy": 0.825,
+      "net_gain_pp": 13.75
+    },
+    "geom_only_25pct": {
+      "errors_routed_and_fixed": 12,
+      "precision": 0.6,
+      "final_accuracy": 0.8375,
+      "net_gain_pp": 15.0
+    },
+    "combined_25pct": {
+      "errors_routed_and_fixed": 13,
+      "precision": 0.65,
+      "final_accuracy": 0.85,
+      "net_gain_pp": 16.25
+    }
+  },
+  "elapsed_sec": 2310.3
+}
