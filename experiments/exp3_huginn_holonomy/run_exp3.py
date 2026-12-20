@@ -83,8 +83,14 @@ def fit_complex_transport(xu: np.ndarray, xv: np.ndarray, ridge: float = 1e-5) -
     Fit 2x2 complex linear transport T such that T @ x_u[t] ~ x_v[t].
     xu, xv: [N, 2] complex128 arrays. Returns (T, R^2).
     """
-    G = xu.conj().T @ xu + ridge * np.eye(2, dtype=np.complex128)
-    C = xv.conj().T @ xu
+    # Rows are samples, so solve xv ≈ xu @ T.T by least squares:
+    #   T.T = (xu^H xu)^-1 xu^H xv   =>   T = (xv^T conj(xu)) (xu^T conj(xu))^-1
+    # Fixed 2026-12-20: the previous version computed (xv^H xu)(xu^H xu)^-1, which
+    # is conj(T). Exact complex transports then scored R^2 = 0, and the R^2-weighted
+    # sheaf Laplacian dropped every edge (lambda0 = 0). This affected Exp 3 and Exp 18.
+    # Regression test: research/tests/test_fit_complex_transport.py
+    G = xu.T @ xu.conj() + ridge * np.eye(2, dtype=np.complex128)
+    C = xv.T @ xu.conj()
     T = C @ np.linalg.inv(G)
     pred = (T @ xu.T).T
     ss_res = float(np.sum(np.abs(xv - pred) ** 2))
