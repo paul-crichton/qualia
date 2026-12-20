@@ -2,6 +2,8 @@
 
 Research notes · 19 December 2026 · [Literature review](literature-review.md) · [Replication and follow-up experiments](experiment-67.md) · [LLM memory proposal](llm-geometric-memory.md)
 
+**RTX 4090 pilot** · [Run instructions](SheafMemoryPilot/HANDOFF.md) · [Three-tier memory and model comparison plan](SheafMemoryPilot/README.md)
+
 **The most promising question is whether geometric polishing helps a learned rotation model compose thousands of operations accurately after training on at most eight.** Earlier work already covers both learned products of matrix exponentials and successful orthogonal recurrent models for permutation tracking. The combination and the reported extrapolation warrant a controlled comparison.
 
 ## What the current evidence supports
