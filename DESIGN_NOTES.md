@@ -826,3 +826,20 @@ Matched 340-epoch comparison on 120-state non-solvable $S_5$ (`4,189` params, tr
 - **`DeltaProduct` + Polish OFF (Pure CE, 340 ep):** **`0.84% ± 0.36%`** at `N = 8,192` (`[1.25%, 0.63%, 0.63%]` — total collapse to `0.83%` chance!).
 - **`DeltaProduct` + Polish ON (Stage-2 Geo Polish):** **`99.58% ± 0.72%`** at `N = 8,192` (`[100.0%, 98.75%, 100.0%]` — **+98.7 percentage-point lift!!**).
 - Confirms that **Stage-2 Geometric Precision Polish is a universal, architecture-agnostic training discovery** transferring identically across both Lie-exponential (`MatrixExp`) and Householder-product (`DeltaProduct`) models!
+
+
+---
+
+## Wave 18 (Experiment 76): Edge-Scale `google/gemma-4-E2B-it` (Effective 2B) + Geometric Memory vs. 7B/27B/32B
+
+**Script:** `experiments/wave18_gemma4_e2b/run_exp76_gemma4_e2b.py`
+**Results:** `experiments/wave18_gemma4_e2b/results/exp76_gemma4_e2b.json` (`331.5s` on RTX 4090)
+
+- **Part A1 (`SheafMemoryPilot v2` raw 3×3 matrix):** `Gemma-4-E2B-it` (`6,432 MiB` base incl. multimodal towers, `6,805 MiB` peak memory-arm VRAM, `0.53s`/prompt) was the **only model that fit `long` mode at `N = 1,024` inside 24 GB (`15,679 MiB`, `0` OOMs)** — and still scored **`0/6` (`0.0%`)**, proving attention fails even when it fits! Matched 32B (`1/9`) at 3× lower VRAM & 6× faster speed.
+- **Part A2 (`Pilot v3` decoded axes):** Switching memory readout to decoded signed axes lifted `Gemma-4-E2B` from **`1/9` (`11.1%`) → `8/9` (`88.9%` strict exact match)** across `N = 128, 1,024, 8,192` at `6,767 MiB` VRAM (`0.545s`).
+- **Part B (Trained Final-Layer Gated Residual Injection on Frozen `Gemma-4-E2B`):**
+  - `E2B` Alone: `N=8: 28.0%` | `N=64: 26.3%` | `N=256: 23.4%`.
+  - `E2B + Gated GRU` (`103K`p): `N=8: 100.0%` → `N=64: 88.8%` → `N=256: 53.1%`.
+  - **`E2B + Gated MatrixExp-SO(10)` (`100K`p):** **`100.00%` at `N = 8, 64, 256`** (`swap = 27.5% / 18.75%` causal control!).
+- **Part C (`Gemma-4-E2B` Zero-Shot Router → `2,540`p Exact-$SO(6)$ Co-Processor):**
+  - Routed **`23/24` (`95.83%`, beating `Qwen2.5-7B`'s `91.67%`!)** seen sentences and **`7/7` (`100.00%`)** unseen English paraphrases → **`100.00%` exact accuracy across `N = 8, 64, 1,024, 8,192` sentences (~65,536 words, 1,024× OOD!)**.

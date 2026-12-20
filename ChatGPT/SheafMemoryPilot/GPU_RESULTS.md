@@ -172,3 +172,12 @@ To eliminate v1's 12-token truncation & `<think>` artifacts and give `long` mode
 ### Key Takeaway from Pilot v2
 - **Format compliance jumped to 100%** (every completed output was a clean two-axis string like `-Z +X` or `+Z -Y` with zero truncation), **and** SDPA sped up `Qwen2.5-7B-4bit` to just **`55.4s` for 54 prompts (`6.2 GiB` peak VRAM)** — yet **`long` mode STILL OOM'd `3/3` at `N = 1,024` (~9.3K tokens) on all three 4-bit models under a strict 24 GB VRAM cap**.
 - **Crucial Bottleneck Isolated:** Even with 100% clean formatting and a 1-shot worked example, **7B, 27B, and 32B LLMs still fail (`0%–22%`) at mentally decoding a raw 3×3 rotation matrix injected into a 1,300-token text prompt**. This confirms why external geometric memory should either emit decoded semantic labels directly (or inject into the residual stream via a trained gated adapter, as in SheafMind Exp. 73 → `100.0%` at `N = 256`).
+
+---
+
+## Edge-Scale Follow-Up: `google/gemma-4-E2B-it` (Effective 2B, 4-bit NF4) — Exp. 76
+
+- **4-Point Size Ladder (`pilot_v2`, raw 3×3 matrix):** `Gemma-4-E2B-it` (`6,432 MiB` base incl. multimodal towers, **`6,805 MiB` peak memory-arm VRAM**, `0.53s`/prompt) was the **only model that fit `long` mode at `N = 1,024` inside 24 GB VRAM (`15,679 MiB`, `0` OOMs, `1.49s`)**—yet `long` still scored **`0/6` (`0.0%`)**, proving attention fails even when it fits! On raw 3×3 matrices, E2B matched 32B (`1/9 = 11.1%`) at **3× lower VRAM** (`6.8 GiB` vs. `20.5 GiB`) and **6× faster latency** (`0.53s` vs. `3.1s`).
+- **Decoded Semantic Axis Readout (`pilot_v3`):** Emitting decoded axes (`local +X = -Z, local +Y = +X`) immediately lifted `Gemma-4-E2B` from **`1/9` (`11.1%`) → `8/9` (`88.9%` strict exact match)** across `N = 128, 1,024, 8,192` at `6,767 MiB` VRAM and `0.545s`/prompt.
+- **Trained Gated Residual Injection (Exp. 76B, 256-line Python bug repair):** `Gemma-4-E2B` alone = `23.4%`; `E2B + Gated GRU` = `53.1%`; **`E2B + Gated MatrixExp-SO(10)` (`100K`p injector) = `100.00%` at `N = 64` & `N = 256`** (`swap = 18.75%` causal control!).
+- **Zero-Shot Semantic Router → `2,540`p Exact-$SO(6)$ Co-Processor (Exp. 76C):** `Gemma-4-E2B` routed **`23/24` (`95.83%`)** seen sentences (beating `Qwen2.5-7B`'s `91.67%`!) and **`7/7` (`100.00%`)** unseen English paraphrases, yielding **`100.00%` exact accuracy across `N = 8 → 8,192` sentences (~65,536 words, 1,024× OOD!)**.

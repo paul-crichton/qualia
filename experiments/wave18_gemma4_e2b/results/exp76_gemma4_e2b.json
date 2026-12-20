@@ -1,0 +1,220 @@
+{
+  "model": "google/gemma-4-E2B-it",
+  "quant": "4bit-nf4",
+  "load_seconds": 14.47,
+  "base_vram_mib": 6431.8,
+  "part_a_sheaf_memory_pilot": {
+    "pilot_v2_summary": {
+      "local": {
+        "ok": 9,
+        "strict_correct": 0,
+        "parsed_correct": 0,
+        "oom": 0,
+        "over_budget": 0,
+        "peak_allocated_mib": 6787.3,
+        "mean_latency_s": 0.632
+      },
+      "recall": {
+        "ok": 9,
+        "strict_correct": 0,
+        "parsed_correct": 0,
+        "oom": 0,
+        "over_budget": 0,
+        "peak_allocated_mib": 6798.5,
+        "mean_latency_s": 0.527
+      },
+      "state": {
+        "ok": 9,
+        "strict_correct": 1,
+        "parsed_correct": 1,
+        "oom": 0,
+        "over_budget": 0,
+        "peak_allocated_mib": 6804.6,
+        "mean_latency_s": 0.537
+      },
+      "hybrid": {
+        "ok": 9,
+        "strict_correct": 1,
+        "parsed_correct": 1,
+        "oom": 0,
+        "over_budget": 0,
+        "peak_allocated_mib": 6815.8,
+        "mean_latency_s": 0.521
+      },
+      "long": {
+        "ok": 6,
+        "strict_correct": 0,
+        "parsed_correct": 0,
+        "oom": 0,
+        "over_budget": 3,
+        "peak_allocated_mib": 15678.8,
+        "mean_latency_s": 1.494
+      },
+      "symbolic": {
+        "ok": 9,
+        "strict_correct": 1,
+        "parsed_correct": 1,
+        "oom": 0,
+        "over_budget": 0,
+        "peak_allocated_mib": 6804.6,
+        "mean_latency_s": 0.532
+      }
+    },
+    "pilot_v3_decoded_summary": {
+      "local": {
+        "total": 9,
+        "strict_correct": 1,
+        "parsed_correct": 1,
+        "peak_allocated_mib": 6740.3,
+        "mean_latency_s": 0.551
+      },
+      "state_decoded": {
+        "total": 9,
+        "strict_correct": 8,
+        "parsed_correct": 8,
+        "peak_allocated_mib": 6767.0,
+        "mean_latency_s": 0.545
+      }
+    },
+    "v2_sample_rows": [
+      {
+        "seed": 680000,
+        "n": 128,
+        "trial": 0,
+        "mode": "local",
+        "target": 1,
+        "tokens": 1422,
+        "status": "ok",
+        "answer": "Z- +X",
+        "parsed": "",
+        "truth": "-Z +X",
+        "strict_correct": false,
+        "parsed_correct": false,
+        "seconds": 1.6727,
+        "peak_allocated_mib": 6710.7,
+        "peak_reserved_mib": 6862.0
+      },
+      {
+        "seed": 680000,
+        "n": 128,
+        "trial": 0,
+        "mode": "recall",
+        "target": 1,
+        "tokens": 1422,
+        "status": "ok",
+        "answer": "Z- +X",
+        "parsed": "",
+        "truth": "-Z +X",
+        "strict_correct": false,
+        "parsed_correct": false,
+        "seconds": 0.5335,
+        "peak_allocated_mib": 6709.8,
+        "peak_reserved_mib": 6862.0
+      },
+      {
+        "seed": 680000,
+        "n": 128,
+        "trial": 0,
+        "mode": "state",
+        "target": 1,
+        "tokens": 1471,
+        "status": "ok",
+        "answer": "-Z +X",
+        "parsed": "-Z +X",
+        "truth": "-Z +X",
+        "strict_correct": true,
+        "parsed_correct": true,
+        "seconds": 0.5377,
+        "peak_allocated_mib": 6722.8,
+        "peak_reserved_mib": 6998.0
+      },
+      {
+        "seed": 680000,
+        "n": 128,
+        "trial": 0,
+        "mode": "hybrid",
+        "target": 1,
+        "tokens": 1471,
+        "status": "ok",
+        "answer": "-Z +X",
+        "parsed": "-Z +X",
+        "truth": "-Z +X",
+        "strict_correct": true,
+        "parsed_correct": true,
+        "seconds": 0.5276,
+        "peak_allocated_mib": 6722.8,
+        "peak_reserved_mib": 6998.0
+      },
+      {
+        "seed": 680000,
+        "n": 128,
+        "trial": 0,
+        "mode": "long",
+        "target": 1,
+        "tokens": 1422,
+        "status": "ok",
+        "answer": "Z- +X",
+        "parsed": "",
+        "truth": "-Z +X",
+        "strict_correct": false,
+        "parsed_correct": false,
+        "seconds": 0.5256,
+        "peak_allocated_mib": 6709.8,
+        "peak_reserved_mib": 6998.0
+      },
+      {
+        "seed": 680000,
+        "n": 128,
+        "trial": 0,
+        "mode": "symbolic",
+        "target": 1,
+        "tokens": 1471,
+        "status": "ok",
+        "answer": "-Z +X",
+        "parsed": "-Z +X",
+        "truth": "-Z +X",
+        "strict_correct": true,
+        "parsed_correct": true,
+        "seconds": 0.5283,
+        "peak_allocated_mib": 6722.8,
+        "peak_reserved_mib": 6998.0
+      }
+    ]
+  },
+  "part_b_gated_residual_injection": {
+    "d_llm": 1536,
+    "geom_rms": 4e-06,
+    "e2b_alone": {
+      "acc_8": 0.28,
+      "acc_64": 0.2625,
+      "acc_256": 0.2344
+    },
+    "e2b_plus_gated_gru": {
+      "injector_params": 102977,
+      "acc_8": 1.0,
+      "acc_64": 0.8875,
+      "acc_256": 0.5312,
+      "swap_64": 0.3125,
+      "swap_256": 0.2969
+    },
+    "e2b_plus_gated_geometric": {
+      "injector_params": 100545,
+      "acc_8": 1.0,
+      "acc_64": 1.0,
+      "acc_256": 1.0,
+      "swap_64": 0.275,
+      "swap_256": 0.1875
+    }
+  },
+  "part_c_router_coprocessor": {
+    "router_seen_acc": 0.9583,
+    "router_unseen_acc": 1.0,
+    "unseen_paraphrase_acc_by_N": {
+      "8": 1.0,
+      "64": 1.0,
+      "1024": 1.0,
+      "8192": 1.0
+    }
+  },
+  "elapsed_sec": 331.5
+}
