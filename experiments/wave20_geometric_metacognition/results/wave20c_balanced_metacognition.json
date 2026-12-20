@@ -1,0 +1,108 @@
+{
+  "model": "Qwen/Qwen2.5-7B-Instruct",
+  "experiment": "Exp 86: Balanced 50/50 Single-Domain Controlled Geometric Metacognition",
+  "calibration": {
+    "2d_x_2d": {
+      "n": 12,
+      "errors": 1,
+      "error_rate": 0.083
+    },
+    "3d_x_2d": {
+      "n": 12,
+      "errors": 2,
+      "error_rate": 0.167
+    },
+    "3d_x_3d": {
+      "n": 12,
+      "errors": 5,
+      "error_rate": 0.417
+    }
+  },
+  "selected_tier": "3d_x_3d",
+  "n_valid": 100,
+  "n_errors": 39,
+  "base_accuracy": 0.61,
+  "mean_gen_len_correct": 75.6,
+  "mean_gen_len_error": 74.2,
+  "cv5_auroc": {
+    "public_6feat": 0.8697,
+    "geom_only": 0.7558,
+    "combined": 0.8449,
+    "incremental_lift_bootstrap": {
+      "delta_mean": -0.0248,
+      "ci95_low": -0.0903,
+      "ci95_high": 0.0345,
+      "p_value_one_sided": 0.78
+    }
+  },
+  "single_feature_aurocs": {
+    "surf_mean_nll": 0.86,
+    "surf_max_nll": 0.8138,
+    "surf_std_nll": 0.8453,
+    "surf_mean_ent": 0.8865,
+    "surf_max_ent": 0.8747,
+    "surf_gen_len": 0.5656,
+    "geom_early_cos_dist": 0.6599,
+    "geom_early_k2_max": 0.6499,
+    "geom_early_k2_mean": 0.715,
+    "geom_early_k4_max": 0.6036,
+    "geom_early_k4_mean": 0.7154,
+    "geom_early_k8_max": 0.6276,
+    "geom_early_k8_mean": 0.7095,
+    "geom_early_norm_delta": 0.6742,
+    "geom_late_cos_dist": 0.5355,
+    "geom_late_k2_max": 0.5855,
+    "geom_late_k2_mean": 0.6103,
+    "geom_late_k4_max": 0.5977,
+    "geom_late_k4_mean": 0.5969,
+    "geom_late_k8_max": 0.6398,
+    "geom_late_k8_mean": 0.6759,
+    "geom_late_norm_delta": 0.5494,
+    "geom_mid_cos_dist": 0.6541,
+    "geom_mid_k2_max": 0.5153,
+    "geom_mid_k2_mean": 0.6608,
+    "geom_mid_k4_max": 0.6456,
+    "geom_mid_k4_mean": 0.7163,
+    "geom_mid_k8_max": 0.633,
+    "geom_mid_k8_mean": 0.7335,
+    "geom_mid_norm_delta": 0.6768,
+    "geom_resDir": 0.681
+  },
+  "self_predictive_grassmannian": {
+    "mean_persistence_dist": 1.88236,
+    "mean_predictor_dist": 1.1819,
+    "relative_error_reduction_pct": 37.21,
+    "test_auroc_persistence": 0.5633,
+    "test_auroc_self_model_surprise": 0.672
+  },
+  "effort_allocation_recheck": {
+    "budget_25pct": 25,
+    "random_expected_precision": 0.39,
+    "public_6feat": {
+      "errors_caught": 23,
+      "precision": 0.92,
+      "errors_flipped_to_correct": 0,
+      "net_accuracy_gain_pct": 0.0
+    },
+    "geom_only": {
+      "errors_caught": 21,
+      "precision": 0.84,
+      "errors_flipped_to_correct": 0,
+      "net_accuracy_gain_pct": 0.0
+    },
+    "combined": {
+      "errors_caught": 23,
+      "precision": 0.92,
+      "errors_flipped_to_correct": 0,
+      "net_accuracy_gain_pct": 0.0
+    },
+    "lesion_remove_geom_precision": 0.92,
+    "restore_geom_precision": 0.92
+  },
+  "episodic_self_continuity": {
+    "own_history_auroc": 0.8449,
+    "swapped_history_auroc": 0.7839,
+    "self_vs_other_auroc": 0.1868
+  },
+  "elapsed_sec": 697.6
+}

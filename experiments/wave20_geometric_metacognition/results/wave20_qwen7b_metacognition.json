@@ -1,0 +1,74 @@
+{
+  "model": "Qwen/Qwen2.5-7B-Instruct",
+  "exp79_grassmannian_vs_controls": {
+    "n_valid": 80,
+    "n_errors": 55,
+    "surface_nll": 0.9971,
+    "surface_entropy": 0.9993,
+    "resDir": 0.052,
+    "early_L4_k2": 0.76,
+    "early_L4_k4": 0.4807,
+    "early_L4_k8": 0.5193,
+    "early_L4_norm_delta": 0.5018,
+    "early_L4_cos_dist": 0.3178,
+    "mid_L14_k2": 0.2589,
+    "mid_L14_k4": 0.2611,
+    "mid_L14_k8": 0.6109,
+    "mid_L14_norm_delta": 0.0422,
+    "mid_L14_cos_dist": 0.1418,
+    "late_L24_k2": 0.0364,
+    "late_L24_k4": 0.0087,
+    "late_L24_k8": 0.2836,
+    "late_L24_norm_delta": 0.0015,
+    "late_L24_cos_dist": 0.0938,
+    "cv5_surface_only": 0.9978,
+    "cv5_geom_only": 0.9891,
+    "cv5_surface_plus_geom": 0.9985
+  },
+  "exp80_self_predictive_grassmannian": {
+    "n_train_runs": 40,
+    "n_test_runs": 40,
+    "mean_persistence_gr_dist": 2.23764,
+    "mean_predictor_gr_dist": 1.08127,
+    "relative_error_reduction_pct": 51.68,
+    "test_error_auroc_persistence": 0.3162,
+    "test_error_auroc_self_model_surprise": 0.7635
+  },
+  "exp81_internal_vs_external_source": {
+    "unseen_concepts": [
+      "music",
+      "clock",
+      "storm"
+    ],
+    "geom_auroc_internal_vs_external_unseen": 1.0,
+    "geom_auroc_internal_vs_clean_unseen": 1.0,
+    "geom_auroc_internal_vs_sham_unseen": 1.0,
+    "unmodified_llm_yes_rate": {
+      "clean": 0.0,
+      "external_mention": 0.0,
+      "internal_injection": 0.0
+    }
+  },
+  "exp82_effort_allocation_and_lesion": {
+    "n_valid": 80,
+    "total_errors": 55,
+    "recheck_budget_25pct": 20,
+    "random_error_rate": 0.6875,
+    "public_observer_precision_at_budget": 1.0,
+    "public_observer_errors_caught": 20,
+    "geometric_only_precision_at_budget": 1.0,
+    "geometric_only_errors_caught": 20,
+    "combined_precision_at_budget": 1.0,
+    "combined_errors_caught": 20,
+    "lesion_remove_geom_precision": 1.0,
+    "restore_geom_precision": 1.0
+  },
+  "exp83_episodic_self_continuity": {
+    "combined_auroc_own_history": 0.9985,
+    "combined_auroc_swapped_history": 0.9658,
+    "precision_at_budget_own_history": 1.0,
+    "precision_at_budget_swapped_history": 1.0,
+    "self_vs_other_history_auroc": 0.5186
+  },
+  "elapsed_sec": 449.3
+}

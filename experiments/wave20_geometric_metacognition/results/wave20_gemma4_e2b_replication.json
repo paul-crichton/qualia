@@ -1,0 +1,13 @@
+{
+  "model": "google/gemma-4-E2B-it",
+  "n_valid_reasoning": 60,
+  "n_errors": 59,
+  "effort_allocation": {},
+  "episodic_self_continuity": {},
+  "source_attribution_unseen": {
+    "geom_auroc_internal_vs_external_unseen": 1.0,
+    "geom_auroc_internal_vs_clean_unseen": 1.0,
+    "geom_auroc_internal_vs_sham_unseen": 1.0
+  },
+  "elapsed_sec": 728.9
+}

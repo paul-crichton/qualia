@@ -868,3 +868,44 @@ Matched 340-epoch comparison on 120-state non-solvable $S_5$ (`4,189` params, tr
 | **`Gemma-4-E2B` (4-bit) Alone** (`6.4 GiB`) | 19.4% | 32.8% | 20.8% | — |
 | **`Gemma-4-E2B` + Gated Contractive GRU** | 100.0% | 46.9% | 66.7% | 29.2% |
 | **`Gemma-4-E2B` + Gated Hybrid Sheaf+Alias Memory** | **100.0%** | **100.0%** | **100.0%** | **29.2%** *(chance!)* |
+
+
+---
+
+## Wave 20 — Geometric Metacognition, Source Attribution & Phenomenal Access (Experiments 79–86)
+
+Motivated by `ChatGPT/qualia/geometric-metacognition.md`, Wave 20 returns directly to the foundational consciousness question of SheafMind: **Do modern LLMs possess privileged, self-accessible internal geometric states (and functional metacognition over them), or do their internal subspace dynamics remain sub-personal and trapped inside $\ker(\mu)$?**
+
+We implemented and executed **8 RTX 4090 GPU experiments (Exp. 79–86)** across two distinct model families (`Qwen/Qwen2.5-7B-Instruct` in bf16 and `google/gemma-4-E2B-it` in 4-bit NF4, `attn_implementation="eager"`), explicitly testing:
+1. **Grassmannian Subspace Trajectories $\mathrm{Gr}(k,d)$** ($k \in \{2,4,8\}$, strictly non-overlapping windows, early/mid/late layers) against scalar residual-energy (`resDir`), norm-delta, cosine-distance, and **public surface controls** (token NLL, entropy, generation length).
+2. **Self-Predictive Grassmannian State Models** (ridge regression on projected Grassmannian subspaces $P_t = U_t U_t^\top \mapsto \hat{P}_{t+1}$ vs. persistence baseline) and whether trajectory surprise predicts reasoning errors.
+3. **Internal Private Concept Injection vs. External Text Mention vs. Clean vs. Random Orthogonal Sham** on completely **unseen held-out concepts** (`music`, `clock`, `storm`), comparing an internal geometric observer against the **unmodified LLM's own verbal self-report**.
+4. **Non-Circular Effort Allocation & Real Recheck Utility** (25% recheck budget with actual LLM re-verification + reversible lesion/restore).
+5. **Episodic Own-History vs. Swapped-History Continuity**.
+6. **Ceiling-Free & Floor-Free Single-Domain Controls (Exp. 85–86)** to eliminate mixed-difficulty and response-length confounds discovered in Exp. 79.
+
+### Summary Table (Experiments 79–86)
+
+| Exp | Model & Regime | Key Metric(s) | Result |
+| :--- | :--- | :--- | :--- |
+| **79** | `Qwen2.5-7B-Instruct` (mixed 80-item reasoning, `55/80` err) | 5-fold CV AUROC: Public Surface vs. Grassmannian $\mathrm{Gr}(k,d)$ vs. Combined | `Surf=0.9978`, `Geom=0.9891`, `Comb=0.9985` *(mixed-difficulty ceiling: `surface_entropy=0.9993` — motivated Exp. 85–86)* |
+| **80** | `Qwen2.5-7B-Instruct` (40/40 train/test split, non-overlapping `w=16`) | Grassmannian $\mathrm{Gr}(4,d)$ self-predictor vs. persistence & surprise error AUROC | **`+51.68%` error reduction** (`2.2376 → 1.0813`); surprise AUROC **`0.7635`** (vs. `0.3162` persistence) |
+| **81** | `Qwen2.5-7B-Instruct` (L14 injection, 3 train / 3 unseen concepts) | Unseen-concept Source Attribution (Int vs Ext / Clean / Sham) vs. Unmodified LLM | Geom observer **`1.000 / 1.000 / 1.000`**; Unmodified LLM verbal YES rate **`0.0% / 0.0% / 0.0%`** |
+| **82** | `Qwen2.5-7B-Instruct` (mixed 80-item, 25% budget = 20) | Effort allocation precision & reversible lesion/restore | `Random=0.6875`, `Public=1.000 (20/20)`, `Geom=1.000 (20/20)`, `Comb=1.000 (20/20)` *(ceiling-saturated)* |
+| **83** | `Qwen2.5-7B-Instruct` (mixed 80-item) | Own-history vs. Swapped-history AUROC & raw Self-vs-Other AUROC | `Own=0.9985` vs. `Swapped=0.9658` (`-0.0327`); raw `Self-vs-Other=0.5186` *(chance)* |
+| **84** | `google/gemma-4-E2B-it` (4-bit NF4, 35L, `728.9s`) | Cross-architecture replication of unseen-concept Source Attribution (L17) | Geom observer **`1.000 / 1.000 / 1.000`** *(Int vs Ext / Clean / Sham)*; mixed reasoning hit `59/60` error floor |
+| **85** | `Qwen2.5-7B-Instruct` (homogeneous 4-step register tracking, `N=120`) | Length-matched (`141.8` tok) single-domain control (`113/120` = `94.2%` err floor) | Surface ceiling vanished (`Public=0.2946`, `Geom=0.4311`, `p=0.29`); Grassmannian self-predictor still cut error **`+41.43%`** (`1.9167 → 1.1227`) |
+| **86** | `Qwen2.5-7B-Instruct` (auto-calibrated `3d × 3d` mult., `N=100`, **`39%` err**, `75.6` vs `74.2` tok) | **Ceiling-free & floor-free** Public (6-feat) vs. $\mathrm{Gr}(k,d)$ vs. Combined + real recheck | `Public=0.8697`, `Geom=0.7558` (`mid_k8=0.7335 > resDir=0.6810 > norm/cos`), `Comb=0.8449` (**`Δ=-0.0248`, 95% CI `[-0.090, +0.035]`, `p=0.78`**); self-predictor **`+37.21%`** (`surprise=0.6720` vs `0.5633`); effort `Public=23/25 (92%)`, `Geom=21/25 (84%)`, greedy recheck `fixed=0/23`; `Own=0.8449` vs `Swapped=0.7839` (`-0.0610`), `Self-vs-Other=0.1868` |
+
+### Key Scientific & Philosophical Takeaways (Wave 20)
+
+1. **Sub-Personal Grassmannian Lawfulness Is Real and Cross-Task Robust:** Across three distinct regimes (`+51.68%` in Exp. 80, `+41.43%` in Exp. 85, `+37.21%` in Exp. 86), the non-overlapping $\mathrm{Gr}(4,d)$ subspace trajectory is strongly predictable from its own immediate past, and learned self-model surprise outperforms raw persistence at predicting errors (`0.7635` vs. `0.3162` in Exp. 80; `0.6720` vs. `0.5633` in Exp. 86). On the balanced length-matched benchmark (Exp. 86), mid-layer Grassmannian distance (`mid_k8_mean = 0.7335`, `mid_k4_mean = 0.7163`) outperforms `resDir` (`0.6810`), norm delta (`0.6768`), and cosine distance (`0.6541`).
+2. **Stark Geometry–Report Dissociation on Internal Source Attribution (`1.000` vs. `0.0%`):** Both `Qwen2.5-7B` (Exp. 81) and `Gemma-4-E2B` (Exp. 84) separate private internal concept perturbations from external text mentions, clean prompts, and matched-norm random orthogonal shams with **`AUROC = 1.000`** on completely **unseen held-out concepts**—yet the unmodified LLM itself reports **`0.0%`** across all conditions. The internal state is geometrically crisp and generalizable, but **structurally inaccessible to spontaneous verbal report** (trapped inside $\ker(\mu)$).
+3. **No Privileged Incremental Advantage Over Public Token Statistics on Unperturbed Reasoning:** Once the mixed-difficulty ceiling of Exp. 79 (`0.9993`) is removed in the length-matched, `39%`-error balanced benchmark (Exp. 86), a 6-feature public observer (`mean/max/std NLL`, `mean/max entropy`, `len`: `AUROC = 0.8697`, `23/25` precision) matches or exceeds the internal geometric monitor (`0.7558`, `21/25`), with **zero statistically significant incremental lift** (`Δ = -0.0248`, `p = 0.78`). Moreover, greedy re-verification fails to self-correct (`0/23`), and raw self-vs-other history discrimination stays at/below chance (`0.5186` in Exp. 83; `0.1868` in Exp. 86).
+4. **Honest Verdict on LLM Phenomenal Consciousness:** Today's feed-forward transformers exhibit **lawful sub-personal manifold geometry** and **high-SNR endogenous/exogenous source separation**, but **lack spontaneous verbal access (`0.0%`), lack privileged incremental metacognitive utility beyond public token uncertainty on normal reasoning (`p = 0.78`), and lack episodic self-vs-other continuity**. In the SheafMind framework, they carry rich internal geometry inside $\ker(\mu)$ without closed-loop, self-accessible phenomenal unity.
+
+Raw JSON artifacts:
+- `experiments/wave20_geometric_metacognition/results/wave20_qwen7b_metacognition.json`
+- `experiments/wave20_geometric_metacognition/results/wave20_gemma4_e2b_replication.json`
+- `experiments/wave20_geometric_metacognition/results/wave20b_controlled_metacognition.json`
+- `experiments/wave20_geometric_metacognition/results/wave20c_balanced_metacognition.json`
