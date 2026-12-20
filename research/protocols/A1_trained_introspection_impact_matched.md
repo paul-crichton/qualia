@@ -129,6 +129,21 @@ Pilot B showed that Rivera-style training learns the single direction shared by 
 - Anything else is **mixed**.
 - **Identification:** trained − base top-1 accuracy on `alt_template`, reported with a paired bootstrap CI. Trained identification counts as adding self-report beyond semantic leakage only if the CI lower bound is > 0.10.
 
+## 11. Confirmatory runs of the pilot-B and pilot-C findings (amendment 5, pre-registered 2026-12-20 before any confirmatory data)
+
+The pilots ran one seed each. These runs test whether the two findings replicate on fresh seeds; each seed also samples a fresh set of test concepts, passages and random directions. Sizes are as in the pilots (40 held-out concepts × 3 test passages).
+
+- **B-confirm:** `--pilot --controls-b`, seeds 10 and 11 (Rivera-style training plus §9 controls).
+- **C-confirm:** `--pilot --variant-c`, seeds 20, 21 and 22 (shortcut removed, §10 controls).
+
+**Pre-registered outcomes** (each seed reported separately; pooled estimates use an item-level bootstrap across seeds):
+1. **Shared-component finding replicates** if, in **both** B-confirm seeds, mean_only yes ≥ 50% **and** minus_mean yes ≤ 20%.
+2. **Partial cross-construction transfer replicates** if the pooled alt_template yes rate across C-confirm seeds has a CI lower bound > 0.30, **and** the pooled neutral_diff yes rate has a CI lower bound > 0.10 (the false-alarm pattern).
+   - If neutral_diff is ≤ 20% pooled (CI upper bound < 0.20) while alt_template ≥ 50%, pilot C's mixed verdict was a seed accident, and §10's construction-general rule is met.
+3. **Content discrimination:** pooled AUROC alt_template vs neutral_diff, with CI. Reported; no threshold.
+4. **Identification gain on an unseen construction replicates** if pooled trained − base top-1 on alt_template has a CI lower bound > 0.10.
+- Each seed's pre-registered §9 or §10 verdict is reported alongside.
+
 ## Amendments
 | Date | Change | Reason | Before/after results? |
 |---|---|---|---|
@@ -137,3 +152,4 @@ Pilot B showed that Rivera-style training learns the single direction shared by 
 | 2026-12-20 | Added §9 pilot-B controls (seed 1) and adapter saving. | Pilot A passed the impact-matched test; the shared-component and natural-direction alternatives were not ruled out. | After pilot A results (seed 0); §9 written before any pilot-B data |
 | 2026-12-20 | Added §10 pilot C (seed 2, `--variant-c`). | Pilot B: detection keyed on the shared component. | After pilot B results; §10 written before any pilot-C data |
 | 2026-12-20 | Variant C calibration grid extended to s = 6.4; the run aborts if the grid doesn't bracket the JS targets. | Smoke test (no pilot-C data): shared-component-removed vectors reach JS 0.05 only at s ≈ 0.9 (raw vectors: 0.59), so the old grid would have clipped the s2/s3 strengths. JS targets unchanged. | Before pilot-C data |
+| 2026-12-20 | Added §11 confirmatory runs (seeds 10–11 B, 20–22 C). | Pilots were single-seed. | After pilots A–C; §11 written before any confirmatory data |
