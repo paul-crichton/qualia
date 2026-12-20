@@ -127,6 +127,7 @@ def main():
     ap.add_argument("--K", type=int, default=64)
     ap.add_argument("--m", type=int, default=40)
     ap.add_argument("--out", default=str(RESEARCH / "runs"))
+    ap.add_argument("--model", default=r"E:\Qualia\hf_cache\models--tomg-group-umd--huginn-0125\snapshots\bb6621b65e90b6a4b9b29ef88dc83866d450470c")
     args = ap.parse_args()
     dev = "cuda"
     ok, ev = selftest(dev)
@@ -137,9 +138,18 @@ def main():
         return
 
     from transformers import AutoModelForCausalLM, AutoTokenizer
-    mid = "tomg-group-umd/huginn-0125"
+    mid = args.model  # local snapshot of tomg-group-umd/huginn-0125 (revision bb6621b6)
     tok = AutoTokenizer.from_pretrained(mid, trust_remote_code=True)
-    model = AutoModelForCausalLM.from_pretrained(mid, trust_remote_code=True, torch_dtype=torch.float32).to(dev).eval()
+    # Huginn's remote code declares _tied_weights_keys as a list; transformers 5.x expects {target: source}.
+    from transformers.dynamic_module_utils import get_class_from_dynamic_module
+    cls = get_class_from_dynamic_module("raven_modeling_minimal.RavenForCausalLM", mid)
+    cls._tied_weights_keys = {"lm_head.weight": "transformer.wte.weight"}
+    model = cls.from_pretrained(mid, dtype=torch.float32).to(dev).eval()
+    assert model.lm_head.weight.data_ptr() == model.transformer.wte.weight.data_ptr() or torch.equal(model.lm_head.weight, model.transformer.wte.weight)
+    with torch.no_grad():  # sanity: the model still predicts sensibly
+        ids = tok("The capital of France is", return_tensors="pt").input_ids.to(dev)
+        nxt = model(ids, num_steps=32).logits[0, -1].argmax()
+        log("sanity next token:", repr(tok.decode([int(nxt)])))
     log("loaded", mid, "test_time_noise", getattr(model.config, "test_time_noise", None))
 
     prompts = [("reasoning", p) for p in REASONING] + [("control", p) for p in CONTROL]
@@ -242,6 +252,11 @@ def main():
         "median_succ_cos": float(np.median([r["succ_cos_mean"] for r in rows])),
         "x8_median_abs_lambda1": float(np.median([r["ritz_8"][0][0] for r in rows])),
         "x8_median_abs_arg_lambda1": float(np.median([abs(r["ritz_8"][0][1]) for r in rows])),
+        "lambda1_type_x64": {kind: float(np.mean([(abs(r[f"ritz_{K}"][0][1]) < 0.05) if kind == "real_positive" else
+                                                    (abs(r[f"ritz_{K}"][0][1]) > np.pi - 0.05) if kind == "real_negative" else
+                                                    (0.05 <= abs(r[f"ritz_{K}"][0][1]) <= np.pi - 0.05) for r in rows]))
+                             for kind in ("real_positive", "real_negative", "complex")},
+        "median_abs_lambda1_complex_only": float(np.median([r[f"ritz_{K}"][0][0] for r in rows if 0.05 <= abs(r[f"ritz_{K}"][0][1]) <= np.pi - 0.05] or [np.nan])),
         "frac_top10_complex_x64": float(np.mean([np.mean([abs(a_) > 1e-6 for _, a_ in r[f"ritz_{K}"]]) for r in rows])),
         "eps_check": [r.get("eps_check_rel_diff") for r in rows if "eps_check_rel_diff" in r],
         "reasoning_vs_control": {"abs_lambda1": perm_p(mod), "abs_arg_lambda1": perm_p(ang), "rho_emp": perm_p(rho)} if len(set(grp)) == 2 else None,

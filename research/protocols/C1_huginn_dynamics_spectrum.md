@@ -36,3 +36,4 @@ Here we measure the dynamics directly. The recurrence is x_{k+1} = F(x_k), with 
 ## Amendments
 | Date | Change | Reason | Before/after results? |
 |---|---|---|---|
+| 2026-12-20 | Model loaded from the local snapshot (revision bb6621b6). `_tied_weights_keys` is patched to the dict form transformers 5.20 requires, the lm_head–embedding tie is asserted, and a next-token sanity check is logged. **Descriptive addition:** the type of λ₁ (real-positive \|arg\| < 0.05; real-negative \|arg\| > π − 0.05, a period-2 flip; or complex), plus the median \|λ₁\| among complex λ₁ only. The decision rule is unchanged. A real-negative λ₁ counts toward "rotation" under §3, so the split shows whether a "rotation" verdict is really oscillation or flipping. | Smoke test (4 prompts, no C1 data): remote code failed to load under transformers 5.x. Some λ₁ were real-negative (0.95∠π). | Before: smoke test only |
