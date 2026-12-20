@@ -159,6 +159,20 @@ Prior work exists: Huntsman et al. 2024 (2401.16713), "Gluing Local Contexts int
 
 ---
 
+## Programme E: Are self-reports evidence? (added 2026-12-20)
+
+### Question
+No experiment can establish phenomenal consciousness. What research can establish is narrower: whether a model's reports about its own states deserve any evidential weight, and which functional signatures that the leading theories require are actually present. Programme E is the evidential foundation for any further claim. Programme A asks whether trained introspection reads content; Programme E asks whether self-knowledge is *privileged*, meaning better than an outside observer could manage from the same inputs.
+
+### Ladder
+1. **E1 — privileged self-prediction.** Does a model predict properties of its own answers better than a generic observer can? First run behaviourally (E1a: Gemma-4-E2B on the Mac with MLX, self framing vs "a typical AI assistant" framing). Later with a real other-model observer, and with fine-tuning (following Binder et al. 2024).
+2. **E2 — contrastive analysis.** Find information that shapes behaviour but can't be reported (the counterpart of subliminal perception), matched against information that can. Test for global-workspace "ignition": a sudden, all-or-nothing transition in which content is broadcast widely and persists, versus graded, local processing. Either outcome is informative.
+3. **E3 — architecture contrast.** Run E1 and E2 on Huginn at several recurrence depths (links to Programme B), since recurrent processing theory predicts that recurrence matters.
+4. **E4 — valence and preference consistency.** Do stated preferences survive reframing, and are the internal states behind them causally upstream of the reports?
+
+### Limits, stated up front
+Positive results would show *access*: information that is globally available and reportable. They would not show phenomenal experience. Results should be written as updates conditional on a theory, never as detection.
+
 ## Proposed sequence
 
 | When | What | Where |
