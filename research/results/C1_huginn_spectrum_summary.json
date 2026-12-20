@@ -1,0 +1,43 @@
+{
+  "verdict": "contractive with rotation",
+  "median_abs_lambda1": 0.8687506595110959,
+  "median_abs_arg_lambda1": 2.2653463689806,
+  "median_rho_emp": 0.8964186976009071,
+  "frac_rho_within_0.1_of_lambda1": 0.85,
+  "median_succ_cos": -0.4735057237558067,
+  "x8_median_abs_lambda1": 0.905690432674425,
+  "x8_median_abs_arg_lambda1": 2.6355687572436506,
+  "lambda1_type_x64": {
+    "real_positive": 0.15,
+    "real_negative": 0.375,
+    "complex": 0.475
+  },
+  "median_abs_lambda1_complex_only": 0.8389629507537434,
+  "frac_top10_complex_x64": 0.9450000000000001,
+  "eps_check": [
+    0.0033819386116130143,
+    0.0038077018869390497,
+    0.0033550175634067367
+  ],
+  "reasoning_vs_control": {
+    "abs_lambda1": {
+      "reasoning_mean": 0.9425589502940547,
+      "control_mean": 0.9138123415281477,
+      "diff": 0.028746608765906956,
+      "perm_p": 0.5294
+    },
+    "abs_arg_lambda1": {
+      "reasoning_mean": 1.4949540311016964,
+      "control_mean": 2.3306119876419187,
+      "diff": -0.8356579565402222,
+      "perm_p": 0.0326
+    },
+    "rho_emp": {
+      "reasoning_mean": 0.9057764279136296,
+      "control_mean": 0.9065219677174579,
+      "diff": -0.000745539803828299,
+      "perm_p": 0.973
+    }
+  },
+  "finished": "2026-12-20T14:52:25"
+}

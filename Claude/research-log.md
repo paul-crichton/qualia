@@ -50,3 +50,41 @@ Committed to `main`.
 - Running.
 
 **Conversations captured in the notes:** why earlier claims were overstated; how to study consciousness; ChatGPT's `foresight.md`; the two-model workspace idea; where to go if metacognition works; the metacognition literature.
+
+### 2026-12-20 (afternoon): pilot C, E1b, E2, C1; Mac and GPU queues
+
+**A1 pilot C: mixed** (results/A1_pilotC). Shortcut removed (minus-mean vectors, mean direction as a negative).
+- Detection transfers partly to a new construction: alt-template 58% Yes, vs 1% in pilot B.
+- But it false-alarms on neutral sentence-difference directions (36%), and separates them poorly (AUROC 0.64).
+- Identification gain on the unseen construction is real: trained − base +0.28 [0.18, 0.39].
+- My read: across A, B and C, trained "introspection" has so far learned whatever distinguishes its training positives from its training negatives.
+- Confirmatory seeds are pre-registered as A1 §11 and queued overnight.
+
+**E1b: null** (results/E1b).
+- Fine-tuned self-prediction 0.64 [0.56, 0.73] is matched by an n-gram model of the prompts alone (0.69).
+- No transfer to held-out tasks; generic framing ≈ self framing.
+- 35% of object answers changed after training.
+- With E1a: no evidence that Gemma-E2B has access to its own dispositions beyond what the question text gives away.
+
+**E2: graded, no ignition** (results/E2). Ignition index 0.02 [−0.04, 0.05].
+- Downstream availability of an injected concept grows smoothly with strength, in step with the local signal; no jump at the point where the two-choice report flips.
+- Implicit availability leads report by about 3× in strength.
+- Free recall never named the injected concept at all.
+- Three pre-data amendments were needed to get any report regime (free recall failed, so a two-choice report was used). That fragility is itself worth noting.
+
+**C1: contractive with rotation** (results/C1). This replaces broken Exp 3.
+- Huginn's recurrence is a *damped spiral or zig-zag*: |λ₁| ≈ 0.87; 95% of the leading Ritz values are complex; 38% of the λ₁ are period-2 flips; successive updates have cosine −0.47.
+- Neither SheafMind's unitary oscillator nor Exp 3's monotone attractor.
+- No extra rotation for reasoning. Reasoning prompts are less flip-dominated and still moving at step 64.
+
+**E1c** (Mac, running): crossed self- vs other-prediction, Gemma-E2B vs gpt-oss-20b (found in the LM Studio folder), identical in-context evidence. The primary metric, the diagonal advantage, cancels observer capability.
+- Smoke-test fixes: raw text put gpt-oss off format, so prompts moved into chat format; prefix caching was checked against full forwards.
+
+**E1d** (Mac, queued after E1c): implicit vs explicit self-recognition. When a model says "that answer is mine", does it track its own likelihoods beyond the other model's?
+
+**paulpc overnight queue** (detached via WMI, survives disconnects): C1 (done), then A1 §11 B-confirm seeds 10 and 11 and C-confirm seeds 20–22, about 7 h. Log at `E:\Qualia\research\runs\queue.log`.
+
+**Possible next steps, not yet pre-registered:**
+- E2b: ignition test using A1's trained reporter as a calibrated report.
+- C2: does Huginn's spiral carry information? E.g., is the rotation phase decodable for the answer?
+- E1 at a bigger scale, if E1c shows any self-advantage.
