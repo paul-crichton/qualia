@@ -1,0 +1,122 @@
+[
+  {
+    "start": 0,
+    "moves": "LL",
+    "goal": 3,
+    "pred": "2"
+  },
+  {
+    "start": 0,
+    "moves": "LR",
+    "goal": 0,
+    "pred": "0"
+  },
+  {
+    "start": 0,
+    "moves": "RL",
+    "goal": 0,
+    "pred": "0"
+  },
+  {
+    "start": 0,
+    "moves": "RR",
+    "goal": 2,
+    "pred": "2"
+  },
+  {
+    "start": 1,
+    "moves": "LL",
+    "goal": 4,
+    "pred": "1"
+  },
+  {
+    "start": 1,
+    "moves": "LR",
+    "goal": 1,
+    "pred": "1"
+  },
+  {
+    "start": 1,
+    "moves": "RL",
+    "goal": 1,
+    "pred": "1"
+  },
+  {
+    "start": 1,
+    "moves": "RR",
+    "goal": 3,
+    "pred": "1"
+  },
+  {
+    "start": 2,
+    "moves": "LL",
+    "goal": 0,
+    "pred": "2"
+  },
+  {
+    "start": 2,
+    "moves": "LR",
+    "goal": 2,
+    "pred": "2"
+  },
+  {
+    "start": 2,
+    "moves": "RL",
+    "goal": 2,
+    "pred": "2"
+  },
+  {
+    "start": 2,
+    "moves": "RR",
+    "goal": 4,
+    "pred": "2"
+  },
+  {
+    "start": 3,
+    "moves": "LL",
+    "goal": 1,
+    "pred": "3"
+  },
+  {
+    "start": 3,
+    "moves": "LR",
+    "goal": 3,
+    "pred": "3"
+  },
+  {
+    "start": 3,
+    "moves": "RL",
+    "goal": 3,
+    "pred": "3"
+  },
+  {
+    "start": 3,
+    "moves": "RR",
+    "goal": 0,
+    "pred": "3"
+  },
+  {
+    "start": 4,
+    "moves": "LL",
+    "goal": 2,
+    "pred": "4"
+  },
+  {
+    "start": 4,
+    "moves": "LR",
+    "goal": 4,
+    "pred": "4"
+  },
+  {
+    "start": 4,
+    "moves": "RL",
+    "goal": 4,
+    "pred": "4"
+  },
+  {
+    "start": 4,
+    "moves": "RR",
+    "goal": 1,
+    "pred": "4"
+  }
+]

@@ -1,0 +1,9 @@
+full 48 scored
+repeated {'count': 24, 'start': 8, 'shown_correct': 0, 'goal_correct': 0, 'zero_net': 0, 'moves_required': 24, 'moved_correctly': 0}
+mixed {'count': 24, 'start': 8, 'shown_correct': 3, 'goal_correct': 3, 'zero_net': 7, 'moves_required': 17, 'moved_correctly': 0}
+exact 48 scored
+repeated {'count': 24, 'start': 22, 'shown_correct': 1, 'goal_correct': 1, 'zero_net': 0, 'moves_required': 24, 'moved_correctly': 1}
+mixed {'count': 24, 'start': 23, 'shown_correct': 16, 'goal_correct': 16, 'zero_net': 15, 'moves_required': 9, 'moved_correctly': 1}
+wrong 48 scored
+repeated {'count': 24, 'start': 17, 'shown_correct': 3, 'goal_correct': 4, 'zero_net': 0, 'moves_required': 24, 'moved_correctly': 3}
+mixed {'count': 24, 'start': 24, 'shown_correct': 15, 'goal_correct': 0, 'zero_net': 15, 'moves_required': 9, 'moved_correctly': 0}

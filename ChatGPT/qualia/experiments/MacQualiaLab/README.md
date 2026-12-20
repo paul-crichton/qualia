@@ -1,0 +1,18 @@
+# Qualia on the M4 Mac | 20 December 2026
+
+## Run locally
+
+Extract the zip into a writable folder. Leave the verified model.safetensors in Downloads. From Terminal in the extracted folder run `zsh Run.command`. The launcher uses uv, Python 3.11 and mlx-vlm. It checks the hash, copies the weights once to ~/.cache/qualia, and requests the matching JSON files and chat template from Hugging Face. Allow space for a second 3.55 GB copy and dependencies. Network access and a native Metal session are required. The smaller comparison runs separately with `zsh Run.command --small` and downloads mlx-community/Qwen3-0.6B-4bit through mlx-lm. Only one model runs at a time. No remote inference or training. Versions of uv dependencies and the smaller model are unpinned. Record them before formal replication.
+
+## Completed on CPU
+
+- Run `python3 mac_tests.py` with NumPy and SciPy to regenerate results.json on stdout. The Wave 14 style sampler covers all 720 S6 states but 55 occur fewer than five times. All 360 A6 states appear at least five times. These are simulated counts for the settings in the script. Compare balanced and original training before attributing errors to sampling.
+- With fixed synthetic skew perturbations of norm 0.00001 on active generators, median Frobenius error after 1,048,576 operations over 12 seeds was 0.00943 mixed and 3.375 repeated. The third field is the repeated product's orthogonality error. This tests a constructed 6D lift, independent of learned SheafLM weights. Check repeated cycles against trained checkpoints when available.
+- The twin test compares two noisy vectors to a reference sharing one source. Across 10,000 trials matching achieved 92.96%, falling to 50.53% with independent noise and 51.23% after shuffling. Shared information was built into the simulation. It validates the controls only.
+- Run `python3 embeddings.py ~/Downloads/model.safetensors` with Python 3.11+ and NumPy to regenerate embedding_results.json. Each pair gives top-1 retrieval among 2,048 rows and pairwise accuracy against the closest other original vector. Five trials per width use normalized embeddings, additive unit-length noise, and a shared Gaussian projection for reference and query. Width 1536 uses no projection. Rows are sampled once, so trials reuse token identities. Random unit vectors provide a control. A 64-value vector uses 24 times fewer coordinates at equal precision. This excludes the reference bank, projection and KV cache. It gives no whole-model memory estimate.
+
+## MLX pilot pending
+
+Only the generator checks ran here. MLX could not initialize Metal in this session. Each model gets the same 48 tasks with 4, 16 or 64 circular moves, mixed or repeated. Each task appears in three forms. Full supplies all moves. Exact provides an externally computed state and the last two moves. Wrong offsets that state by one. Score relative to the original task and separately to what the visible prompt implies. Wrong is a sensitivity control. The model cannot infer an unseen correction. JSONL records raw answers, time, cumulative peak MLX allocation and both scores. Inspect formatting failures separately. Eight tasks per cell are exploratory.
+
+Next, replace exact state with a learned memory and compare against an equally short truncated input, shuffled memory and the exact calculator. Increase to 100 independent sequences per cell and evaluate paired differences on held-out lengths. Measure memory in fresh processes per arm. Only then test whether a warning signal predicts errors beyond answer confidence. No test here measures subjective experience.

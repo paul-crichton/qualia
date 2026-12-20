@@ -1,0 +1,10 @@
+78101 8 Counter({'symbolic': 64, 'ignore_swaps': 57, 'ignore_suffix': 41})
+78201 64 Counter({'symbolic': 64, 'ignore_swaps': 60, 'ignore_suffix': 36})
+78301 256 Counter({'symbolic': 64, 'ignore_swaps': 59, 'ignore_suffix': 36})
+Counter({'ignore_swaps': 60, 'symbolic': 60, 'ignore_suffix': 38})
+Counter({'symbolic': 60, 'ignore_swaps': 39, 'ignore_suffix': 9})
+mean rho_true rho_reflected transfer_true transfer_reflected fit_paired fit_shuffled
+[1.         1.         1.         0.         1.         0.51328125]
+Fresh tests at N=256 ['B', 'R', 'AB', 'C'] n=10000, ignoring swaps 0.9085000000000001
+Fresh tests at N=256 ['AB', 'AC'] n=10000, ignoring swaps 0.6265
+Balanced contrast set: 256 pairs, 512 rows. Each target occurs 64 times per arm.

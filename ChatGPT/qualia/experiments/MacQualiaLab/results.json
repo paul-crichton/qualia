@@ -1,0 +1,30 @@
+{
+  "A6": {
+    "states": 360,
+    "reachable_by_10": 360,
+    "sampled": 360,
+    "fewer_than_5": 0,
+    "median_on_reachable": 62.5,
+    "maximum": 162,
+    "training_examples": 24000
+  },
+  "S6": {
+    "states": 720,
+    "reachable_by_10": 720,
+    "sampled": 720,
+    "fewer_than_5": 55,
+    "median_on_reachable": 20.5,
+    "maximum": 399,
+    "training_examples": 32000
+  },
+  "synthetic_drift_median_random_repeat_orthogonality": [
+    0.00943427047655282,
+    3.3750330032405014,
+    1.064199739866047e-10
+  ],
+  "twins": {
+    "own_reference": 0.9296,
+    "erased": 0.5053,
+    "shuffled": 0.5123
+  }
+}

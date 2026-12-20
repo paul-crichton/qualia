@@ -1,0 +1,11 @@
+intervention.csv
+base [14, 21, 17, 100, 24] 35.2
+adaptive [70, 100, 100, 100, 100] 94
+even [15, 25, 21, 100, 20] 36.2
+resets 429.216
+replication.csv
+base [14, 21, 82, 21, 24] 32.4
+adaptive [100, 100, 100, 100, 23] 84.6
+even [29, 25, 86, 22, 12] 34.8
+reversed [11, 27, 88, 20, 19] 33
+resets 451.488

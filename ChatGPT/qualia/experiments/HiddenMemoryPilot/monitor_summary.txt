@@ -1,0 +1,5 @@
+16 errors 50 flags 65 false 15 missed 0 clean 935 AUCs 0.874 4 0.976 4 0.983 4 
+64 errors 248 flags 311 false 63 missed 0 clean 689 AUCs 0.549 4 0.887 4 0.932 4 
+256 errors 541 flags 683 false 142 missed 0 clean 317 AUCs 0.529 4 0.638 4 0.704 4 
+1024 errors 658 flags 799 false 141 missed 0 clean 201 AUCs 0.498 4 0.453 4 0.496 4 
+8192 errors 636 flags 800 false 164 missed 0 clean 200 AUCs 0.538 4 0.489 4 0.492 4 

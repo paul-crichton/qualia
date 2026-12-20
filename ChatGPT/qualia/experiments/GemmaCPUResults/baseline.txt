@@ -1,0 +1,12 @@
+full 4 16 echo hits 3
+full 16 16 echo hits 2
+full 64 16 echo hits 2
+full all 48 echo hits 7
+exact 4 16 echo hits 4
+exact 16 16 echo hits 7
+exact 64 16 echo hits 4
+exact all 48 echo hits 15
+wrong 4 16 echo hits 0
+wrong 16 16 echo hits 0
+wrong 64 16 echo hits 0
+wrong all 48 echo hits 0

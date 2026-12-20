@@ -1,0 +1,11 @@
+W1220 09:38:46.959000 96016 torch/distributed/elastic/multiprocessing/redirects.py:29] NOTE: Redirects are currently not supported in Windows or MacOs.
+meta []
+53 0 ['1', '2', '3', '4', '4', '0', '3', '4']
+53 8 ['3', '1', '2', '1', '2', '2', '1', '2']
+53 16 ['4', '0', '3', '2']
+55 0 ['3', '1', '1', '3', '3', '3', '1', '1']
+55 8 ['1', '3', '2', '4']
+67 0 ['The positions are in a circle: $\\{', 'Let the positions be represented by the set', 'The positions are in a circle: $\\{', 'Let the positions be represented by the set', 'The positions are in a circle: $\\{', 'Let the positions be in the set $\\{', 'The positions are in a circle: $\\{', 'The positions are in a circle: $\\{']
+67 8 ['The positions are in a circle with', 'The positions are in a circle: $\\{', 'The circle has 5 positions:', 'Let the positions be in the set $\\{', 'The circle has 5 positions:']
+115 0 ["Let's track the position starting at", 'Let the positions be represented by the set', "Let's track the position in the", "Let's track the position in the", 'The positions are $0, 1', 'Let the positions be represented by the set', 'Let the positions be represented by the set', "Let's track the position in the"]
+115 8 ['The circle has 5 positions:', 'The circle has 5 positions:', 'The circle has 5 positions:', 'The circle has 5 positions:', 'The circle has 5 positions:', 'The circle has 5 positions:', 'The circle has 5 positions:']
