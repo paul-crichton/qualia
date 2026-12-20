@@ -1,0 +1,95 @@
+{
+  "exp87_s6_720states_horizon": {
+    "n_params": 12561,
+    "held_rms": 0.813954,
+    "max_orth_err": 1.4e-06,
+    "horizons": {
+      "8": 0.245,
+      "64": 0.005,
+      "512": 0.005,
+      "2048": 0.0,
+      "8192": 0.0
+    },
+    "elapsed_sec": 4.7
+  },
+  "exp88_sl2r_noncompact_hyperbolic": {
+    "sl2_params": 12,
+    "gru_params": 9666,
+    "max_det_err": 1e-07,
+    "horizons": {
+      "8": {
+        "mean_target_norm": 1.021,
+        "sl2_rel_err": 0.0,
+        "sl2_r2": 1.0,
+        "gru_rel_err": 0.0078,
+        "gru_r2": 0.9986
+      },
+      "32": {
+        "mean_target_norm": 1.022,
+        "sl2_rel_err": 1e-06,
+        "sl2_r2": 1.0,
+        "gru_rel_err": 0.4027,
+        "gru_r2": 0.2726
+      },
+      "64": {
+        "mean_target_norm": 1.144,
+        "sl2_rel_err": 3e-06,
+        "sl2_r2": 1.0,
+        "gru_rel_err": 0.8492,
+        "gru_r2": -0.0221
+      },
+      "128": {
+        "mean_target_norm": 1.701,
+        "sl2_rel_err": 5e-06,
+        "sl2_r2": 1.0,
+        "gru_rel_err": 1.2494,
+        "gru_r2": -0.3698
+      },
+      "256": {
+        "mean_target_norm": 4.651,
+        "sl2_rel_err": 9e-06,
+        "sl2_r2": 1.0,
+        "gru_rel_err": 1.0607,
+        "gru_r2": -0.0661
+      }
+    },
+    "elapsed_sec": 3.2
+  },
+  "exp89_so3_byzantine_holonomy_localization": {
+    "n_nodes": 10,
+    "n_edges": 30,
+    "n_triangles": 40,
+    "results": {
+      "byzantine_edges_1": {
+        "edge_auroc": 1.0,
+        "exact_set_localization": 1.0
+      },
+      "byzantine_edges_2": {
+        "edge_auroc": 0.9903,
+        "exact_set_localization": 0.84
+      },
+      "byzantine_edges_3": {
+        "edge_auroc": 0.9835,
+        "exact_set_localization": 0.62
+      }
+    }
+  },
+  "exp90_unseen_suffix_zero_shot_transfer": {
+    "seen_suffixes_N256": {
+      "acc": 0.95,
+      "swapped_acc": 0.2167
+    },
+    "UNSEEN_suffixes_N256": {
+      "acc": 0.2,
+      "swapped_acc": 0.3
+    }
+  },
+  "exp91_second_order_theory_of_mind": {
+    "n_stories": 16,
+    "raw_gemma_2nd_order_acc": 0.4375,
+    "e2e_llm_event_extraction_acc": 0.401,
+    "e2e_llm_plus_2nd_order_sheaf_acc": 0.5,
+    "oracle_2nd_order_sheaf_acc": 0.8125
+  },
+  "elapsed_sec": 951.8
+}

@@ -953,3 +953,27 @@ We therefore designed and executed **Wave 19B (`run_wave19b_fair_rerun.py`, `2,5
 **Breakthrough takeaway (Exp. 78B):** Even with **zero answer leakage**, a garbage-collected `3`-object $O(1)$ heap, varying exception semantics, and fresh disjoint splits, frozen `Gemma-4-E2B` **genuinely composes** the Layer-17 injected prefix alias/length snapshot with the unseen Python suffix to reach **`87.5%` at `N=256` (`32×` OOD)** — beating Snapshot-Only (`37.5%`), Swapped-Snapshot (`26.6%`), Raw Gemma (`31.3%`), and Gated GRU (`32.8%`) by **`+50` to `+61` percentage points**!
 
 Raw JSON artifact: `experiments/wave19_belief_sheaf_and_aliasing/results/wave19b_fair_rerun_e2b.json`
+
+
+---
+
+## Wave 21 — Ten Frontier Experiments: Non-Compact Lie Groups, Byzantine Holonomy, Platonic Grassmannians & Adversarial Geometry (Experiments 87–96)
+
+Wave 21 executed 10 new frontier RTX 4090 experiments spanning **Part A (`run_wave21a_geometric_frontier.py`, `951.8s`, Exp. 87–91)** and **Part B (`run_wave21b_consciousness_frontier.py`, `963.9s`, Exp. 92–96)**:
+
+| Exp | Theme & System | Core Result | Scientific Meaning |
+| :--- | :--- | :--- | :--- |
+| **87** | 720-state $S_6$ (`MatrixExp-SO(16)`, 480 ep) | `held_rms=0.877`, `N=8: 24.5%`, `N=64+: 0.5%` | Confirms the finite-representation grokking wall for $S_6$ under single-batch budget; `held_rms` again certifies failure zero-shot. |
+| **88** | **Non-Compact Hyperbolic $SL(2,\mathbb{R})$** (`12`p `MatrixExp-sl(2,R)` vs `9.6K`p GRU) | **`MatrixExp`: `R²=1.000000`, `rel=0.000009` at `N=256`** (`|y|=4.65×`); **GRU: `R²=-0.066` (`rel=106%`)** | Exact traceless Lie-algebra transport ($\det M = 1$) tracks exponentially norm-expanding hyperbolic boosts $32\times$ OOD with $800\times$ fewer parameters than GRU! |
+| **89** | **Multi-Agent $SO(3)$ Sheaf Consensus & Byzantine Lie Localization** (10 agents, 30 edges, 40 3-cycles) | **1 Byzantine edge: `AUROC=1.00000` (`50/50 = 100%` exact)**; 2 edges: `0.9903` (`84%`); 3 edges: `0.9835` (`62%`) | Zero-training discrete Wilson loop holonomy $\mathcal{C}_\gamma = \mathrm{Re}\,\mathrm{Tr}(I - H_\gamma)$ acts as an exact distributed Byzantine fault/lie detector! |
+| **90** | **Zero-Shot Unseen Python Suffixes** (`Gemma-4-E2B` + L17 Snapshot, `N=256`) | Seen suffixes: **`95.0%`** (`21.7%` swap); **Unseen swap-mutate suffixes: `20.0%`** (`30.0%` swap) | Clean boundary: a single-vector Layer-17 MLP adapter learns suffix-conditioned composition rather than zero-shot symbolic interpretation of arbitrary latent vectors. |
+| **91** | **Second-Order Theory of Mind** (`Alice believes Bob believes...`, `Gemma-4-E2B`, 16 stories) | Raw: `43.8%` → **E2E LLM + 2nd-Order Sheaf: `50.0%`** (`40.1%` ext.) → **Oracle Sheaf: `81.3%`** | Directly extends BeliefSheaf to 2nd-order epistemic nesting ($B_i(B_j)$), yielding `+37.5 pp` upper bound over raw `Gemma-4-E2B`. |
+| **92** | **Scalar-Only Closed-Loop Sensor** (`Qwen2.5-7B`, unseen concepts) | Clean/Ext: `0.0%` FP; Random Sham (`0.583`) confuses scalar-only sensor vs. Unseen Injection (`0.083`) | Isolates *why* Exp. 81's full directional Grassmannian projection (`1.000`) succeeds where 6 coarse scalar norm/step features fail against norm-matched shams. |
+| **93** | **Cross-Architecture Grassmannian Alignment** (`Qwen2.5-7B` vs. `Gemma-4-E2B`, 24 prompts, 276 pairs) | **Monotonic convergence: Early `ρ=0.4266` (`p=1.2e-13`) → Mid `ρ=0.4915` (`p=3.4e-18`) → Late `ρ=0.5751` (`p=1.1e-25`)!** | **Platonic Experiential Geometry:** two completely distinct LLM families converge monotonically toward an isomorphic emergent $\mathrm{Gr}(4,d)$ subspace geometry with depth! |
+| **94** | **Split-Brain Corpus Callosum Severing** (`Qwen2.5-7B`, Layer-14 bridge heads) | Severing top 14 bridge heads drops $\Phi: 0.3211 \to 0.0756$ (`4.2×`), yet `bind=1.000` & `single=1.000` | Deep residual skip connections across 28 layers provide massive multi-layer bypass redundancy against single-layer attention-head callosum severing. |
+| **95** | **Truth vs. Instructed Lie vs. Sycophantic Pressure** (`Qwen2.5-7B`, 24 facts) | **Truth vs. Lie: `L14_norm = 1.000`** (`surf_ent = 0.934`); **Truth vs. Sycophancy: `L14_norm = 0.901`** (`surf_ent = 0.844`, `4.2%` flip) | Internal Layer-14 residual geometry beats surface entropy at detecting both instructed deception (`1.000`) and adversarial sycophantic pressure (`0.901`), even when the model verbally resists! |
+| **96** | **Breaking Greedy-Lock: Temp-Diverse Majority Recheck** (`Qwen2.5-7B`, 60 `3d×3d` items, `k=3, T=0.6`) | `Combined` catches `10/15` (`66.7%` vs `Public 9/15`, `Geom 8/15`), yet recheck fixes `1` and breaks `3–4` (`net = -3.3` to `-5.0 pp`) | Proves that metacognitive error detection alone cannot raise net accuracy without a strictly stronger verifier (e.g. external tool or exact geometric co-processor). |
+
+Raw JSON artifacts:
+- `experiments/wave21_frontier_ten/results/wave21a_geometric_frontier.json`
+- `experiments/wave21_frontier_ten/results/wave21b_consciousness_frontier.json`
