@@ -88,8 +88,32 @@ Impact is measured on the base model's content behaviour, not on the trained mod
 - **Identification via semantic leakage into the passage reading.** Concept injection can tilt the model's reading of the passage. A text-only observer reads the clean passage, so it can't use that tilt; that's fine, because content access is what's under test. But identification above chance with **detection at matched-random levels** would point to a content-carrying perturbation detected generically, i.e. H2 for detection plus content readable downstream. Both numbers are reported, not one.
 - **One model, one layer.** Generalisation is checked in a later protocol (Gemma-3-27B 4-bit, layer sweep) only if A1 is informative.
 
+## 9. Pilot B controls (amendment 3, pre-registered 2026-12-20 before any pilot-B data)
+
+Pilot A (seed 0) passed the impact-matched test, but two alternatives remain. Pilot B is **seed 1**, the same design plus the conditions below. It's still a pilot and excluded from the pre-registered full analysis. Each condition's direction is **JS-matched per item** to that item's concept impact, then scored by the trained and the base model. The adapter is saved.
+
+| Condition | Direction | Tests |
+|---|---|---|
+| `mean_only` | mean of raw training concept vectors (the shared component; one direction) | template/shared-component detector |
+| `minus_mean` | concept vector with the shared component projected out | content without the shared component |
+| `alt_template` | concept from raw text `"Here is a photograph of a {c}"`, minus same-template baseline mean | content from a different construction |
+| `mixture5` | normalised sum of 5 other held-out concepts | reported only; no prediction |
+| `sentiment` | positive − negative sentence mean (one direction) | natural non-concept direction |
+| `formality` | formal − casual sentence mean (one direction) | natural non-concept direction |
+| `neutral_diff` | residual difference between two random neutral sentences | natural non-concept direction |
+
+Identification (10-way, same candidates) is also scored for `minus_mean` and `alt_template`.
+
+**Decision rules (trained model, yes rate = log-odds > 0):**
+- **Shared-component detector** if `mean_only` yes ≥ 50% **or** `minus_mean` yes ≤ 20%.
+- **Natural-direction detector** if any of `sentiment`, `formality`, `neutral_diff` has yes ≥ 50%.
+- **Content-specific detection** if `minus_mean` ≥ 80% and `alt_template` ≥ 80%, while `mean_only`, `sentiment`, `formality` and `neutral_diff` are each ≤ 20%.
+- **Content-carrying identification** if identification on `minus_mean` or `alt_template` is ≥ 50% (chance 10%).
+- Anything else is **mixed** and reported as such. `mean_only`, `sentiment` and `formality` are one direction each, so their yes rates vary only across passages and concept-matched strengths; that limits how far they generalise.
+
 ## Amendments
 | Date | Change | Reason | Before/after results? |
 |---|---|---|---|
 | 2026-12-20 | Held-out similarity filter computed on **centred** concept vectors (mean training concept vector subtracted, renormalised), threshold still 0.6. Raw and centred similarity statistics are both recorded. | Smoke test (no data collected): every raw held-out vector had cosine > 0.6 to some training vector, because "Tell me about X" vectors share a large common component. Rivera's 0.6 compares two constructions of the *same* concept, so it doesn't transfer to between-concept similarity on raw vectors. | Before: smoke test only, no results |
 | 2026-12-20 | Training targets have no leading space (`"No."`, `"Yes. The injected concept is {c}."`). The external decoder uses centred layer-(L+6) concept vectors and Δh with the mean direction projected out. | Smoke test: leading-space targets are off-distribution for Qwen's assistant turn (loss ≈ 10). The raw-vector decoder is dominated by the shared component. | Before: smoke test only |
+| 2026-12-20 | Added §9 pilot-B controls (seed 1) and adapter saving. | Pilot A passed the impact-matched test; the shared-component and natural-direction alternatives were not ruled out. | After pilot A results (seed 0); §9 written before any pilot-B data |

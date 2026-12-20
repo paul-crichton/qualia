@@ -255,3 +255,30 @@ def random_unit(d: int, seed: int) -> torch.Tensor:
     g = torch.Generator().manual_seed(seed)
     r = torch.randn(d, generator=g)
     return r / r.norm()
+
+
+@torch.no_grad()
+def last_token_states(model, tok, texts: Sequence[str], layer: int, chat: bool = True, device="cuda") -> torch.Tensor:
+    """[N, d] float32 residual at `layer`, last token. chat=True wraps each text as a user turn (+ generation prompt)."""
+    out = []
+    for t in texts:
+        s = tok.apply_chat_template([{"role": "user", "content": t}], tokenize=False, add_generation_prompt=True) if chat else t
+        ids = tok(s, return_tensors="pt", add_special_tokens=False).input_ids.to(device)
+        out.append(model(ids, output_hidden_states=True, use_cache=False).hidden_states[layer + 1][0, -1].float().cpu())
+    return torch.stack(out)
+
+
+def unit(x: torch.Tensor) -> torch.Tensor:
+    return x / x.norm()
+
+
+def template_vectors(model, tok, words, baseline, layer, template: str, chat: bool, device="cuda") -> Dict[str, torch.Tensor]:
+    """Concept vectors from an arbitrary template: h(template(w)) - mean_b h(template(b)), unit-normalised."""
+    base = last_token_states(model, tok, [template.format(c=b) for b in baseline], layer, chat, device).mean(0)
+    H = last_token_states(model, tok, [template.format(c=w) for w in words], layer, chat, device)
+    return {w: unit(h - base) for w, h in zip(words, H)}
+
+
+def contrast_direction(model, tok, pos: Sequence[str], neg: Sequence[str], layer: int, device="cuda") -> torch.Tensor:
+    """Mean-difference direction (chat-wrapped, last token), unit-normalised."""
+    return unit(last_token_states(model, tok, pos, layer, True, device).mean(0) - last_token_states(model, tok, neg, layer, True, device).mean(0))

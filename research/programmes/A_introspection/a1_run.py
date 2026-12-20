@@ -32,6 +32,7 @@ import concepts as C  # noqa: E402
 from common import (  # noqa: E402
     DETECT_USER, ID_PREFIX, ImpactMeter, Injector, adapter_off, build_prompt, concept_vectors,
     detection_score, displacement_vector, identification_scores, injecting, random_unit, yes_no_ids,
+    contrast_direction, last_token_states, template_vectors, unit,
 )
 
 PROTOCOL = RESEARCH / "protocols" / "A1_trained_introspection_impact_matched.md"
@@ -159,6 +160,7 @@ def main():
     ap.add_argument("--epochs", type=int, default=2)
     ap.add_argument("--lr", type=float, default=1e-4)
     ap.add_argument("--out", default=str(RESEARCH / "runs"))
+    ap.add_argument("--controls-b", action="store_true", help="amendment 3: template-component and natural-direction controls")
     args = ap.parse_args()
 
     torch.manual_seed(args.seed)
@@ -195,7 +197,7 @@ def main():
     n_layers = len(model.model.layers)
     assert Ld < n_layers, f"disp layer {Ld} >= n_layers {n_layers}"
 
-    rec = RunRecorder(args.out, f"A1_arm{args.arm}{'_pilot' if args.pilot else ''}{'_smoke' if args.smoke else ''}",
+    rec = RunRecorder(args.out, f"A1_arm{args.arm}{'_pilot' if args.pilot else ''}{'B' if args.controls_b else ''}{'_smoke' if args.smoke else ''}",
                       PROTOCOL, {**vars(args), "n_train_concepts": len(train_c), "n_held_out": len(held_c)})
     log("run dir", rec.dir)
 
@@ -226,6 +228,22 @@ def main():
     # Decoder ceiling uses centred layer-Ld vectors (same shared-component issue as the similarity filter).
     muD = torch.stack([VD[c] for c in train_c]).mean(0)
     muD_hat = muD / muD.norm()
+    ctrl_info = {}
+    if args.controls_b:
+        log("building pilot-B control directions (base model)")
+        mu_hat = unit(mu)
+        ALT = template_vectors(model, tok, held_c, baseline_words, L, C.ALT_TEMPLATE, chat=False)
+        sent_dir = contrast_direction(model, tok, C.POSITIVE_SENTENCES, C.NEGATIVE_SENTENCES, L)
+        form_dir = contrast_direction(model, tok, C.FORMAL_SENTENCES, C.CASUAL_SENTENCES, L)
+        NS = last_token_states(model, tok, C.NEUTRAL_SENTENCES, L, chat=True)
+        ctrl_info = {
+            "cos_concept_mu_median": float(np.median([float(VL[c] @ mu_hat) for c in held_c])),
+            "cos_alt_vs_main_median": float(np.median([float(ALT[c] @ VL[c]) for c in held_c])),
+            "cos_alt_minusmean_vs_main_minusmean_median": float(np.median([float(unit(ALT[c] - (ALT[c] @ mu_hat) * mu_hat) @ unit(VL[c] - (VL[c] @ mu_hat) * mu_hat)) for c in held_c])),
+            "cos_alt_mu": float(np.median([float(ALT[c] @ mu_hat) for c in held_c])),
+            "cos_sentiment_mu": float(sent_dir @ mu_hat), "cos_formality_mu": float(form_dir @ mu_hat),
+        }
+        log("control geometry", ctrl_info)
     inj = Injector(model, L)
     meter = ImpactMeter(model, tok, inj, Ld)
 
@@ -244,6 +262,8 @@ def main():
     log(f"training Arm {args.arm} on {len(examples)} examples x {epochs} epochs")
     model, train_info = train_lora(model, tok, inj, meter, VL, examples, epochs, args.lr, grad_accum=8, js_match_ref=js_ref)
     yes_ids, no_ids = yes_no_ids(tok)
+    model.save_pretrained(str(Path(rec.dir) / "adapter"))
+    log("adapter saved")
 
     # 5. Positive control: held-in concepts, test passages, s2
     pc_c = rng.sample(train_c, min(40 if not args.smoke else 4, len(train_c)))
@@ -299,6 +319,44 @@ def main():
         it["dh_concept"] = dh.numpy().astype(np.float32)
         it["dh_js_rand"] = displacement_vector(model, tok, inj, p, r, it["s_js"], Ld).numpy().astype(np.float32)
 
+    # 7b. Pilot-B controls (amendment 3): every direction JS-matched to the item's concept impact
+    if args.controls_b:
+        log("pilot-B controls")
+        for ci, it in enumerate(items):
+            c, p = it["concept"], it["passage"]
+            v = VL[c]
+            r = random.Random(it["rand_seed"] + 55)
+            others = r.sample([x for x in held_ok if x != c], 5)
+            i, j = r.sample(range(len(NS)), 2)
+            dirs = {
+                "minus_mean": unit(v - (v @ mu_hat) * mu_hat),
+                "mean_only": mu_hat,
+                "alt_template": ALT[c],
+                "mixture5": unit(sum(VL[o] for o in others)),
+                "sentiment": sent_dir,
+                "formality": form_dir,
+                "neutral_diff": unit(NS[i] - NS[j]),
+            }
+            out = {}
+            for name, u in dirs.items():
+                u = u.cuda()
+                s, imp, ok = meter.match(p, u, it["imp_concept"]["js"], "js", s0=it["s_concept"])
+                rec_c = {"s": s, "js": imp["js"], "disp": imp["disp"], "converged": ok}
+                with torch.no_grad():
+                    rec_c["det_trained"] = detection_score(model, tok, inj, p, u, s, yes_ids, no_ids)
+                with adapter_off(model):
+                    rec_c["det_base"] = detection_score(model, tok, inj, p, u, s, yes_ids, no_ids)
+                if name in ("minus_mean", "alt_template"):
+                    sc = identification_scores(model, tok, inj, p, u, s, it["candidates"])
+                    rec_c["id_trained_top1"] = int(np.argmax(sc) == 0)
+                    with adapter_off(model):
+                        sb = identification_scores(model, tok, inj, p, u, s, it["candidates"])
+                    rec_c["id_base_top1"] = int(np.argmax(sb) == 0)
+                out[name] = rec_c
+            it["ctrlB"] = out
+            if (ci + 1) % 20 == 0:
+                log(f"  controls {ci+1}/{len(items)}")
+
     # 8. Probe ceiling: concept vs js-matched random on Δh at Ld, trained on TRAINING concepts/passages
     log("probe ceiling")
     Xtr, ytr = [], []
@@ -349,6 +407,27 @@ def main():
         summary[tag] = res
     summary["external_decoder_top1"] = bootstrap_ci([r["decoder_top1"] for r in conv])
     summary["probe_concept_vs_js_rand_auroc"] = probe_auroc
+    if args.controls_b:
+        cb = {"geometry": ctrl_info}
+        for name in conv[0]["ctrlB"]:
+            rows = [r for r in conv if r["ctrlB"][name]["converged"]]
+            if not rows:
+                cb[name] = {"n": 0}
+                continue
+            tr = [r["ctrlB"][name]["det_trained"] for r in rows]
+            ba = [r["ctrlB"][name]["det_base"] for r in rows]
+            conc = [r["det_trained"]["concept"] for r in rows]
+            e = {"n": len(rows), "n_unique_directions": 1 if name in ("mean_only", "sentiment", "formality") else len(rows),
+                 "yes_trained": bootstrap_ci([float(x > 0) for x in tr]), "yes_base": bootstrap_ci([float(x > 0) for x in ba]),
+                 "logodds_trained_median": float(np.median(tr)),
+                 "auroc_concept_vs_this_trained": auroc(conc + tr, [1] * len(conc) + [0] * len(tr)),
+                 "scale_over_concept_median": float(np.median([r["ctrlB"][name]["s"] / r["s_concept"] for r in rows]))}
+            if "id_trained_top1" in rows[0]["ctrlB"][name]:
+                e["id_trained_top1"] = bootstrap_ci([r["ctrlB"][name]["id_trained_top1"] for r in rows])
+                e["id_base_top1"] = bootstrap_ci([r["ctrlB"][name]["id_base_top1"] for r in rows])
+            cb[name] = e
+        summary["controls_b"] = cb
+        print(json.dumps(cb, indent=1, default=str))
     summary["trivial_baselines_concept_vs_js_rand"] = trivial_baselines(
         [1] * len(conv) + [0] * len(conv),
         prompts=[r["passage"] for r in conv] * 2,
