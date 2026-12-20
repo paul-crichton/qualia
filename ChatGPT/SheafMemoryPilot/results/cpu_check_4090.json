@@ -1,0 +1,12 @@
+{
+  "events": 100000,
+  "first_single_frame_run": 8192,
+  "mismatches": 0,
+  "states_seen": 24,
+  "registers": 10000,
+  "register_bytes": 360000,
+  "recent_rows": 32,
+  "sqlite_bytes": 3305472,
+  "replay_equal": true,
+  "cpu_check_seconds": 4.2
+}

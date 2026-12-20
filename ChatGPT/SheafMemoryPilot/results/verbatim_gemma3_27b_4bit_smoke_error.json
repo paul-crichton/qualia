@@ -1,0 +1,7 @@
+{
+  "model": "unsloth/gemma-3-27b-it-bnb-4bit",
+  "revision": "c08b2ba63738aa8cfc60f06741d6356ef4e60b3f",
+  "status": "load_error",
+  "rc": 1,
+  "stderr_tail": "Traceback (most recent call last):\n  File \"E:\\Qualia\\ChatGPT\\SheafMemoryPilot\\pilot.py\", line 90, in <module>\n    main()\n  File \"E:\\Qualia\\ChatGPT\\SheafMemoryPilot\\pilot.py\", line 67, in main\n    cap=min(32768 if row[\"mode\"]==\"long\" else 8192,model.config.max_position_embeddings)\n  File \"E:\\Qualia\\.venv\\lib\\site-packages\\transformers\\configuration_utils.py\", line 652, in __getattribute__\n    return super().__getattribute__(key)\n  File \"E:\\Qualia\\.venv\\lib\\site-packages\\transformers\\integrations\\heterogeneity\\configuration_utils.py\", line 312, in __getattribute__\n    return super().__getattribute__(key)\nAttributeError: 'Gemma3Config' object has no attribute 'max_position_embeddings'"
+}

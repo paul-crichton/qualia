@@ -1,0 +1,38 @@
+{
+  "matched": {
+    "matched4bit_qwen25_7b": {
+      "model": "Qwen/Qwen2.5-7B-Instruct",
+      "revision": "a09a35458c702b33eeacc393d103063234e8bc28",
+      "rc": 0,
+      "n_rows": 36,
+      "ok": 32,
+      "correct": 0,
+      "oom": 2,
+      "over_budget": 2,
+      "elapsed_sec": 154.3
+    },
+    "matched4bit_gemma3_27b": {
+      "model": "unsloth/gemma-3-27b-it-bnb-4bit",
+      "revision": "c08b2ba63738aa8cfc60f06741d6356ef4e60b3f",
+      "rc": 0,
+      "n_rows": 36,
+      "ok": 32,
+      "correct": 0,
+      "oom": 2,
+      "over_budget": 2,
+      "elapsed_sec": 117.6
+    },
+    "matched4bit_qwen3_32b_nothink": {
+      "model": "unsloth/Qwen3-32B-bnb-4bit",
+      "revision": "7f721e74a6a8cc9ee352f7e49303a2c1705f9083",
+      "rc": 0,
+      "n_rows": 36,
+      "ok": 32,
+      "correct": 0,
+      "oom": 2,
+      "over_budget": 2,
+      "elapsed_sec": 188.0
+    }
+  },
+  "elapsed_sec": 484.6
+}
