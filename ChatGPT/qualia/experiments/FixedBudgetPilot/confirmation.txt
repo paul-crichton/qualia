@@ -1,0 +1,8 @@
+circle even 35.1 [9, 100, 24, 100, 18, 24, 17, 18, 26, 15] win tie loss 0 10 0
+circle window_position 35 [20, 100, 17, 100, 15, 19, 23, 23, 20, 13] win tie loss 3 2 5
+circle window_distance 34.9 [9, 100, 23, 100, 20, 24, 17, 16, 25, 15] win tie loss 1 6 3
+circle window_confidence 34.7 [37, 100, 19, 100, 23, 17, 14, 12, 16, 9] win tie loss 2 2 6
+reflect even 67 [52, 66, 100, 100, 60, 100, 18, 100, 53, 21] win tie loss 0 10 0
+reflect window_position 60.5 [52, 76, 100, 100, 20, 87, 18, 100, 30, 22] win tie loss 2 5 3
+reflect window_distance 72.8 [54, 96, 100, 100, 61, 100, 30, 100, 65, 22] win tie loss 6 4 0
+reflect window_confidence 82 [95, 85, 100, 100, 98, 100, 24, 100, 84, 34] win tie loss 6 4 0
