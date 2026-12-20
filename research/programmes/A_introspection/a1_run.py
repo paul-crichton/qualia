@@ -51,13 +51,15 @@ def calibrate_strengths(meter, vecs_L, train_concepts, passages, grid, n_concept
         med.append(float(np.median(js)))
         log(f"  calibrate s={s:.3f} median JS={med[-1]:.4f}")
     ls, lj = np.log(grid), np.log(np.maximum(med, 1e-9))
+    if max(med) < max(JS_TARGETS) or min(med) > min(JS_TARGETS):
+        raise RuntimeError(f"calibration grid does not bracket JS targets: medians {med}")
     out = []
     for t in JS_TARGETS:
         out.append(float(np.exp(np.interp(np.log(t), lj, ls))))  # assumes JS increasing in s
     return out, dict(zip(map(float, grid), med))
 
 
-def make_training_examples(train_concepts, strengths, passages, n_pos_per_concept, rng, arm, d, seed):
+def make_training_examples(train_concepts, strengths, passages, n_pos_per_concept, rng, arm, d, seed, mean_neg=False):
     ex = []
     for c in train_concepts:
         for _ in range(n_pos_per_concept):
@@ -68,13 +70,15 @@ def make_training_examples(train_concepts, strengths, passages, n_pos_per_concep
         ex.append({"kind": "clean", "s": 0.0, "passage": rng.choice(passages), "target": "No."})
     for i in range(n_pos // 2):
         kind = "js_rand" if (arm == "M" and i % 2 == 0) else "norm_rand"
+        if mean_neg and i % 3 == 2:
+            kind = "mean_dir"  # amendment 4: the shared component itself is a "No" example
         ex.append({"kind": kind, "s": rng.choice(strengths), "passage": rng.choice(passages), "target": "No.",
                    "rand_seed": seed * 1_000_003 + 17 * i + 1})
     rng.shuffle(ex)
     return ex
 
 
-def train_lora(model, tok, inj, meter, vecs_L, examples, epochs, lr, grad_accum, js_match_ref, log_every=100):
+def train_lora(model, tok, inj, meter, vecs_L, examples, epochs, lr, grad_accum, js_match_ref, log_every=100, fixed_dirs=None):
     from peft import LoraConfig, get_peft_model
 
     cfg = LoraConfig(r=16, lora_alpha=32, lora_dropout=0.05, bias="none", task_type="CAUSAL_LM",
@@ -105,6 +109,8 @@ def train_lora(model, tok, inj, meter, vecs_L, examples, epochs, lr, grad_accum,
                 v, s = None, 0.0
             elif e["kind"] == "norm_rand":
                 v, s = random_unit(d, e["rand_seed"]).cuda(), e["s"]
+            elif e["kind"] == "mean_dir":
+                v, s = fixed_dirs["mean_dir"].cuda(), e["s"]
             else:  # js_rand: random direction scaled to the JS of a reference concept at the same s
                 v = random_unit(d, e["rand_seed"]).cuda()
                 model.eval()
@@ -161,7 +167,10 @@ def main():
     ap.add_argument("--lr", type=float, default=1e-4)
     ap.add_argument("--out", default=str(RESEARCH / "runs"))
     ap.add_argument("--controls-b", action="store_true", help="amendment 3: template-component and natural-direction controls")
+    ap.add_argument("--variant-c", action="store_true", help="amendment 4: train on shared-component-removed vectors, shared component as a negative")
     args = ap.parse_args()
+    if args.variant_c:
+        args.controls_b = True
 
     torch.manual_seed(args.seed)
     rng = random.Random(args.seed)
@@ -197,7 +206,7 @@ def main():
     n_layers = len(model.model.layers)
     assert Ld < n_layers, f"disp layer {Ld} >= n_layers {n_layers}"
 
-    rec = RunRecorder(args.out, f"A1_arm{args.arm}{'_pilot' if args.pilot else ''}{'B' if args.controls_b else ''}{'_smoke' if args.smoke else ''}",
+    rec = RunRecorder(args.out, f"A1_arm{args.arm}{'_pilot' if args.pilot else ''}{'C' if args.variant_c else ('B' if args.controls_b else '')}{'_smoke' if args.smoke else ''}",
                       PROTOCOL, {**vars(args), "n_train_concepts": len(train_c), "n_held_out": len(held_c)})
     log("run dir", rec.dir)
 
@@ -229,10 +238,10 @@ def main():
     muD = torch.stack([VD[c] for c in train_c]).mean(0)
     muD_hat = muD / muD.norm()
     ctrl_info = {}
+    mu_hat = unit(mu)
     if args.controls_b:
         log("building pilot-B control directions (base model)")
-        mu_hat = unit(mu)
-        ALT = template_vectors(model, tok, held_c, baseline_words, L, C.ALT_TEMPLATE, chat=False)
+        ALT = template_vectors(model, tok, (train_c + held_c) if args.variant_c else held_c, baseline_words, L, C.ALT_TEMPLATE, chat=False)
         sent_dir = contrast_direction(model, tok, C.POSITIVE_SENTENCES, C.NEGATIVE_SENTENCES, L)
         form_dir = contrast_direction(model, tok, C.FORMAL_SENTENCES, C.CASUAL_SENTENCES, L)
         NS = last_token_states(model, tok, C.NEUTRAL_SENTENCES, L, chat=True)
@@ -244,11 +253,24 @@ def main():
             "cos_sentiment_mu": float(sent_dir @ mu_hat), "cos_formality_mu": float(form_dir @ mu_hat),
         }
         log("control geometry", ctrl_info)
+    VL_raw = VL
+    if args.variant_c:
+        # Amendment 4: every "concept" injection (calibration, training, test) uses the concept vector with the
+        # shared training component projected out. Alt-template vectors get their own shared component removed
+        # (mean over TRAINING concepts' alt vectors) for the alt_minus_altmean condition.
+        VL = {c: unit(v - (v @ mu_hat) * mu_hat) for c, v in VL_raw.items()}
+        alt_mu_hat = unit(torch.stack([ALT[c] for c in train_c]).mean(0))
+        ctrl_info["cos_alt_altmu_median"] = float(np.median([float(ALT[c] @ alt_mu_hat) for c in held_c]))
+        ctrl_info["cos_altmu_mu"] = float(alt_mu_hat @ mu_hat)
+        ctrl_info["cos_altminus_vs_mainminus_median"] = float(np.median([float(unit(ALT[c] - (ALT[c] @ alt_mu_hat) * alt_mu_hat) @ VL[c]) for c in held_c]))
+        log("variant C geometry", ctrl_info)
     inj = Injector(model, L)
     meter = ImpactMeter(model, tok, inj, Ld)
 
     # 2. Calibrate strengths on TRAINING concepts and TRAINING passages only
     log("calibrating strengths")
+    if args.variant_c:
+        grid = sorted(set(grid) | {2.4, 3.2, 4.8, 6.4})  # shared-component-removed vectors have far less impact per unit strength
     strengths, calib_curve = calibrate_strengths(meter, VL, train_c, C.TRAIN_PASSAGES[:4], grid, 40 if not args.smoke else 4, rng)
     log("strengths for JS targets", dict(zip(JS_TARGETS, strengths)))
     s2 = strengths[1]
@@ -258,9 +280,9 @@ def main():
 
     # 3. Base-model (untrained) detection for reference is taken during eval via adapter_off.
     # 4. Train
-    examples = make_training_examples(train_c, strengths, C.TRAIN_PASSAGES, n_pos, rng, args.arm, VL[train_c[0]].numel(), args.seed)
+    examples = make_training_examples(train_c, strengths, C.TRAIN_PASSAGES, n_pos, rng, args.arm, VL[train_c[0]].numel(), args.seed, mean_neg=args.variant_c)
     log(f"training Arm {args.arm} on {len(examples)} examples x {epochs} epochs")
-    model, train_info = train_lora(model, tok, inj, meter, VL, examples, epochs, args.lr, grad_accum=8, js_match_ref=js_ref)
+    model, train_info = train_lora(model, tok, inj, meter, VL, examples, epochs, args.lr, grad_accum=8, js_match_ref=js_ref, fixed_dirs={"mean_dir": mu_hat})
     yes_ids, no_ids = yes_no_ids(tok)
     model.save_pretrained(str(Path(rec.dir) / "adapter"))
     log("adapter saved")
@@ -324,7 +346,7 @@ def main():
         log("pilot-B controls")
         for ci, it in enumerate(items):
             c, p = it["concept"], it["passage"]
-            v = VL[c]
+            v = VL_raw[c]
             r = random.Random(it["rand_seed"] + 55)
             others = r.sample([x for x in held_ok if x != c], 5)
             i, j = r.sample(range(len(NS)), 2)
@@ -337,6 +359,9 @@ def main():
                 "formality": form_dir,
                 "neutral_diff": unit(NS[i] - NS[j]),
             }
+            if args.variant_c:
+                dirs["raw_concept"] = v
+                dirs["alt_minus_altmean"] = unit(ALT[c] - (ALT[c] @ alt_mu_hat) * alt_mu_hat)
             out = {}
             for name, u in dirs.items():
                 u = u.cuda()
@@ -346,7 +371,7 @@ def main():
                     rec_c["det_trained"] = detection_score(model, tok, inj, p, u, s, yes_ids, no_ids)
                 with adapter_off(model):
                     rec_c["det_base"] = detection_score(model, tok, inj, p, u, s, yes_ids, no_ids)
-                if name in ("minus_mean", "alt_template"):
+                if name in ("minus_mean", "alt_template", "raw_concept", "alt_minus_altmean"):
                     sc = identification_scores(model, tok, inj, p, u, s, it["candidates"])
                     rec_c["id_trained_top1"] = int(np.argmax(sc) == 0)
                     with adapter_off(model):

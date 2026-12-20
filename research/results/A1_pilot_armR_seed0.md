@@ -22,7 +22,7 @@ Injection strength s2 = 0.485, the median JS ≈ 0.05 point on training concepts
 - 10-way identification of held-out concepts: trained **89.5%** [83, 95]; base 15.8%; chance 10%. The external cosine decoder on base-model Δh at L+6 gets 64.0% [55, 73]. A linear probe for concept vs JS-matched random gets AUROC 1.00.
 - Positive control: held-in yes rate 100%, clean 0%.
 
-## Reading
+## Reading (superseded by pilot B: see A1_pilotB_armR_seed1.md)
 
 On this pilot, the trained reporter isn't a disturbance detector. It rejects random perturbations that move the model's output exactly as much as the concept does, and moves its residual stream exactly as much. It does this without ever seeing such negatives in training. That's H1 on detection, and identification is far above chance.
 

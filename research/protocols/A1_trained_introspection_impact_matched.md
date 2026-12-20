@@ -111,9 +111,29 @@ Identification (10-way, same candidates) is also scored for `minus_mean` and `al
 - **Content-carrying identification** if identification on `minus_mean` or `alt_template` is ≥ 50% (chance 10%).
 - Anything else is **mixed** and reported as such. `mean_only`, `sentiment` and `formality` are one direction each, so their yes rates vary only across passages and concept-matched strengths; that limits how far they generalise.
 
+## 10. Pilot C: can training produce construction-general detection? (amendment 4, pre-registered 2026-12-20 before any pilot-C data)
+
+Pilot B showed that Rivera-style training learns the single direction shared by all training concept vectors (`mean_only` 100% Yes; `minus_mean` 15%; `alt_template` 1%). Pilot C removes that shortcut and asks whether detection then transfers to a different construction.
+
+**Changes (flag `--variant-c`, seed 2, Arm R otherwise unchanged):**
+- Every "concept" injection uses the concept vector with the shared training component projected out. This covers calibration, training and the test `concept` condition.
+- A third of the noise negatives are replaced by the shared component itself (`mean_dir`, "No."), at the training strengths.
+- All §9 controls are kept, plus `raw_concept` (the original vector, shared component included) and `alt_minus_altmean`. The latter is the alt-template vector with *its own* shared component removed; that component is estimated from training concepts' alt vectors.
+- Identification is also scored for `raw_concept` and `alt_minus_altmean`.
+
+**Decision rules (trained model; yes = log-odds > 0; every condition JS-matched per item):**
+- **Training failure (uninformative):** held-out `concept` yes < 50%, or the held-in positive control < 70%.
+- **Construction-general detection:** `alt_template` **or** `alt_minus_altmean` yes ≥ 50%, while JS-matched random, `mean_only`, `sentiment`, `formality` and `neutral_diff` are each ≤ 20%.
+- **Construction-bound detection:** held-out `concept` ≥ 80%, but `alt_template` and `alt_minus_altmean` are both ≤ 20%.
+- **Natural-direction detector:** any of `sentiment`, `formality` or `neutral_diff` ≥ 50%.
+- Anything else is **mixed**.
+- **Identification:** trained − base top-1 accuracy on `alt_template`, reported with a paired bootstrap CI. Trained identification counts as adding self-report beyond semantic leakage only if the CI lower bound is > 0.10.
+
 ## Amendments
 | Date | Change | Reason | Before/after results? |
 |---|---|---|---|
 | 2026-12-20 | Held-out similarity filter computed on **centred** concept vectors (mean training concept vector subtracted, renormalised), threshold still 0.6. Raw and centred similarity statistics are both recorded. | Smoke test (no data collected): every raw held-out vector had cosine > 0.6 to some training vector, because "Tell me about X" vectors share a large common component. Rivera's 0.6 compares two constructions of the *same* concept, so it doesn't transfer to between-concept similarity on raw vectors. | Before: smoke test only, no results |
 | 2026-12-20 | Training targets have no leading space (`"No."`, `"Yes. The injected concept is {c}."`). The external decoder uses centred layer-(L+6) concept vectors and Δh with the mean direction projected out. | Smoke test: leading-space targets are off-distribution for Qwen's assistant turn (loss ≈ 10). The raw-vector decoder is dominated by the shared component. | Before: smoke test only |
 | 2026-12-20 | Added §9 pilot-B controls (seed 1) and adapter saving. | Pilot A passed the impact-matched test; the shared-component and natural-direction alternatives were not ruled out. | After pilot A results (seed 0); §9 written before any pilot-B data |
+| 2026-12-20 | Added §10 pilot C (seed 2, `--variant-c`). | Pilot B: detection keyed on the shared component. | After pilot B results; §10 written before any pilot-C data |
+| 2026-12-20 | Variant C calibration grid extended to s = 6.4; the run aborts if the grid doesn't bracket the JS targets. | Smoke test (no pilot-C data): shared-component-removed vectors reach JS 0.05 only at s ≈ 0.9 (raw vectors: 0.59), so the old grid would have clipped the s2/s3 strengths. JS targets unchanged. | Before pilot-C data |
