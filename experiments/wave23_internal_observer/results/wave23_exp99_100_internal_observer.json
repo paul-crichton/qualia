@@ -1,0 +1,129 @@
+{
+  "exp99_internal_observer_qwen7b": {
+    "model": "Qwen/Qwen2.5-7B-Instruct",
+    "token_equality_verified": true,
+    "delay_tokens": 128,
+    "n_train_trials": 72,
+    "n_test_trials_unseen_concepts_and_passages": 32,
+    "phase2_self_predictor": {
+      "persistence_err": 2.005,
+      "mean_subspace_err": 1.3539,
+      "self_predictor_err": 1.0811,
+      "reduction_vs_persistence_pct": 46.08
+    },
+    "untouched_frozen_llm_intact_context_acc": 0.4688,
+    "public_record_nll_entropy_observer": {
+      "acc": 0.5,
+      "auroc": 0.6172
+    },
+    "memory_only_decoder": {
+      "exact_so12": {
+        "params": 26882,
+        "acc": 0.4688,
+        "auroc": 0.4727
+      },
+      "matched_gru": {
+        "params": 33026,
+        "acc": 0.5,
+        "auroc": 0.5039
+      }
+    },
+    "augmented_llm_post_context_reset": {
+      "exact_so12": {
+        "post_reset_randomized_symbol_acc": 0.5312,
+        "lesion_feedback_off_acc": 0.4375,
+        "restore_feedback_on_acc": 0.5312,
+        "computational_twin_exchange_curve": {
+          "0pct": 0.5312,
+          "25pct": 0.5312,
+          "50pct": 0.5,
+          "75pct": 0.5312,
+          "100pct": 0.5312
+        }
+      },
+      "matched_gru": {
+        "post_reset_randomized_symbol_acc": 0.4688,
+        "lesion_feedback_off_acc": 0.4375,
+        "restore_feedback_on_acc": 0.4688,
+        "computational_twin_exchange_curve": {
+          "0pct": 0.4688,
+          "25pct": 0.4688,
+          "50pct": 0.5,
+          "75pct": 0.5,
+          "100pct": 0.5312
+        }
+      }
+    }
+  },
+  "exp99_internal_observer_gemma4_e2b": {
+    "model": "google/gemma-4-E2B-it",
+    "token_equality_verified": true,
+    "delay_tokens": 128,
+    "n_train_trials": 72,
+    "n_test_trials_unseen_concepts_and_passages": 32,
+    "phase2_self_predictor": {
+      "persistence_err": 2.1009,
+      "mean_subspace_err": 1.4577,
+      "self_predictor_err": 1.2609,
+      "reduction_vs_persistence_pct": 39.98
+    },
+    "untouched_frozen_llm_intact_context_acc": 0.5312,
+    "public_record_nll_entropy_observer": {
+      "acc": 0.5,
+      "auroc": 0.5547
+    },
+    "memory_only_decoder": {
+      "exact_so12": {
+        "params": 26882,
+        "acc": 0.5,
+        "auroc": 0.4453
+      },
+      "matched_gru": {
+        "params": 33026,
+        "acc": 0.5312,
+        "auroc": 0.6406
+      }
+    },
+    "augmented_llm_post_context_reset": {
+      "exact_so12": {
+        "post_reset_randomized_symbol_acc": 0.5,
+        "lesion_feedback_off_acc": 0.5,
+        "restore_feedback_on_acc": 0.5,
+        "computational_twin_exchange_curve": {
+          "0pct": 0.5,
+          "25pct": 0.5,
+          "50pct": 0.5312,
+          "75pct": 0.5625,
+          "100pct": 0.5
+        }
+      },
+      "matched_gru": {
+        "post_reset_randomized_symbol_acc": 0.5625,
+        "lesion_feedback_off_acc": 0.5,
+        "restore_feedback_on_acc": 0.5625,
+        "computational_twin_exchange_curve": {
+          "0pct": 0.5625,
+          "25pct": 0.5,
+          "50pct": 0.5,
+          "75pct": 0.5,
+          "100pct": 0.4688
+        }
+      }
+    }
+  },
+  "exp100_cross_model_handoff_qwen_to_gemma": {
+    "n_test_N64": 48,
+    "qwen_latent_to_state_bridge_R2_at_N64": -2.0351,
+    "no_handoff_gemma_suffix_only": 0.3333,
+    "qwen_plain_text_summary_to_gemma": 0.1875,
+    "qwen_latent_bridge_to_gemma": {
+      "acc": 0.3333,
+      "swapped_acc": 0.3125
+    },
+    "sheaf_state_handoff_to_gemma": {
+      "acc": 0.9583,
+      "swapped_acc": 0.375
+    }
+  },
+  "elapsed_sec": 1202.8
+}
