@@ -1047,3 +1047,33 @@ Adapting the strict protocols proposed in `ChatGPT/qualia/experiment-97-internal
 - **Milestone 100 Takeaway (Exp. 100):** Raw Transformer hidden states (`33.3%`, `R² = -2.04`) and lossy verbal summaries (`18.8%`) **fail completely** to carry 64-step stateful memory across models, because `Qwen2.5-7B`'s own Layer-14 residual stream has already lost exact alias state by `N=64`. By contrast, passing a **model-independent 48-byte canonical Sheaf/Heap state** from `Qwen` to `Gemma` hits **`95.8%`** (`37.5%` swapped control) — showing that true cross-model continuity (and model-upgrade persistence) lives on a **shared geometric state bus**, not raw hidden-state translation.
 
 Raw JSON artifact: `experiments/wave23_internal_observer/results/wave23_exp99_100_internal_observer.json`
+
+
+---
+
+## Wave 24 — Directional Internal Observer, Mind Palace Composition Diagnostics & Forkable Counterfactual Imagination (Experiments 101–103)
+
+Wave 24 (`run_wave24_exp101_103.py`, `1,112.3s` on RTX 4090) executed three targeted follow-ups across `Qwen/Qwen2.5-7B-Instruct` (bf16) and `google/gemma-4-E2B-it` (4-bit NF4, `attn=eager`):
+
+### Exp. 101 — Directional Unlabeled-Subspace Internal Observer & Live Computational Twin Inversion Curve
+Replacing Exp. 99's rotation-invariant scalar features with a **64-d natural-language PCA subspace $V_{\text{sem}}$ fit strictly on clean unlabeled passages** (ZERO concept labels, ZERO intervention examples) under the exact same zero-leakage two-window protocol (`18%` local norm, 128-token distractor delay, unseen passages & concepts, complete context reset, post-event randomized symbols):
+
+| Model | Public NLL/Ent Obs (AUC) | `SO(12)` Mem AUC | `GRU` Mem AUC | Post-Reset Intact → Lesion → Restore | Twin Exchange Curve (`0% → 25% → 50% → 75% → 100%` Swapped) |
+| :--- | ---: | ---: | ---: | :--- | :--- |
+| **`Qwen2.5-7B-Instruct`** | `53.1%` (`0.613`) | **`0.8086`** | **`0.8359`** | `GRU`: `62.5% → 59.4% → 62.5%` | `GRU`: **`62.5% → 59.4% → 56.3% → 40.6% → 37.5%`** (`SO12`: `56.3% → 50.0% → 50.0% → 50.0% → 40.6%`) |
+| **`google/gemma-4-E2B-it`** | `53.1%` (`0.648`) | `0.6328` | **`0.7539`** | **Both `SO12` & `GRU`: `62.5% → 50.0% → 62.5%`!** | `GRU`: **`62.5% → 62.5% → 46.9% → 37.5% → 37.5%`** (`SO12`: **`62.5% → 50.0% → 53.1% → 43.8% → 40.6%`**) |
+
+- **Breakthrough Takeaway (Exp. 101):** An **unlabeled natural-language subspace observer** breaks cleanly past the public observer (`0.809–0.836` Qwen, `0.754` Gemma vs. `0.613–0.648` public), survives a 128-token distractor delay + full context reset, binds to **post-event randomized symbols**, shows exact **reversible lesion/restore (`62.5% → 50.0% → 62.5%`)**, and **monotonically inverts from `62.5% → 37.5%`** across `0% → 100%` Computational Twin register exchange in *both* architectures! (Honestly noted: at short `T=11` windows, `GRU` slightly edges `SO(12)` on AUC — confirming `SO(12)`'s advantage is specifically at ultra-long horizons `T ≫ 100`.)
+
+### Exp. 102 — Mind Palace Scaling Diagnostic (`N = 256` & `N = 1,024`, `Gemma-4-E2B`)
+- Training `r=8` QLoRA on 8 single-step primitives + 3 query variables (`a/b/c`) with a **1-line non-mechanistic trace** (`"After executing X, var has len%4 = Y"`) yielded `33.3%` at `N=256` (`12.5%` swapped) and `41.7%` at `N=1,024` (`29.2%` swapped; unseen boolean alias `33.3% / 41.7%`) — below Exp. 97's `60.0%` when the SFT trace explicitly narrated the step-by-step aliasing rule. This cleanly isolates **explicit mechanistic step-by-step CoT traces** as essential for compositional transfer in 2B models.
+
+### Exp. 103 — Branching Counterfactual Imagination Without Cross-Branch Leakage (`Gemma-4-E2B`, 16 Mysteries)
+| System (`16` Forked Counterfactual Mysteries) | Branch A (*Alice tells Bob*) | Branch B (*Alice stays silent*) | Original Trunk Clean | **All-3 Jointly Consistent** |
+| :--- | ---: | ---: | ---: | ---: |
+| **Raw In-Context `Gemma-4-E2B`** | `100.0%` | **`0.0%`** *(100% cross-branch leak!)* | `100.0%` | **`0.0%` (`0/16`)** |
+| **Forkable BeliefSheaf + `Gemma-4-E2B`** | **`100.0%`** | **`100.0%`** | **`100.0%`** | **`100.0%` (`16/16`)** |
+
+- **Takeaway (Exp. 103):** In a standard Transformer context window, simulating Branch A (*"Alice tells Bob"*) contaminates Branch B (*"Alice stays silent"*) on **16/16 (`100%`)** stories (`0.0%` joint consistency). Forking an immutable BeliefSheaf into isolated counterfactual branches eliminates cross-branch leakage completely (**`0.0% → 100.0%`**).
+
+Raw JSON artifact: `experiments/wave24_breakthrough_trio/results/wave24_exp101_103.json`

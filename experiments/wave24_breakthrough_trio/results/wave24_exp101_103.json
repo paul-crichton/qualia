@@ -1,0 +1,116 @@
+{
+  "exp101_directional_internal_observer_qwen7b": {
+    "model": "Qwen/Qwen2.5-7B-Instruct",
+    "public_observer": {
+      "acc": 0.5312,
+      "auroc": 0.6133
+    },
+    "memory_only": {
+      "exact_so12": {
+        "acc": 0.5312,
+        "auroc": 0.8086
+      },
+      "matched_gru": {
+        "acc": 0.625,
+        "auroc": 0.8359
+      }
+    },
+    "post_reset_llm": {
+      "exact_so12": {
+        "intact": 0.5625,
+        "lesion": 0.5938,
+        "restore": 0.5625,
+        "twin_exchange": {
+          "0pct": 0.5625,
+          "25pct": 0.5,
+          "50pct": 0.5,
+          "75pct": 0.5,
+          "100pct": 0.4062
+        }
+      },
+      "matched_gru": {
+        "intact": 0.625,
+        "lesion": 0.5938,
+        "restore": 0.625,
+        "twin_exchange": {
+          "0pct": 0.625,
+          "25pct": 0.5938,
+          "50pct": 0.5625,
+          "75pct": 0.4062,
+          "100pct": 0.375
+        }
+      }
+    }
+  },
+  "exp101_directional_internal_observer_gemma4_e2b": {
+    "model": "google/gemma-4-E2B-it",
+    "public_observer": {
+      "acc": 0.5312,
+      "auroc": 0.6484
+    },
+    "memory_only": {
+      "exact_so12": {
+        "acc": 0.5312,
+        "auroc": 0.6328
+      },
+      "matched_gru": {
+        "acc": 0.625,
+        "auroc": 0.7539
+      }
+    },
+    "post_reset_llm": {
+      "exact_so12": {
+        "intact": 0.625,
+        "lesion": 0.5,
+        "restore": 0.625,
+        "twin_exchange": {
+          "0pct": 0.625,
+          "25pct": 0.5,
+          "50pct": 0.5312,
+          "75pct": 0.4375,
+          "100pct": 0.4062
+        }
+      },
+      "matched_gru": {
+        "intact": 0.625,
+        "lesion": 0.5,
+        "restore": 0.625,
+        "twin_exchange": {
+          "0pct": 0.625,
+          "25pct": 0.625,
+          "50pct": 0.4688,
+          "75pct": 0.375,
+          "100pct": 0.375
+        }
+      }
+    }
+  },
+  "exp102_mind_palace_scaling_N256_N1024": {
+    "UNSEEN_multi_line_N256": {
+      "unseen_multi_line_len_acc": 0.3333,
+      "swapped_snapshot_acc_n24": 0.125,
+      "unseen_query_alias_yesno_acc_n24": 0.3333
+    },
+    "UNSEEN_multi_line_N1024": {
+      "unseen_multi_line_len_acc": 0.4167,
+      "swapped_snapshot_acc_n24": 0.2917,
+      "unseen_query_alias_yesno_acc_n24": 0.4167
+    }
+  },
+  "exp103_branching_counterfactual_imagination": {
+    "n_cases": 16,
+    "raw_in_context_gemma": {
+      "branch_a": 1.0,
+      "branch_b": 0.0,
+      "trunk_clean": 1.0,
+      "all3_consistent": 0.0
+    },
+    "forkable_belief_sheaf_gemma": {
+      "branch_a": 1.0,
+      "branch_b": 1.0,
+      "trunk_clean": 1.0,
+      "all3_consistent": 1.0
+    }
+  },
+  "elapsed_sec": 1112.3
+}
