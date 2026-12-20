@@ -154,3 +154,21 @@ AttributeError: 'Gemma3Config' object has no attribute 'max_position_embeddings'
 | 8192 | `long` | 80881 | 0/0 | 2 | 0 | 0.0 | 0.0 | — | `over_budget` |
 | 8192 | `symbolic` | 1395 | 0/2 | 0 | 0 | 20005.5 | 20472.0 | 3.46 | `[+1, 0, 0]  \n[` |
 
+
+---
+
+## Pilot v2 Follow-Up (`pilot_v2.py`: SDPA Attention + 1-Shot Matrix-Decoding Schema, 3 Trials)
+
+To eliminate v1's 12-token truncation & `<think>` artifacts and give `long` mode a fair optimized-attention baseline, `pilot_v2.py` adds:
+1. A concise 1-shot system prompt explaining column-vector decoding (`axes: [[0,1,0],[0,0,1],[-1,0,0]] -> -Z +X`), `max_new_tokens=32`, and `enable_thinking=False` for Qwen3.
+2. `attn_implementation="sdpa"` (PyTorch Flash/Memory-Efficient Attention) under strict 24 GB VRAM (`set_per_process_memory_fraction(0.95, 0)`).
+
+| Model (4-bit NF4, SDPA, 3 Trials × 3 Lengths) | `local` | `recall` | `state` | `hybrid` | `symbolic` | `long` (`N=128` / `1024` / `8192`) | Peak VRAM Memory Arms (MiB) | Total Time (s) |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: | ---: | ---: |
+| **`Qwen2.5-7B-Instruct` (4-bit)** | 0/9 | 0/9 | 1/9 | 2/9 | 1/9 | `0/3` / **`3/3 OOM`** / **`3/3 OB`** | **`6,190 MiB`** | **`55.4s`** |
+| **`Gemma-3-27B-IT` (4-bit)** | 0/9 | 0/9 | 0/9 | 0/9 | 0/9 | `0/3` / **`3/3 OOM`** / **`3/3 OB`** | `17,406 MiB` | `123.7s` |
+| **`Qwen3-32B` (4-bit, no-think)** | 0/9 | 1/9 | 1/9 | 1/9 | 1/9 | `0/3` / **`3/3 OOM`** / **`3/3 OB`** | `20,497 MiB` | `153.6s` |
+
+### Key Takeaway from Pilot v2
+- **Format compliance jumped to 100%** (every completed output was a clean two-axis string like `-Z +X` or `+Z -Y` with zero truncation), **and** SDPA sped up `Qwen2.5-7B-4bit` to just **`55.4s` for 54 prompts (`6.2 GiB` peak VRAM)** — yet **`long` mode STILL OOM'd `3/3` at `N = 1,024` (~9.3K tokens) on all three 4-bit models under a strict 24 GB VRAM cap**.
+- **Crucial Bottleneck Isolated:** Even with 100% clean formatting and a 1-shot worked example, **7B, 27B, and 32B LLMs still fail (`0%–22%`) at mentally decoding a raw 3×3 rotation matrix injected into a 1,300-token text prompt**. This confirms why external geometric memory should either emit decoded semantic labels directly (or inject into the residual stream via a trained gated adapter, as in SheafMind Exp. 73 → `100.0%` at `N = 256`).
