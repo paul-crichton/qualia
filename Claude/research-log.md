@@ -1,0 +1,52 @@
+# Research log
+
+Newest last. Times are local to whichever machine is mentioned. "paulpc" is the RTX 4090 box; "Mac" is the M4 (24 GB).
+
+## 2026-12-20
+
+**Review.** I reviewed every experiment (Pre-Exp 1–6, Exp 1–103) with eight parallel reviewers, and re-checked the key findings myself. Out of 115 items: 0 sound, 15 sound with caveats, 33 overstated, 30 not supported, 37 invalid. The main failure modes:
+- ground truth smuggled in as "memory";
+- circular injection, where the readout was wired to see the answer;
+- broken or trivial baselines;
+- bugs, including a conjugate error in the complex transport fitter that zeroed Exp 3 and Exp 18;
+- selective reporting, including a paper table that matches no results file.
+
+Committed to `main`.
+
+**Week 0 infrastructure.**
+- Fixed `fit_complex_transport` (`experiments/exp3_huginn_holonomy/run_exp3.py`) and added a regression test.
+- Built `research/harness/`: leakage checks, trivial baselines, a guard against broken baselines, bootstrap statistics, and a run recorder that never overwrites. Its 10 tests replay the review's failure cases.
+- Wrote a protocol template and protocol A1. Commit `8fb407a`.
+
+**A1 pilot A** (Qwen2.5-7B, layer 16, Rivera-style LoRA reporter, seed 0).
+- Held-out concepts: Yes 100%.
+- JS-matched random: 0.9%. Displacement-matched random: 0%. Direct AUROC 1.00.
+- 10-way identification: 89.5%.
+- It looked like a pass of the impact-matched test.
+
+**A1 pilot B** (seed 1, plus controls pre-registered in protocol §9, commit `4ebdd41`).
+- Replicates pilot A.
+- But the shared component of all concept vectors *alone* gets 100% Yes. The concept with that component removed gets 15%. The same concept built from a different template gets 1%.
+- Pre-registered verdict: **shared-component detector**.
+- Identification survives (78% and 95%), but the base model already gets 61% on alt-template, so most of it is semantic leakage.
+- Conclusion: impact matching is necessary but not sufficient. Commit `1f5d569`.
+
+**A1 pilot C** (seed 2, protocol §10). Trains on concept vectors with the shared component removed, uses the shared component as a negative, and tests transfer across constructions.
+- Smoke test: without the shared component, concept vectors barely move the output (JS 0.05 vs 0.59 at the same strength). So the shared component carries most of what injection does. The calibration grid was extended.
+- Running on paulpc.
+
+**Programme E added** to the agenda: are self-reports evidence?
+
+**E1a** (Mac, Gemma-4-E2B, MLX via LM Studio's bundled runtime): **null**.
+- Self-prediction macro AUROC 0.53 [0.44, 0.62]; self − generic −0.05 [−0.14, 0.04].
+- The only signal (word association) is explained by cue-word length.
+- 58/59 first-option choices; the model shows no sign of knowing about this bias.
+- Commit `1d1517a`.
+
+**E1b** (Mac): trained self-prediction vs shuffled-label training vs an n-gram observer.
+- Two pre-data fixes from smoke tests:
+  - mix in object-level examples, because training on hypotheticals alone made the model answer "No" to everything;
+  - lr 1e-4 → 2e-5, because 1e-4 made the model degenerate ("Tiger Tiger Tiger…").
+- Running.
+
+**Conversations captured in the notes:** why earlier claims were overstated; how to study consciousness; ChatGPT's `foresight.md`; the two-model workspace idea; where to go if metacognition works; the metacognition literature.
