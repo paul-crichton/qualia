@@ -843,3 +843,28 @@ Matched 340-epoch comparison on 120-state non-solvable $S_5$ (`4,189` params, tr
   - **`E2B + Gated MatrixExp-SO(10)` (`100K`p):** **`100.00%` at `N = 8, 64, 256`** (`swap = 27.5% / 18.75%` causal control!).
 - **Part C (`Gemma-4-E2B` Zero-Shot Router → `2,540`p Exact-$SO(6)$ Co-Processor):**
   - Routed **`23/24` (`95.83%`, beating `Qwen2.5-7B`'s `91.67%`!)** seen sentences and **`7/7` (`100.00%`)** unseen English paraphrases → **`100.00%` exact accuracy across `N = 8, 64, 1,024, 8,192` sentences (~65,536 words, 1,024× OOD!)**.
+
+
+---
+
+## Wave 19 (Experiments 77–78): Real-World Narrative Character-Belief Sheaf & Hybrid Aliasing/Exception Code Memory (`Gemma-4-E2B` vs. `Qwen3-32B`)
+
+**Scripts:** `experiments/wave19_belief_sheaf_and_aliasing/wave19_data.py`, `run_wave19_e2b.py`, `run_wave19_qwen32b.py`
+**Results:** `experiments/wave19_belief_sheaf_and_aliasing/results/wave19_e2b.json` (`132.2s`), `wave19_qwen32b.json` (`437.8s`)
+
+### Experiment 77 — Non-Chronological Narrative & Character-Belief Sheaf (25% Flashbacks, False Beliefs, Plot-Hole Detection)
+| System (Exact Same 16 Stories / Length) | `N=40` World / Belief / Plot-Hole | `N=120` World / Belief / Plot-Hole | Peak VRAM (`N=120`) |
+| :--- | :---: | :---: | ---: |
+| **`Qwen3-32B` (4-bit, no-think) Alone** | 50.0% / 50.0% / 50.0% | 37.5% / 25.0% / 50.0% | `22,204 MiB` |
+| **`Gemma-4-E2B` (4-bit) Alone** | 25.0% / 56.3% / 50.0% | 31.3% / 18.8% / 50.0% | `7,087 MiB` |
+| **`Gemma-4-E2B` + Character-Belief Sheaf** | **100.0% / 100.0% / 93.8%** | **100.0% / 100.0% / 87.5%** | **`~6,600 MiB`** *(3.3× less VRAM!)* |
+
+- Live zero-shot `Gemma-4-E2B` story-event classifier (`SECRET_MOVE` / `PUBLIC_MOVE` / `TELL`): **`20/24` (`83.33%`)**.
+
+### Experiment 78 — Hybrid Reversible + Irreversible Python Code Memory (Swaps + Overwrites + List Aliasing + `try/except` Rollbacks)
+| System (`len(a) % 4`, 4-way chance = 25%) | `N = 8` | `N = 64` | `N = 256` | Swapped Control (`N = 256`) |
+| :--- | :---: | :---: | :---: | :---: |
+| **`Qwen3-32B` (4-bit) Alone** (`18.3+ GiB`) | 20.8% | 17.2% | 16.7% | — |
+| **`Gemma-4-E2B` (4-bit) Alone** (`6.4 GiB`) | 19.4% | 32.8% | 20.8% | — |
+| **`Gemma-4-E2B` + Gated Contractive GRU** | 100.0% | 46.9% | 66.7% | 29.2% |
+| **`Gemma-4-E2B` + Gated Hybrid Sheaf+Alias Memory** | **100.0%** | **100.0%** | **100.0%** | **29.2%** *(chance!)* |

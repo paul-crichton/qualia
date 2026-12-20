@@ -1,0 +1,46 @@
+{
+  "model": "unsloth/Qwen3-32B-bnb-4bit",
+  "base_vram_mib": 18322.0,
+  "exp77_belief_sheaf_qwen32b": {
+    "40": {
+      "n_scenes": 40,
+      "peak_allocated_mib": 19038.3,
+      "elapsed_sec": 57.7,
+      "qwen32b_alone": {
+        "world": 0.5,
+        "belief": 0.5,
+        "plothole": 0.5
+      },
+      "oom_stories": 0
+    },
+    "120": {
+      "n_scenes": 120,
+      "peak_allocated_mib": 22203.6,
+      "elapsed_sec": 180.9,
+      "qwen32b_alone": {
+        "world": 0.375,
+        "belief": 0.25,
+        "plothole": 0.5
+      },
+      "oom_stories": 0
+    }
+  },
+  "exp78_aliasing_code_qwen32b": {
+    "8": {
+      "acc": 0.2083,
+      "oom": 0,
+      "n_prog": 48
+    },
+    "64": {
+      "acc": 0.1719,
+      "oom": 0,
+      "n_prog": 64
+    },
+    "256": {
+      "acc": 0.1667,
+      "oom": 0,
+      "n_prog": 48
+    }
+  },
+  "elapsed_sec": 437.8
+}

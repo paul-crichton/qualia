@@ -1,0 +1,66 @@
+{
+  "model": "google/gemma-4-E2B-it",
+  "base_vram_mib": 6431.8,
+  "exp77_belief_sheaf_e2b": {
+    "40": {
+      "n_scenes": 40,
+      "n_stories": 16,
+      "peak_allocated_mib": 6592.6,
+      "elapsed_sec": 25.5,
+      "e2b_alone": {
+        "world": 0.25,
+        "belief": 0.5625,
+        "plothole": 0.5
+      },
+      "e2b_plus_belief_sheaf": {
+        "world": 1.0,
+        "belief": 1.0,
+        "plothole": 0.9375
+      }
+    },
+    "120": {
+      "n_scenes": 120,
+      "n_stories": 16,
+      "peak_allocated_mib": 7087.4,
+      "elapsed_sec": 28.2,
+      "e2b_alone": {
+        "world": 0.3125,
+        "belief": 0.1875,
+        "plothole": 0.5
+      },
+      "e2b_plus_belief_sheaf": {
+        "world": 1.0,
+        "belief": 1.0,
+        "plothole": 0.875
+      }
+    },
+    "e2b_live_event_classifier_acc": 0.8333
+  },
+  "exp78_aliasing_code_e2b": {
+    "standalone_gru_state_acc": {
+      "8": 0.9725,
+      "64": 0.505,
+      "256": 0.5
+    },
+    "e2b_alone": {
+      "8": 0.1944,
+      "64": 0.3281,
+      "256": 0.2083
+    },
+    "e2b_plus_gated_gru": {
+      "acc_8": 1.0,
+      "acc_64": 0.4688,
+      "acc_256": 0.6667,
+      "swap_64": 0.2969,
+      "swap_256": 0.2917
+    },
+    "e2b_plus_gated_hybrid_alias_memory": {
+      "acc_8": 1.0,
+      "acc_64": 1.0,
+      "acc_256": 1.0,
+      "swap_64": 0.2344,
+      "swap_256": 0.2917
+    }
+  },
+  "elapsed_sec": 132.2
+}
