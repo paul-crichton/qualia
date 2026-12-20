@@ -1,0 +1,68 @@
+{
+  "model": "google/gemma-4-E2B-it",
+  "exp97_unseen_suffix_mind_palace_reasoning": {
+    "arm_a_exp90_single_vec_L17_ref": {
+      "seen_N256": 0.95,
+      "UNSEEN_N256": 0.2
+    },
+    "arm_b_6slot_soft_prompt": {
+      "seen_N256": {
+        "acc": 0.7667,
+        "swapped_acc": 0.2
+      },
+      "UNSEEN_N256": {
+        "acc": 0.4,
+        "swapped_acc": 0.3167
+      }
+    },
+    "arm_c_zeroshot_mind_palace_card": {
+      "seen_N256": {
+        "acc": 0.35,
+        "swapped_acc_n24": 0.2083
+      },
+      "UNSEEN_N256": {
+        "acc": 0.2,
+        "swapped_acc_n24": 0.25
+      }
+    },
+    "arm_d_qlora_mind_palace_card": {
+      "seen_N256": {
+        "acc": 1.0,
+        "swapped_acc_n24": 0.1667
+      },
+      "UNSEEN_N256": {
+        "acc": 0.6,
+        "swapped_acc_n24": 0.25
+      }
+    },
+    "qlora_trainable_params": 1339392
+  },
+  "exp98_trained_qlora_pao_router_unseen_prose": {
+    "qlora_trainable_params": 1339392,
+    "zeroshot_e2b_extractor_unseen_prose": {
+      "1st_order_unseen_prose": {
+        "event_extraction_acc": 0.0,
+        "world_acc": 0.25,
+        "belief_acc": 0.4167,
+        "no_verdict_continuity_acc": 0.3333
+      },
+      "2nd_order_ToM_unseen_prose": {
+        "event_extraction_acc": 0.0,
+        "tom_2nd_order_acc": 0.0
+      }
+    },
+    "trained_qlora_pao_router_unseen_prose": {
+      "1st_order_unseen_prose": {
+        "event_extraction_acc": 0.9167,
+        "world_acc": 0.9167,
+        "belief_acc": 0.8333,
+        "no_verdict_continuity_acc": 0.4167
+      },
+      "2nd_order_ToM_unseen_prose": {
+        "event_extraction_acc": 1.0,
+        "tom_2nd_order_acc": 0.4167
+      }
+    }
+  },
+  "elapsed_sec": 4776.7
+}
