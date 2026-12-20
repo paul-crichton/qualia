@@ -1,0 +1,168 @@
+{
+  "exp73_gated_residual_injection_qwen7b": {
+    "qwen_alone": {
+      "acc_8": 0.2125,
+      "acc_64": 0.2375,
+      "acc_256": 0.2812
+    },
+    "qwen_plus_gated_gru": {
+      "injector_params": 236097,
+      "acc_8": 1.0,
+      "acc_64": 0.775,
+      "acc_256": 0.375,
+      "swapped_control_64": 0.2,
+      "swapped_control_256": 0.3281
+    },
+    "qwen_plus_gated_geometric": {
+      "injector_params": 233665,
+      "acc_8": 1.0,
+      "acc_64": 1.0,
+      "acc_256": 1.0,
+      "swapped_control_64": 0.275,
+      "swapped_control_256": 0.25
+    }
+  },
+  "exp74_se3_continuous_drone_odometry": {
+    "task": "Continuous Non-Compact SE(3) 3D Drone Odometry (Rotation + Translation, trained N<=8)",
+    "contractive_gru": {
+      "n_params": 14547,
+      "by_N": {
+        "8": {
+          "r2": 0.994937,
+          "mae_m": 0.0379
+        },
+        "32": {
+          "r2": 0.063573,
+          "mae_m": 2.34302
+        },
+        "64": {
+          "r2": -0.110846,
+          "mae_m": 4.09434
+        },
+        "256": {
+          "r2": -0.051613,
+          "mae_m": 8.12648
+        },
+        "1024": {
+          "r2": -0.020296,
+          "mae_m": 17.4827
+        }
+      }
+    },
+    "matrixexp_se3_fiber": {
+      "n_params": 36,
+      "by_N": {
+        "8": {
+          "r2": 1.0,
+          "mae_m": 0.0
+        },
+        "32": {
+          "r2": 1.0,
+          "mae_m": 0.0
+        },
+        "64": {
+          "r2": 1.0,
+          "mae_m": 0.0
+        },
+        "256": {
+          "r2": 1.0,
+          "mae_m": 0.0
+        },
+        "1024": {
+          "r2": 1.0,
+          "mae_m": 2e-05
+        }
+      }
+    }
+  },
+  "exp75_deltaproduct_polish_transfer": {
+    "horizons": [
+      8,
+      64,
+      512,
+      2048,
+      8192
+    ],
+    "polish_on": [
+      {
+        "seed": 7501,
+        "n_params": 4189,
+        "rms": 0.034152,
+        "acc_by_N": {
+          "8": 1.0,
+          "64": 1.0,
+          "512": 1.0,
+          "2048": 1.0,
+          "8192": 1.0
+        }
+      },
+      {
+        "seed": 7502,
+        "n_params": 4189,
+        "rms": 0.030996,
+        "acc_by_N": {
+          "8": 1.0,
+          "64": 1.0,
+          "512": 1.0,
+          "2048": 1.0,
+          "8192": 0.9875
+        }
+      },
+      {
+        "seed": 7503,
+        "n_params": 4189,
+        "rms": 0.007634,
+        "acc_by_N": {
+          "8": 1.0,
+          "64": 1.0,
+          "512": 1.0,
+          "2048": 1.0,
+          "8192": 1.0
+        }
+      }
+    ],
+    "polish_off": [
+      {
+        "seed": 7501,
+        "n_params": 4189,
+        "rms": 0.310067,
+        "acc_by_N": {
+          "8": 0.995,
+          "64": 0.8075,
+          "512": 0.1675,
+          "2048": 0.0125,
+          "8192": 0.0125
+        }
+      },
+      {
+        "seed": 7502,
+        "n_params": 4189,
+        "rms": 0.826791,
+        "acc_by_N": {
+          "8": 0.5225,
+          "64": 0.0125,
+          "512": 0.0075,
+          "2048": 0.0,
+          "8192": 0.0063
+        }
+      },
+      {
+        "seed": 7503,
+        "n_params": 4189,
+        "rms": 0.182225,
+        "acc_by_N": {
+          "8": 1.0,
+          "64": 1.0,
+          "512": 0.91,
+          "2048": 0.1125,
+          "8192": 0.0063
+        }
+      }
+    ],
+    "polish_on_mean_8192": 0.9958,
+    "polish_on_std_8192": 0.0072,
+    "polish_off_mean_8192": 0.0084,
+    "polish_off_std_8192": 0.0036
+  },
+  "elapsed_sec": 963.4
+}
