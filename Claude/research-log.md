@@ -167,3 +167,13 @@ Three agents (prior art, mathematics, engineering) fed into `Claude/metacognitio
 Full run launched on the 4090.
 
 **C2 result: Huginn's effort report does not track hidden depth** (Δβ −0.02 [−0.05, +0.00]), though it is content-sensitive (reasoning − control +0.18 [+0.08, +0.29]). The state at K = 4 is far from converged (cosine 0.73), but the effort answer moves no more than "Is water wet?" does. Yet another instance of "the information is inside, the report ignores it". The Mac replication isn't needed. M3 becomes "can a trained monitor read depth that the native report ignores?".
+
+### 2026-12-20 (late night): M0 launched; P1 privilege in compute
+**P1: the privilege is real but shallow.**
+- Qwen-7B's own confidence (AUROC 0.72) beats a 2B outsider and its own weights re-reading the transcript (0.68), and every question-only outsider.
+- A 27B or 32B verifier (about 3.5× the compute) beats it (0.80–0.86). Gemma-27B's confidence (0.69) is matched by itself and beaten by Qwen3-32B (0.75).
+- Self + verifier adds nothing: the self-signal is a subset of what a strong reader recomputes.
+- "Your answer" framing changes nothing.
+- The factual families were all at ceiling, so the "non-recomputable" test is still to do (needs a harder factual set).
+
+M1a (untrained impairment sense, Qwen-7B) is now running on the 4090; M0 is running on the Mac.
