@@ -88,3 +88,25 @@ Committed to `main`.
 - E2b: ignition test using A1's trained reporter as a calibrated report.
 - C2: does Huginn's spiral carry information? E.g., is the rotation phase decodable for the answer?
 - E1 at a bigger scale, if E1c shows any self-advantage.
+
+### 2026-12-20 (evening): Mac queue, E1c–E1f
+
+**E1c: no self-advantage** (formally inconclusive). D = −0.065 [−0.20, +0.06].
+- gpt-oss-20b, given Gemma's past answers, predicts Gemma (0.70) better than Gemma predicts itself (0.62), and better than fine-tuned self-prediction from E1b (0.64).
+- "These are your answers" framing doesn't help.
+
+**E1d: the first positive result in Programme E.**
+- Explicit "which answer is yours?" is near chance (G 0.61, mostly a short-answer heuristic; O 0.45).
+- But graded claims track the reporter's *own* likelihood margin, beyond the other model's margin. Partial ρ is 0.26 (G) and 0.28 (O).
+- The effect survives exploratory length controls (0.19 and 0.29).
+- In plain terms, information that is implicitly perfect leaks weakly into the explicit report.
+- Deflationary worry: maybe the model just picks the answer it likes. That's E1f.
+
+**E1e** (running): the crossed design applied to *errors* (arithmetic, letter counting, reversal), plus own token confidence as privileged information and a zero-shot "will you get this right?" self-report. This is where privileged access is most plausible.
+
+**E1f** (queued after E1e by `mac_chain.sh`): E1d's pairs with "which is better?" and "which is typical?" controls. Does "mine" carry own-likelihood information beyond preference?
+
+**My take so far:**
+- Across E1a–E1c, verbal self-prediction of surface properties has no privileged component at these scales.
+- E1d hints at a weak channel from a model's own likelihoods to its self-attributions. Whether that's "self" or just "taste" is the next thing to settle.
+- If E1f says self-specific, and E1e shows that self-reports track confidence beyond outsiders, then Programme E has its first real phenomenon to scale up, on paulpc with Qwen-7B and 32B.
