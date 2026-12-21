@@ -47,7 +47,7 @@ Training can teach the verbal check to *reproduce* the confidence on new task fa
   4. A trained report must be tested with the text fixed (M1f's design), or it may just be reading text.
 
 ## What I'd do next
-1. **Extend M1i (replicated in M1i-r):** a position-matched sham (sub-damage noise on the question positions), a second held-out damage mechanism (attention-head ablation), Then re-test item-level grading under contrastive training, add a forced-choice "is your thinking impaired?" readout, and replicate on Gemma.
+1. **Extend M1i (replicated in M1i-r):** a position-matched sham (sub-damage noise on the question positions), a second held-out damage mechanism (attention-head ablation); then re-test item-level grading under contrastive training, add a forced-choice "is your thinking impaired?" readout, and replicate on Gemma.
 2. **Fair re-test of M0's gauge:** a no-wire baseline that doesn't collapse (M1e's recipe ported to MLX), against D1.
 3. **Combine D1 (wire) with M1f's fixed-text test:** does a wired report track item-level disruption when the text is fixed? That's the gauge vs native-access contrast in its cleanest form.
 4. **P1 on idiosyncratic knowledge:** Qwen's code-point result suggests privilege tracks how idiosyncratic a model's knowledge is. Fine-tune a model on private facts, then test outsiders.
