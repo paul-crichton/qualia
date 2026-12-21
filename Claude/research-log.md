@@ -182,3 +182,9 @@ M1a (untrained impairment sense, Qwen-7B) is now running on the 4090; M0 is runn
 - Its confidence tracks the damage (slope +0.75; within-level AUROC 0.65–0.73); its self-report doesn't (AUROC about 0.5).
 - The formal "says impaired" pass is an artefact. Noise collapses *every* yes/no answer towards indifference, even "is this question in English?", and the FEEL answer never actually says "Yes, impaired" for most items.
 - The lesson for M1: two-sided controls and report-pass-only noise.
+
+**C3: Huginn's depth.**
+- Depth is "decodable" (ρ 0.70 at the prompt state, 0.56 at the report position), but only while the latent is still converging: K4 vs K8 is perfect, K16 vs K32 is at chance.
+- Parity is null, because one-step differences share no direction across prompts.
+- The pre-registered content covariate leaked the label (logged as a deviation).
+- Huginn has no clock, only convergence, so C2's null had little to "know".

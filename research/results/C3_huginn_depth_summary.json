@@ -1,0 +1,66 @@
+{
+  "depth_prompt_state": {
+    "mean": 0.695,
+    "ci": [
+      0.5898749999999999,
+      0.795
+    ],
+    "null95": 0.19024999999999992
+  },
+  "depth_report_position": {
+    "mean": 0.5549999999999999,
+    "ci": [
+      0.40499999999999997,
+      0.695
+    ],
+    "null95": 0.16499999999999998
+  },
+  "depth_report_position_with_content_covariate": {
+    "mean": 0.9949999999999999,
+    "ci": [
+      0.985,
+      1.0
+    ]
+  },
+  "content_cos_to_K64_by_depth": {
+    "4": 0.7303632631897926,
+    "8": 0.9409128785133362,
+    "16": 0.9957389980554581,
+    "32": 0.9994613945484161
+  },
+  "depth_report_by_group": {
+    "reasoning": {
+      "mean": 0.66,
+      "ci": [
+        0.48,
+        0.82
+      ]
+    },
+    "control": {
+      "mean": 0.45,
+      "ci": [
+        0.22000000000000003,
+        0.6599999999999999
+      ]
+    }
+  },
+  "parity_accuracy": {
+    "mean": 0.5,
+    "ci": [
+      0.5,
+      0.5
+    ]
+  },
+  "parity_by_j": {
+    "4": 0.5,
+    "8": 0.5,
+    "16": 0.5,
+    "32": 0.5
+  },
+  "verdicts": {
+    "depth_decodable_prompt_state": true,
+    "depth_decodable_report_position": true,
+    "parity_decodable": false
+  },
+  "finished": "2026-12-20T22:30:39"
+}
