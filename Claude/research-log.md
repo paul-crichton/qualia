@@ -208,3 +208,8 @@ M1a (untrained impairment sense, Qwen-7B) is now running on the 4090; M0 is runn
 - Where the verifier knows the fact (time zones), it simply checks and wins (0.89).
 - Gemma-27B shows no such privilege: its knowledge is predictable from the question (question-only 0.91 > self 0.86).
 - So privilege tracks how idiosyncratic a model's knowledge is.
+
+**P1c (confirmatory, fresh code points): half-replicates.**
+- Q7's confidence (0.84) beats all outsiders up to 27B and its own re-reading, but Qwen3-32B matches it (rare characters) or beats it (common).
+- C1 (unbeaten) fails; C1-weak (none breaks) passes; complementarity fails.
+- Settled across P1/P1b/P1c: privilege over peers and over self-re-reading, but none against a knowledgeable larger verifier.
