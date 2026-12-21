@@ -286,3 +286,8 @@ M1a (untrained impairment sense, Qwen-7B) is now running on the 4090; M0 is runn
 - M1i's I1–I3 replicate a third time (I1 0.43).
 - The alarm is mostly perturbation-of-question/answer-processing, only partly consequence-weighted.
 - Next: patched shams as training negatives.
+
+**M1l: patched shams as training negatives. Primary L1 passes.**
+- Held-out PatchLate / N-late 0.423 [0.405, 0.440] (M1j: 0.597); held-out damage alarm intact (−0.86); PatchMid suppressed (0.015).
+- Secondary I1 slips to 0.511 (fails narrowly).
+- Partial consequence-sensitivity that transfers to a new site; leakage 42%.
