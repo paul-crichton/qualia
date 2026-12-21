@@ -274,3 +274,8 @@ M1a (untrained impairment sense, Qwen-7B) is now running on the 4090; M0 is runn
 - The first self-report in the programme to discriminate damage from harmless perturbation on held-out mechanisms with the text fixed.
 - Caveats: narrow margin, condition-level only, a possible positional confound.
 - Replicate next.
+
+**M1i-r: replication of M1i. Replicates.**
+- Seeds 3–5 with fresh noise: ShamLate / N-late 0.358 [0.336, 0.380]; held-out damage −1.04 (untrained +0.05); trained sham −0.08.
+- The first replicated self-monitoring positive (fixed text, held-out families, layers and sham site).
+- Open: item-level grading, the positional confound, other damage types, a felt-impairment readout.
