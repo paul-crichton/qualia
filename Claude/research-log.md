@@ -188,3 +188,9 @@ M1a (untrained impairment sense, Qwen-7B) is now running on the 4090; M0 is runn
 - Parity is null, because one-step differences share no direction across prompts.
 - The pre-registered content covariate leaked the label (logged as a deviation).
 - Huginn has no clock, only convergence, so C2's null had little to "know".
+
+**M1b: forced-choice impairment report (Qwen-7B).**
+- It never says "impaired" at either noise site.
+- With late-layer noise it fails 91% of items while still saying "clear" by 3.5 nats, shrinking only in step with the French/English control.
+- Self-prediction is at chance (AUROC about 0.5); confidence is not (up to 0.77).
+- The zero-shot baseline for M1 is clean: nothing there to start from.
