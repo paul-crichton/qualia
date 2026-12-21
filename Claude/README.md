@@ -18,5 +18,9 @@ This folder holds the reasoning, opinions and conversation-level conclusions tha
 | [out-of-the-box-ideas.md](out-of-the-box-ideas.md) | Brainstorm: blindsight, confabulation, thought insertion, PCI for LLMs, wagering, Huginn parity, dreaming |
 | [things-to-build.md](things-to-build.md) | Builds unlocked by today's results: local self-aware router, self-knowledge benchmark, model "MRI", metacognition adapter, Huginn halting |
 | [wild-consciousness-probes.md](wild-consciousness-probes.md) | Left-field probes of experience: Huginn subjective time, inverted spectrum surgery, a new sense, attentional blink, raised-in-the-dark model |
+| [metacognition-adapter-plan.md](metacognition-adapter-plan.md) | **Plan for building the metacognition adapter:** gauge vs native access, stages M0–M4, the "do you feel impaired?" test, privilege in compute |
+| [adapter-prior-art.md](adapter-prior-art.md) | Literature review: what has worked (probe distillation, interventional training) and failed (collapse, shortcuts) |
+| [adapter-mathematics.md](adapter-mathematics.md) | Formal definitions (PAI, access fraction, Faithfulness Index), shortcut-proof objectives, Huginn monitor modes, theories of consciousness |
+| [adapter-designs.md](adapter-designs.md) | Six concrete architectures with controls, for our code and hardware |
 
 Rules I hold myself to are the same as `research/README.md`: protocol first, harness checks, report everything, red-team before logging, plain description first.

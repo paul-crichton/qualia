@@ -145,3 +145,10 @@ Committed to `main`.
 - That consistent gap is the result. The constructive next step is to try to *build* the missing wire (things-to-build #4), not to keep looking for it.
 
 **Mac:** Huginn weights copied and checksum-verified (`~/qualia_models/huginn-0125`), and PyTorch/MPS is ready for a C2 replication if wanted.
+
+### 2026-12-20 (night): metacognition adapter plan
+Three agents (prior art, mathematics, engineering) fed into `Claude/metacognition-adapter-plan.md`.
+- **Key literature finding:** Tang et al. 2026. Reporters trained on natural signals fall to chance when the signal is overwritten; interventional training fixes much of it. Nobody has applied this to confidence.
+- **Key reframing:** in a deterministic model, privilege is computational (cheap for self, expensive for outsiders). That makes it measurable as "privilege in compute".
+- **Plan:** M0 (gauge vs no wire, crossed labels, held-out families; protocol drafted), then M1 (the "do you feel impaired?" test: train on internal noise with re-measured accuracy, test on unseen mechanisms), then M2 (4090 scale-up), M3 (Huginn modal monitor, after C2), M4 (two hemispheres and ignition).
+- **Rule:** keep "gauge" and "native access" results strictly apart.
