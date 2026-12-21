@@ -1,6 +1,6 @@
 # Protocol M0: Can a confidence "wire" make Gemma's self-report carry its internal signal, on unseen task families?
 
-**Status:** DRAFT 2026-12-20. It will be locked (amendments table from then on) before any held-out data is scored. Smoke-test fixes made before the lock are listed in §8.
+**Status:** LOCKED 2026-12-20, after a smoke test (12 items per family, 60 training steps, not analysed) and before any full-run data. Pre-lock implementation details are in §8; changes after this point go in the amendments table.
 
 **Hardware:** Mac M4, MLX. **Models:**
 - G = Gemma-4-E2B-it 4-bit, the trained reporter;
@@ -77,3 +77,8 @@ In E1e and E1e-r, Gemma's own answer confidence predicted its errors (AUROC abou
 ## 8. Pre-lock changes
 | Date | Change | Reason |
 |---|---|---|
+| 2026-12-20 | **Balancing** by class weights within family (w = 0.5 / class rate, capped at 5) instead of oversampling; 1 epoch; object-level items = 30% of report items, target = G's own dry-run answer. | Keeps each run to about 2,200 steps (about 15–20 min). |
+| 2026-12-20 | **Wire details.** Placeholder " ◆" (single token) in `Signal: ◆`; it is present in the prompts of *all* trained arms, so D3 differs from D1 only by the learned addition. SoftSignal: 7 → 64 (GELU) → 1536, last layer zero-initialised, added to the placeholder's input embedding (before Gemma's √d scaling); Adam 1e-3. LoRA rank 8, scale 20, 16 layers, Adam 2e-5. Signal standardised with train-split statistics. | Implementation |
+| 2026-12-20 | **Noise procedure.** Gaussian noise σ·rms(h)·N(0, 1) added to the outputs of decoder layers 8–12 on every forward pass. Calibration grid c ∈ {0.0005, 0.001, 0.002, 0.005, 0.01, 0.02, 0.05, 0.1} on 105 train-family items (15 per family): the smallest c whose accuracy drop is ≥ 0.15 is the scale; test levels are 0.5c, c and 2c, on a fixed subset of 34 items per held-out family. Each item's noise is seeded. | Smoke test: the earlier grid's smallest value (0.02) already took accuracy from 0.57 to 0.04, so the grid was extended downwards. |
+| 2026-12-20 | **Reference arm "base":** untrained zero-shot self-report (E1e's prompt). **Outsider features:** O's mean log-prob, O's correctness, G's answer length in tokens, question length in characters. **Statistics:** per-seed metrics averaged over seeds; 2,000 item bootstraps within family; ΔAUC and α from 5-fold cross-fitted within-family logistic regressions. **Causal slope:** Σ Δr·Δy / Σ Δy² over items × noise levels × seeds, where Δr is the change in report log-odds and Δy the change in correctness relative to the clean run. | Implementation |
+
