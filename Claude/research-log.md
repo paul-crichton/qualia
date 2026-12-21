@@ -291,3 +291,10 @@ M1a (untrained impairment sense, Qwen-7B) is now running on the 4090; M0 is runn
 - Held-out PatchLate / N-late 0.423 [0.405, 0.440] (M1j: 0.597); held-out damage alarm intact (−0.86); PatchMid suppressed (0.015).
 - Secondary I1 slips to 0.511 (fails narrowly).
 - Partial consequence-sensitivity that transfers to a new site; leakage 42%.
+
+**M1m: held-out damage mechanism (late-site damping, λ 0.7). Primary M1 fails.**
+- Trained Δz −0.46 under damping (Δs −4.4) vs untrained −5.06; training suppressed the generic reaction.
+- The alarm is additive-noise-specific.
+- L1 replicates narrowly (0.482); I1 fails again (0.526).
+- Item-level ρ(Δz, Δs) +0.44 under damping (exploratory; near a collapse cliff).
+- Next: multi-mechanism training with held-out mechanisms.
