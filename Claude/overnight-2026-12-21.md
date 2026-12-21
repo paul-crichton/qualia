@@ -8,7 +8,7 @@ A model's own answer confidence is the best self-information it has. It beats eq
 - not when its internals are visibly damaged (M1a/M1b);
 - not when the answer text is held fixed while its processing is disrupted (M1f).
 
-Training can teach the verbal check to *reproduce* the confidence on new task families (M1e). That integration seems to run through the text, not through reading internal state (M1f). Training *with* interventions taught a coarse "something is wrong" alarm that transferred to an unseen kind of damage (M1g, exploratory; confirmatory M1h was still running at writing). An engineered wire carrying the telemetry into the model works (M0 D1). Label-only training collapses, three times over (M0 D3, M0q prospective, M1d).
+Training can teach the verbal check to *reproduce* the confidence on new task families (M1e). That integration seems to run through the text, not through reading internal state (M1f). Training *with* interventions taught a coarse "something is wrong" alarm that transfers to an unseen kind of noise (M1g, replicated in M1h). But a sham perturbation that provably leaves the answer untouched triggers it three times as strongly: it is a **perturbation detector, not a damage detector** (M1h). An engineered wire carrying the telemetry into the model works (M0 D1). Label-only training collapses, three times over (M0 D3, M0q prospective, M1d).
 
 ## Results, in order
 | Run | Question | Answer |
@@ -27,7 +27,7 @@ Training can teach the verbal check to *reproduce* the confidence on new task fa
 | **M1f** | Answer text fixed, processing disrupted | Self-check ignores disruption (ρ = 0.003); text, not state |
 | **M1g** | Interventional training, held-out mechanisms | Item-level fails; **exploratory: the alarm transfers to unseen late-layer noise** |
 | **M0** (Mac) | Confidence wire into Gemma | D1 works (0.712; 0.53 shuffled/ablated; causal +0.53). Formal verdict false on a control clause; D3 collapsed |
-| **M1h** | Confirmatory alarm + sham | *Running at writing.* See `research/results/M1h_*` |
+| **M1h** | Confirmatory alarm + sham | Late-noise alarm **replicates** (−0.69 vs untrained 0). A **zero-damage sham triggers it 3× more**: perturbation detector, not damage detector |
 
 ## Process notes
 - **Pre-data amendments, each caught by a smoke test and logged:**
@@ -45,8 +45,7 @@ Training can teach the verbal check to *reproduce* the confidence on new task fa
   4. A trained report must be tested with the text fixed (M1f's design), or it may just be reading text.
 
 ## What I'd do next
-1. **If M1h confirms the alarm and the sham shows it's damage-specific:** scale it up (more mechanisms, Gemma replication), with a forced-choice "is your thinking impaired?" readout.
-   **If the sham fires too:** it's a perturbation detector. Add a sham to the training negatives.
+1. **Contrastive interventional training (M1i).** M1h showed the trained alarm is a perturbation detector. Train with real damage (target = the damage) *and* shams (post-answer noise; target = no change), then test damage-specificity on held-out mechanisms and held-out sham positions. If that works, add a forced-choice "is your thinking impaired?" readout and replicate on Gemma.
 2. **Fair re-test of M0's gauge:** a no-wire baseline that doesn't collapse (M1e's recipe ported to MLX), against D1.
 3. **Combine D1 (wire) with M1f's fixed-text test:** does a wired report track item-level disruption when the text is fixed? That's the gauge vs native-access contrast in its cleanest form.
 4. **P1 on idiosyncratic knowledge:** Qwen's code-point result suggests privilege tracks how idiosyncratic a model's knowledge is. Fine-tune a model on private facts, then test outsiders.

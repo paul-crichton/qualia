@@ -261,3 +261,9 @@ M1a (untrained impairment sense, Qwen-7B) is now running on the 4090; M0 is runn
 - Label-only LoRA (D3-self/other) collapsed to always-Yes; telemetry-as-text (D5a) hurts (−0.06 vs base).
 - The formal gauge verdict is **false** on one clause (shuf − D3-self > 0.03), because D3-self collapsed below chance.
 - Net: the verbal channel can carry internal state if it is wired in, but it doesn't read that state natively (see M1f/M1g).
+
+**M1h (confirmatory): the alarm is a perturbation detector.**
+- H1 replicates: the trained report drops −0.69 under held-out late noise, where untrained gives −0.04.
+- H3 fails: a post-answer sham with exactly zero answer damage moves the trained report 3× more (−2.04).
+- H2 fails, because untrained already drops more under early noise.
+- Next: contrastive interventional training (shams as negatives).
