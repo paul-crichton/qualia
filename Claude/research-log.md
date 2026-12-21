@@ -152,3 +152,16 @@ Three agents (prior art, mathematics, engineering) fed into `Claude/metacognitio
 - **Key reframing:** in a deterministic model, privilege is computational (cheap for self, expensive for outsiders). That makes it measurable as "privilege in compute".
 - **Plan:** M0 (gauge vs no wire, crossed labels, held-out families; protocol drafted), then M1 (the "do you feel impaired?" test: train on internal noise with re-measured accuracy, test on unseen mechanisms), then M2 (4090 scale-up), M3 (Huginn modal monitor, after C2), M4 (two hemispheres and ignition).
 - **Rule:** keep "gauge" and "native access" results strictly apart.
+
+### 2026-12-20 (night): A1 confirmations and C2 launch
+**A1 §11:** all pre-registered rules replicate.
+- Pilot B's shortcut replicates: mean_only 100% in both seeds; minus_mean 15% and 8%.
+- Pilot C's pattern replicates pooled: alt_template 55% [49, 61]; neutral_diff 17% [13, 21]; ID gain +0.30.
+- But **detection is seed-fragile**: alt_template is 79%, 3% and 80% across seeds 20–22, and seed 22 says "yes" to formality 77% of the time.
+- Identification (naming the concept) generalises in every seed. Detection ("something is there") doesn't reliably.
+
+**C2 amendment 1 (smoke only):**
+- depths changed to {4, 8, 16, 32}, because the prompt state is already 0.9999 converged by K = 24;
+- the cache check now compares Yes/No log-odds, since the argmax was "\n\n" in both paths.
+
+Full run launched on the 4090.

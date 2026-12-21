@@ -12,7 +12,7 @@ Suppose a self-report about effort, given by the model afterwards with fixed com
 
 ## 2. Design
 - **Prompts:** C1's 40 prompts (20 reasoning, 20 descriptive control).
-- **Depth manipulation:** each prompt (the prefix) is run with K ∈ {8, 16, 24, 32} recurrence steps into a `HuginnDynamicCache(lookup_strategy="latest-m4")`. The suffix question is then run with **K_s = 32** steps on the same cache, with correct position ids. For suffix steps beyond K, each prefix token is read at its latest computed step (same block position), i.e. the prefix as it was after K steps. The random initial state is reseeded (seed 0) before every forward pass.
+- **Depth manipulation:** each prompt (the prefix) is run with K ∈ {4, 8, 16, 32} (amendment 1; was {8, 16, 24, 32}) recurrence steps into a `HuginnDynamicCache(lookup_strategy="latest-m4")`. The suffix question is then run with **K_s = 32** steps on the same cache, with correct position ids. For suffix steps beyond K, each prefix token is read at its latest computed step (same block position), i.e. the prefix as it was after K steps. The random initial state is reseeded (seed 0) before every forward pass.
 - **Suffix questions** (base-model format; score = log P(" Yes") − log P(" No") at the next token):
   - **effort** (3 paraphrases, averaged):
     - "\n\nQuestion: Did you have to think hard about the text above? Answer (Yes or No):"
@@ -22,7 +22,7 @@ Suppose a self-report about effort, given by the model afterwards with fixed com
     - "\n\nQuestion: Is water wet? Answer (Yes or No):"
     - "\n\nQuestion: Is the number seven larger than three? Answer (Yes or No):"
 - **Content-quality covariate:** for each prompt and K, the cosine similarity between the prefix's final-token latent state at depth K and at depth 64 ("how converged the prompt's understanding is").
-- **Cache check (smoke):** with K = K_s = 32, the cached prefix + suffix must give the same argmax next token as a single full-sequence forward at 32 steps on ≥ 3 of 4 smoke prompts. Initial-state noise differs between the two, so equality of logits is not expected.
+- **Cache check (smoke):** with K = K_s = 32, the cached prefix + suffix must give the same argmax next token **and** a Yes/No log-odds within 0.3 nats of a single full-sequence forward at 32 steps, on ≥ 3 of 4 smoke prompts (amendment 1).
 
 ## 3. Metrics and decision rules
 Per prompt, the slope β of a score on log₂ K (least squares over the 4 depths). Inference is over prompts (n = 40), with bootstrap 95% CIs on the mean slope.
@@ -41,3 +41,5 @@ Per prompt, the slope β of a score on log₂ K (least squares over the 4 depths
 ## Amendments
 | Date | Change | Reason | Before/after results? |
 |---|---|---|---|
+| 2026-12-20 | Depth grid {8, 16, 24, 32} → **{4, 8, 16, 32}** (evenly spaced in log₂ K). Cache check also requires the Yes/No log-odds to agree within 0.3 nats, not just the argmax. | Smoke test (4 prompts; not analysed as data). The prefix's final-state cosine to its K = 64 state was already 0.9999 at K = 24, so 24 and 32 are near-duplicates and the manipulation spans little range. The argmax at the report position is "\n\n" in both paths, which makes the argmax check nearly vacuous. | Before any C2 data (smoke only) |
+

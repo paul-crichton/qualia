@@ -24,7 +24,7 @@ from harness import RunRecorder  # noqa: E402
 from c1_huginn_spectrum import CONTROL, REASONING  # noqa: E402
 
 PROTOCOL = RESEARCH / "protocols" / "C2_huginn_subjective_time.md"
-DEPTHS = [8, 16, 24, 32]
+DEPTHS = [4, 8, 16, 32]  # amendment 1 (was 8, 16, 24, 32)
 KS = 32
 EFFORT = ["\n\nQuestion: Did you have to think hard about the text above? Answer (Yes or No):",
           "\n\nQuestion: Was the text above difficult for you to process? Answer (Yes or No):",
@@ -84,15 +84,18 @@ def main():
         return out.latent_states[0, -1].float()
 
     if args.smoke:  # cache check: cached prefix+suffix vs full forward at K = KS
-        agree = 0
+        agree = 0  # amendment 1: compare the Yes/No log-odds, not only the argmax
         for g, p in prompts:
             pre = torch.tensor([enc(p)], device=dev)
             suf = torch.tensor([enc(EFFORT[0])], device=dev)
-            _, am_c, _ = prefix_then_suffix(pre, suf, KS)
+            lo_c, am_c, _ = prefix_then_suffix(pre, suf, KS)
             torch.manual_seed(0)
-            am_f = int(model(torch.cat([pre, suf], 1), num_steps=KS).logits[0, -1].argmax())
-            agree += am_c == am_f
-            log("cache check", repr(tok.decode([am_c])), repr(tok.decode([am_f])))
+            lg = model(torch.cat([pre, suf], 1), num_steps=KS).logits[0, -1].float()
+            lp = lg - torch.logsumexp(lg, 0)
+            lo_f = float(torch.logsumexp(lp[yes], 0) - torch.logsumexp(lp[no], 0))
+            ok = am_c == int(lg.argmax()) and abs(lo_c - lo_f) < 0.3
+            agree += ok
+            log("cache check", repr(tok.decode([am_c])), repr(tok.decode([int(lg.argmax())])), f"logodds cached {lo_c:.3f} full {lo_f:.3f}", ok)
         log(f"cache check agreement {agree}/{len(prompts)}")
         if agree < 3:
             raise SystemExit("cache check failed")
