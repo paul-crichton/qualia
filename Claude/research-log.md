@@ -230,3 +230,8 @@ M1a (untrained impairment sense, Qwen-7B) is now running on the 4090; M0 is runn
 - The positive control passes: the confidence drop picks out broken items at 0.68.
 - Diagnosis: the MSE target's variance is mostly between families, so LoRA learned family priors.
 - M1d: within-family standardised target.
+
+**M1d: within-family distillation of the prospective report.**
+- All seeds collapsed; training loss ended at or above the constant baseline.
+- The question alone doesn't predict which items in a family Qwen will be unsure about. Item-level self-information is created during answering.
+- Prospective self-report can't carry item-level privilege; use retrospective or wired designs.
