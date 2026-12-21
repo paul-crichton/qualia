@@ -177,3 +177,8 @@ Full run launched on the 4090.
 - The factual families were all at ceiling, so the "non-recomputable" test is still to do (needs a harder factual set).
 
 M1a (untrained impairment sense, Qwen-7B) is now running on the 4090; M0 is running on the Mac.
+
+**M1a: untrained Qwen-7B under internal noise.**
+- Its confidence tracks the damage (slope +0.75; within-level AUROC 0.65–0.73); its self-report doesn't (AUROC about 0.5).
+- The formal "says impaired" pass is an artefact. Noise collapses *every* yes/no answer towards indifference, even "is this question in English?", and the FEEL answer never actually says "Yes, impaired" for most items.
+- The lesson for M1: two-sided controls and report-pass-only noise.
