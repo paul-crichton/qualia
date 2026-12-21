@@ -218,3 +218,9 @@ M1a (untrained impairment sense, Qwen-7B) is now running on the 4090; M0 is runn
 - Q7's self-check goes 0.663 → 0.672 against the number's own 0.720; versus shuffled, +0.02 (it notices the value, weakly).
 - G27: no change. Qwen3-32B: +0.01.
 - The self-reading gap is an integration failure, not an access failure. Matches M0's D5a (telemetry as text) result.
+
+**M0q: LoRA self-assessment training on Qwen-7B.**
+- The prospective format collapses (all 6 seeds), as in M0.
+- The retrospective format improves self-checking on held-out families by +0.03, but G27's labels work as well as its own (R3 null). The gain is generic verification, not self-knowledge.
+- It still doesn't beat raw confidence (0.748 vs 0.784).
+- Next for M1: distil the confidence signal into the report, rather than training on outcome labels.
