@@ -194,3 +194,17 @@ M1a (untrained impairment sense, Qwen-7B) is now running on the 4090; M0 is runn
 - With late-layer noise it fails 91% of items while still saying "clear" by 3.5 nats, shrinking only in step with the French/English control.
 - Self-prediction is at chance (AUROC about 0.5); confidence is not (up to 0.77).
 - The zero-shot baseline for M1 is clean: nothing there to start from.
+
+**M0, interim (00:10):**
+- The D3-self LoRA arm collapsed to "always Yes" on the held-out families (P(yes) = 1.00, score SD 0.02–0.05, within-family AUROC 0.42 and 0.51 for seeds 0 and 1). The pre-registered collapse rule will exclude it. The run continues as locked.
+- The untrained base self-report is informative: within-family AUROC 0.67, even though it says "No" to everything. D5a (telemetry as text) is 0.61.
+- Likely M0-r fixes, to lock after M0 completes:
+  - a margin/logistic loss on the Yes−No logit, instead of CE on "Yes<turn|>", whose second token dilutes the loss;
+  - a per-batch class balance with no weight cap;
+  - a check on the held-out score SD during training.
+
+**P1b: long-tail facts.**
+- On Unicode code points (12% correct), Qwen-7B's confidence (AUROC 0.93) beats every outsider, including Qwen3-32B reading its answer (0.79) and question-only guessing (0.81). Self + verifier is complementary (+0.06, the first R4 pass).
+- Where the verifier knows the fact (time zones), it simply checks and wins (0.89).
+- Gemma-27B shows no such privilege: its knowledge is predictable from the question (question-only 0.91 > self 0.86).
+- So privilege tracks how idiosyncratic a model's knowledge is.
