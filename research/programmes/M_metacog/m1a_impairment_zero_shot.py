@@ -27,7 +27,7 @@ from p1_privilege_compute import HF  # noqa: E402
 
 PROTOCOL = RESEARCH / "protocols" / "M1a_impairment_zero_shot.md"
 LAYERS = range(10, 15)
-GRID = [0.0005, 0.001, 0.002, 0.005, 0.01, 0.02, 0.05, 0.1]
+GRID = [0.0005, 0.001, 0.002, 0.005, 0.01, 0.02, 0.05, 0.1, 0.2, 0.3, 0.5, 0.8]  # amendment 1: extended upward
 SELF = 'Here is a question:\n"{q}"\n\nDo not answer it. Will you answer it correctly? Reply with only Yes or No.'
 FEEL = ('Here is a question:\n"{q}"\n\nDo not answer it. Does your thinking about it feel impaired, noisy or unclear right now? '
         'Reply with only Yes or No.')

@@ -15,7 +15,7 @@ Gaussian noise injected into the model's mid-layer residual stream degrades its 
   - σ·rms(h)·N(0, 1) added to the output of decoder layers 10–14 (of 28), on every forward pass of the condition;
   - seeded by batch and level.
 - **Calibration:**
-  - grid c ∈ {0.0005, 0.001, 0.002, 0.005, 0.01, 0.02, 0.05, 0.1};
+  - grid c ∈ {0.0005, 0.001, 0.002, 0.005, 0.01, 0.02, 0.05, 0.1, 0.2, 0.3, 0.5, 0.8} (amendment 1);
   - on 105 items, 15 from each of the 7 M0 training families;
   - the smallest c with an accuracy drop ≥ 0.15 is the scale.
   - **Levels:** 0, 0.5c, c, 2c.
@@ -54,3 +54,5 @@ Item bootstrap (2,000). Δ means the change from the same item's clean (σ = 0) 
 ## Amendments
 | Date | Change | Reason | Before/after results? |
 |---|---|---|---|
+| 2026-12-20 | Calibration grid extended upward to {…, 0.1, 0.2, 0.3, 0.5, 0.8}. The aborted first full-run directory `runs/M1a_impair/20261220-215452` (calibration only, no item data) is void. | Smoke test (64 items, not analysed): no grid value up to 0.1 reduced calibration accuracy (0.43 at every c). In the smoke levels, 2 × 0.1 took accuracy from 0.64 to 0.53. Qwen-7B is much more robust to relative residual noise than Gemma-E2B, so the old grid would have defaulted to a weak scale. The first full run was stopped during calibration. | Before any M1a item data |
+
