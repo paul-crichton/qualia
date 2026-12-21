@@ -224,3 +224,9 @@ M1a (untrained impairment sense, Qwen-7B) is now running on the 4090; M0 is runn
 - The retrospective format improves self-checking on held-out families by +0.03, but G27's labels work as well as its own (R3 null). The gain is generic verification, not self-knowledge.
 - It still doesn't beat raw confidence (0.748 vs 0.784).
 - Next for M1: distil the confidence signal into the report, rather than training on outcome labels.
+
+**M1c: distil confidence into the prospective report.**
+- Fails clean (0.61 vs untrained 0.66) and under noise (damage AUROC 0.53).
+- The positive control passes: the confidence drop picks out broken items at 0.68.
+- Diagnosis: the MSE target's variance is mostly between families, so LoRA learned family priors.
+- M1d: within-family standardised target.

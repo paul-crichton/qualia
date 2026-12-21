@@ -1,0 +1,122 @@
+{
+  "results": {
+    "clean AUROC untrained": {
+      "est": 0.6585806174620117,
+      "ci": [
+        0.6122476826374667,
+        0.702626298739995
+      ]
+    },
+    "clean AUROC distilled": {
+      "est": 0.6059725053218815,
+      "ci": [
+        0.5596262280804988,
+        0.653617684220293
+      ]
+    },
+    "clean AUROC conf": {
+      "est": 0.7835724544734066,
+      "ci": [
+        0.7412355992707763,
+        0.8228997653353937
+      ]
+    },
+    "D1 distilled - untrained (clean)": {
+      "est": -0.05260811214013017,
+      "ci": [
+        -0.10571617958656557,
+        0.0052030531229091785
+      ]
+    },
+    "D2 damage AUROC untrained": {
+      "est": 0.5243169956729419,
+      "ci": [
+        0.4754232819659705,
+        0.570171096926454
+      ]
+    },
+    "D2 damage AUROC distilled": {
+      "est": 0.5310827897575173,
+      "ci": [
+        0.48495357067431244,
+        0.578978424157364
+      ]
+    },
+    "D2 damage AUROC conf (positive control)": {
+      "est": 0.6756032827577506,
+      "ci": [
+        0.628156838515009,
+        0.7197231084730702
+      ]
+    },
+    "D2 distilled - untrained": {
+      "est": 0.006765794084575449,
+      "ci": [
+        -0.02544964060480672,
+        0.039931139550036
+      ]
+    }
+  },
+  "verdicts": {
+    "D1_clean_distillation_transfers": false,
+    "D2_distilled_senses_damage": false,
+    "D2_vs_untrained": false,
+    "positive_control": true
+  },
+  "collapsed": {
+    "0": false,
+    "1": false,
+    "2": false
+  },
+  "train": {
+    "0": {
+      "loss_first20": 5.998449562489986,
+      "loss_last20": 2.070564804971218,
+      "test_sd_z0": 0.6784331798553467
+    },
+    "1": {
+      "loss_first20": 5.973413190245628,
+      "loss_last20": 2.617428022623062,
+      "test_sd_z0": 0.6040415167808533
+    },
+    "2": {
+      "loss_first20": 6.287803879380226,
+      "loss_last20": 1.7015108615159988,
+      "test_sd_z0": 0.5035436749458313
+    }
+  },
+  "corr_z0_conf_by_family": {
+    "sort": 0.05931503293280942,
+    "weekday": 0.4680965628651914,
+    "shift": 0.16378205905963594,
+    "modsq": -0.08873253794619419,
+    "wordlen": 0.0186394309965198
+  },
+  "by_level": {
+    "0.0": {
+      "acc": 0.5516666666666666,
+      "mean_z_untrained": 3.321668863296509,
+      "mean_z_distilled": -0.01972907967865467,
+      "within_level_AUROC_untrained": 0.6585806174620117,
+      "within_level_AUROC_distilled": 0.6059725053218815
+    },
+    "0.5": {
+      "acc": 0.47,
+      "mean_z_untrained": 0.5616721510887146,
+      "mean_z_distilled": -0.1740332841873169,
+      "within_level_AUROC_untrained": 0.48861880788269996,
+      "within_level_AUROC_distilled": 0.47452546161546055
+    },
+    "1.0": {
+      "acc": 0.18333333333333332,
+      "mean_z_untrained": -1.6005398035049438,
+      "mean_z_distilled": -0.9748185276985168,
+      "within_level_AUROC_untrained": 0.5041755472468162,
+      "within_level_AUROC_distilled": 0.5087041155574052
+    }
+  },
+  "n_at_risk_rows": 662,
+  "n_broken": 342,
+  "elapsed_s": 326.9803624153137,
+  "finished": "2026-12-21T00:16:54"
+}
