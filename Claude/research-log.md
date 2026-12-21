@@ -165,3 +165,5 @@ Three agents (prior art, mathematics, engineering) fed into `Claude/metacognitio
 - the cache check now compares Yes/No log-odds, since the argmax was "\n\n" in both paths.
 
 Full run launched on the 4090.
+
+**C2 result: Huginn's effort report does not track hidden depth** (Δβ −0.02 [−0.05, +0.00]), though it is content-sensitive (reasoning − control +0.18 [+0.08, +0.29]). The state at K = 4 is far from converged (cosine 0.73), but the effort answer moves no more than "Is water wet?" does. Yet another instance of "the information is inside, the report ignores it". The Mac replication isn't needed. M3 becomes "can a trained monitor read depth that the native report ignores?".
