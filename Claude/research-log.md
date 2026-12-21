@@ -235,3 +235,8 @@ M1a (untrained impairment sense, Qwen-7B) is now running on the 4090; M0 is runn
 - All seeds collapsed; training loss ended at or above the constant baseline.
 - The question alone doesn't predict which items in a family Qwen will be unsure about. Item-level self-information is created during answering.
 - Prospective self-report can't carry item-level privilege; use retrospective or wired designs.
+
+**M1e: distil own confidence into the retrospective self-check.** **First positive training result.**
+- Held-out self-check AUROC 0.717 → 0.766 (+0.049 [+0.024, +0.072]), matching confidence (0.784; CI includes 0) and beating outcome-label training (0.748).
+- Training integrates what prompting couldn't (T1: +0.009).
+- Next (M1 proper): keep the answer text fixed while the internal state varies, to separate state-sensing from text-checking.
