@@ -253,3 +253,11 @@ M1a (untrained impairment sense, Qwen-7B) is now running on the 4090; M0 is runn
 - **Exploratory:** the trained report acquired a condition-level alarm that transfers to held-out late-layer noise. The untrained report doesn't move (+0.00) while the trained one drops −0.69 (1.2 SD).
 - "Something is wrong" transfers; "how wrong" does not.
 - Next: confirmatory test with a sham-perturbation control.
+
+### 2026-12-21 03:20: M0 complete (Mac)
+**M0: the confidence wire.** D1 (SoftSignal wire + LoRA) is the only arm that didn't collapse.
+- Held-out AUROC 0.712, against 0.534 with the signal shuffled and 0.525 with it ablated.
+- The causal noise slope is +0.53: the report follows the wire when noise breaks answers.
+- Label-only LoRA (D3-self/other) collapsed to always-Yes; telemetry-as-text (D5a) hurts (−0.06 vs base).
+- The formal gauge verdict is **false** on one clause (shuf − D3-self > 0.03), because D3-self collapsed below chance.
+- Net: the verbal channel can carry internal state if it is wired in, but it doesn't read that state natively (see M1f/M1g).
