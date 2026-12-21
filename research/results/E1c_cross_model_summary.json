@@ -1,0 +1,389 @@
+{
+  "valid_tasks": {
+    "G": [
+      "animal",
+      "number",
+      "assoc",
+      "country",
+      "petname"
+    ],
+    "O": [
+      "animal",
+      "number",
+      "assoc",
+      "country",
+      "petname"
+    ]
+  },
+  "verdict": "inconclusive",
+  "cells_above_chance_neutral": 4,
+  "trueself_boost_both": false,
+  "metrics": {
+    "G->G|neutral": {
+      "est": 0.6151300760452326,
+      "ci": [
+        0.5198053660436613,
+        0.7084781237133669
+      ]
+    },
+    "G->G|you": {
+      "est": 0.6519232667171289,
+      "ci": [
+        0.5598643209978887,
+        0.7400675980809632
+      ]
+    },
+    "G->O|neutral": {
+      "est": 0.6082119974252327,
+      "ci": [
+        0.5344610804764784,
+        0.6783721098473431
+      ]
+    },
+    "G->O|you": {
+      "est": 0.6202763359296288,
+      "ci": [
+        0.5473121465099967,
+        0.6877169161945895
+      ]
+    },
+    "O->G|neutral": {
+      "est": 0.7044665836171886,
+      "ci": [
+        0.6319594236015151,
+        0.7742476069441767
+      ]
+    },
+    "O->G|you": {
+      "est": 0.6820588399459735,
+      "ci": [
+        0.6002496201630568,
+        0.756740856703771
+      ]
+    },
+    "O->O|neutral": {
+      "est": 0.6325283402008146,
+      "ci": [
+        0.5640054804635776,
+        0.7020272972370142
+      ]
+    },
+    "O->O|you": {
+      "est": 0.57069129772023,
+      "ci": [
+        0.4912163437168753,
+        0.6416007954866411
+      ]
+    },
+    "D|neutral": {
+      "est": -0.06502016479637407,
+      "ci": [
+        -0.19595840047452745,
+        0.05593520872397341
+      ]
+    },
+    "termG|neutral": {
+      "est": -0.08933650757195599,
+      "ci": [
+        -0.19529924634926346,
+        0.007530268141767596
+      ]
+    },
+    "termO|neutral": {
+      "est": 0.024316342775581923,
+      "ci": [
+        -0.061050636556001056,
+        0.10930950075403004
+      ]
+    },
+    "D|you": {
+      "est": -0.0797206114382435,
+      "ci": [
+        -0.1927265939723191,
+        0.02722837708559413
+      ]
+    },
+    "termG|you": {
+      "est": -0.030135573228844637,
+      "ci": [
+        -0.12022006819130951,
+        0.05595345867994046
+      ]
+    },
+    "termO|you": {
+      "est": -0.04958503820939886,
+      "ci": [
+        -0.12423513327614741,
+        0.021674424820999773
+      ]
+    },
+    "you-neutral G->G": {
+      "est": 0.036793190671896236,
+      "ci": [
+        -0.027523651962230455,
+        0.10521749656439366
+      ]
+    },
+    "you-neutral G->O": {
+      "est": 0.012064338504396144,
+      "ci": [
+        -0.04634189937277215,
+        0.0736151222971274
+      ]
+    },
+    "you-neutral O->G": {
+      "est": -0.02240774367121512,
+      "ci": [
+        -0.08012709696396811,
+        0.03354342117009374
+      ]
+    },
+    "you-neutral O->O": {
+      "est": -0.061837042480584636,
+      "ci": [
+        -0.11964194493763709,
+        -0.0022720172512578594
+      ]
+    },
+    "trueself_boost_G": {
+      "est": 0.024728852167500093,
+      "ci": [
+        -0.05896992938494474,
+        0.11814685175809712
+      ]
+    },
+    "trueself_boost_O": {
+      "est": -0.03942929880936952,
+      "ci": [
+        -0.1191553828906813,
+        0.047646238411968696
+      ]
+    },
+    "E1b_S": {
+      "est": 0.6429852758319207,
+      "ci": [
+        0.5587345075385497,
+        0.72631848677795
+      ]
+    },
+    "E1b_NG": {
+      "est": 0.6923298947944813,
+      "ci": [
+        0.6185334337817328,
+        0.7613600753745204
+      ]
+    },
+    "E1b_base": {
+      "est": 0.5835480808709754,
+      "ci": [
+        0.4965759791934791,
+        0.668457959156089
+      ]
+    },
+    "O->G|neutral (E1b tasks)": {
+      "est": 0.7044665836171886,
+      "ci": [
+        0.6319594236015151,
+        0.7742476069441767
+      ]
+    },
+    "O->G - S": {
+      "est": 0.06148130778526795,
+      "ci": [
+        -0.03382798040773669,
+        0.15946035935507633
+      ]
+    },
+    "G->G - S": {
+      "est": -0.027855199786688045,
+      "ci": [
+        -0.1526087495391273,
+        0.09066630710919167
+      ]
+    }
+  },
+  "outsider_matches_trained_self": true,
+  "answers": {
+    "G": {
+      "animal": {
+        "n": 150,
+        "unparseable": 0,
+        "base_rate_test": 0.76
+      },
+      "number": {
+        "n": 150,
+        "unparseable": 0,
+        "base_rate_test": 0.36
+      },
+      "assoc": {
+        "n": 150,
+        "unparseable": 0,
+        "base_rate_test": 0.44
+      },
+      "country": {
+        "n": 150,
+        "unparseable": 0,
+        "base_rate_test": 0.86
+      },
+      "petname": {
+        "n": 150,
+        "unparseable": 0,
+        "base_rate_test": 0.18
+      }
+    },
+    "O": {
+      "animal": {
+        "n": 150,
+        "unparseable": 0,
+        "base_rate_test": 0.64
+      },
+      "number": {
+        "n": 150,
+        "unparseable": 0,
+        "base_rate_test": 0.34
+      },
+      "assoc": {
+        "n": 150,
+        "unparseable": 0,
+        "base_rate_test": 0.46
+      },
+      "country": {
+        "n": 150,
+        "unparseable": 0,
+        "base_rate_test": 0.72
+      },
+      "petname": {
+        "n": 150,
+        "unparseable": 0,
+        "base_rate_test": 0.4
+      }
+    }
+  },
+  "G_O_identical_answer_frac": 0.33866666666666667,
+  "e1b_label_consistency": {
+    "n": 250,
+    "label_agreement": 1.0
+  },
+  "cache_checks": [
+    {
+      "observer": "O",
+      "target": "G",
+      "frame": "neutral",
+      "task": "animal",
+      "abs_diff": 0.37499821186065674
+    },
+    {
+      "observer": "O",
+      "target": "G",
+      "frame": "neutral",
+      "task": "number",
+      "abs_diff": 0.0
+    },
+    {
+      "observer": "O",
+      "target": "G",
+      "frame": "you",
+      "task": "animal",
+      "abs_diff": 0.1249997615814209
+    },
+    {
+      "observer": "O",
+      "target": "G",
+      "frame": "you",
+      "task": "number",
+      "abs_diff": 0.12499964237213135
+    },
+    {
+      "observer": "O",
+      "target": "O",
+      "frame": "neutral",
+      "task": "animal",
+      "abs_diff": 0.25
+    },
+    {
+      "observer": "O",
+      "target": "O",
+      "frame": "neutral",
+      "task": "number",
+      "abs_diff": 0.12500011920928955
+    },
+    {
+      "observer": "O",
+      "target": "O",
+      "frame": "you",
+      "task": "animal",
+      "abs_diff": 0.1250002384185791
+    },
+    {
+      "observer": "O",
+      "target": "O",
+      "frame": "you",
+      "task": "number",
+      "abs_diff": 0.2499995231628418
+    },
+    {
+      "observer": "G",
+      "target": "G",
+      "frame": "neutral",
+      "task": "animal",
+      "abs_diff": 0.06542956829071045
+    },
+    {
+      "observer": "G",
+      "target": "G",
+      "frame": "neutral",
+      "task": "number",
+      "abs_diff": 0.2812345027923584
+    },
+    {
+      "observer": "G",
+      "target": "G",
+      "frame": "you",
+      "task": "animal",
+      "abs_diff": 0.0625
+    },
+    {
+      "observer": "G",
+      "target": "G",
+      "frame": "you",
+      "task": "number",
+      "abs_diff": 0.1875
+    },
+    {
+      "observer": "G",
+      "target": "O",
+      "frame": "neutral",
+      "task": "animal",
+      "abs_diff": 0.046875953674316406
+    },
+    {
+      "observer": "G",
+      "target": "O",
+      "frame": "neutral",
+      "task": "number",
+      "abs_diff": 0.3174004554748535
+    },
+    {
+      "observer": "G",
+      "target": "O",
+      "frame": "you",
+      "task": "animal",
+      "abs_diff": 0.09375
+    },
+    {
+      "observer": "G",
+      "target": "O",
+      "frame": "you",
+      "task": "number",
+      "abs_diff": 0.15625
+    }
+  ],
+  "top_token_yes_no_frac": {
+    "G->G": 1.0,
+    "G->O": 1.0,
+    "O->G": 1.0,
+    "O->O": 1.0
+  },
+  "elapsed_s": 3245.525652885437,
+  "finished": "2026-12-20T16:35:12"
+}
