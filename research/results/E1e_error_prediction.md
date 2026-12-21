@@ -37,3 +37,17 @@
   - the "install the missing wire" build (Claude/things-to-build.md #4), since the information is demonstrably there.
 
 **Limits:** two models, one seed, generated tasks; question difficulty is partly visible to outsiders.
+
+## Exploratory (not pre-registered): is Gemma's edge just its own confidence?
+`programmes/E_self_access/e1e_exploratory_mediation.py`. Per task, point-biserial r between the in-context score and correctness, raw and with the **target's own token confidence on the test question** partialled out (macro over tasks; 1,000 bootstraps).
+
+| Target | Observer | raw r | r controlling target's confidence |
+|---|---|---|---|
+| G | G (self) | +0.341 | +0.177 |
+| G | O | +0.050 | −0.060 |
+| | **self − other** | **+0.291 [0.14, 0.43]** | **+0.237 [0.06, 0.39]** |
+| O | O (self) | +0.152 | +0.102 |
+| O | G | +0.186 | +0.129 |
+| | self − other | −0.034 [−0.20, 0.12] | −0.027 [−0.21, 0.14] |
+
+Gemma's self-advantage **survives** controlling for its own confidence on the test question. Its in-context judgement of "will this one go wrong for this assistant?" uses something beyond the answer-confidence signal, most plausibly recognising its own failure patterns in the examples it is shown. gpt-oss shows no self-advantage either way. This is still consistent with self-simulation rather than introspection, but it is the most robust self-specific effect in Programme E so far. **The next test is replication with a different small/large pair** (e.g. Qwen-7B vs a 32B model on paulpc).
