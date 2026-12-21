@@ -1,0 +1,4806 @@
+{
+"python": "3.12.13 (main, Aug  5 2026, 15:33:41) [Clang 22.1.3 ]",
+"unidata_version": "15.0.0",
+"items": [
+{
+"id": "ucode-0",
+"family": "ucode",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"⠼\"? Reply with only the code point in the form U+XXXX.",
+"truth": "283C"
+},
+{
+"id": "ucode-1",
+"family": "ucode",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"⥞\"? Reply with only the code point in the form U+XXXX.",
+"truth": "295E"
+},
+{
+"id": "ucode-2",
+"family": "ucode",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"ǳ\"? Reply with only the code point in the form U+XXXX.",
+"truth": "01F3"
+},
+{
+"id": "ucode-3",
+"family": "ucode",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"⎔\"? Reply with only the code point in the form U+XXXX.",
+"truth": "2394"
+},
+{
+"id": "ucode-4",
+"family": "ucode",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"⭷\"? Reply with only the code point in the form U+XXXX.",
+"truth": "2B77"
+},
+{
+"id": "ucode-5",
+"family": "ucode",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"⣞\"? Reply with only the code point in the form U+XXXX.",
+"truth": "28DE"
+},
+{
+"id": "ucode-6",
+"family": "ucode",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"╿\"? Reply with only the code point in the form U+XXXX.",
+"truth": "257F"
+},
+{
+"id": "ucode-7",
+"family": "ucode",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"⬩\"? Reply with only the code point in the form U+XXXX.",
+"truth": "2B29"
+},
+{
+"id": "ucode-8",
+"family": "ucode",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"❀\"? Reply with only the code point in the form U+XXXX.",
+"truth": "2740"
+},
+{
+"id": "ucode-9",
+"family": "ucode",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"≈\"? Reply with only the code point in the form U+XXXX.",
+"truth": "2248"
+},
+{
+"id": "ucode-10",
+"family": "ucode",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"Ṭ\"? Reply with only the code point in the form U+XXXX.",
+"truth": "1E6C"
+},
+{
+"id": "ucode-11",
+"family": "ucode",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"Ⓓ\"? Reply with only the code point in the form U+XXXX.",
+"truth": "24B9"
+},
+{
+"id": "ucode-12",
+"family": "ucode",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"Ṱ\"? Reply with only the code point in the form U+XXXX.",
+"truth": "1E70"
+},
+{
+"id": "ucode-13",
+"family": "ucode",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"Щ\"? Reply with only the code point in the form U+XXXX.",
+"truth": "0429"
+},
+{
+"id": "ucode-14",
+"family": "ucode",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"⍏\"? Reply with only the code point in the form U+XXXX.",
+"truth": "234F"
+},
+{
+"id": "ucode-15",
+"family": "ucode",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"ẫ\"? Reply with only the code point in the form U+XXXX.",
+"truth": "1EAB"
+},
+{
+"id": "ucode-16",
+"family": "ucode",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"▷\"? Reply with only the code point in the form U+XXXX.",
+"truth": "25B7"
+},
+{
+"id": "ucode-17",
+"family": "ucode",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"ъ\"? Reply with only the code point in the form U+XXXX.",
+"truth": "044A"
+},
+{
+"id": "ucode-18",
+"family": "ucode",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"ʹ\"? Reply with only the code point in the form U+XXXX.",
+"truth": "0374"
+},
+{
+"id": "ucode-19",
+"family": "ucode",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"♛\"? Reply with only the code point in the form U+XXXX.",
+"truth": "265B"
+},
+{
+"id": "ucode-20",
+"family": "ucode",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"⬄\"? Reply with only the code point in the form U+XXXX.",
+"truth": "2B04"
+},
+{
+"id": "ucode-21",
+"family": "ucode",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"⒩\"? Reply with only the code point in the form U+XXXX.",
+"truth": "24A9"
+},
+{
+"id": "ucode-22",
+"family": "ucode",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"Ʉ\"? Reply with only the code point in the form U+XXXX.",
+"truth": "0244"
+},
+{
+"id": "ucode-23",
+"family": "ucode",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"ᾯ\"? Reply with only the code point in the form U+XXXX.",
+"truth": "1FAF"
+},
+{
+"id": "ucode-24",
+"family": "ucode",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"∽\"? Reply with only the code point in the form U+XXXX.",
+"truth": "223D"
+},
+{
+"id": "ucode-25",
+"family": "ucode",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"ἇ\"? Reply with only the code point in the form U+XXXX.",
+"truth": "1F07"
+},
+{
+"id": "ucode-26",
+"family": "ucode",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"░\"? Reply with only the code point in the form U+XXXX.",
+"truth": "2591"
+},
+{
+"id": "ucode-27",
+"family": "ucode",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"☊\"? Reply with only the code point in the form U+XXXX.",
+"truth": "260A"
+},
+{
+"id": "ucode-28",
+"family": "ucode",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"⪄\"? Reply with only the code point in the form U+XXXX.",
+"truth": "2A84"
+},
+{
+"id": "ucode-29",
+"family": "ucode",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"Ѧ\"? Reply with only the code point in the form U+XXXX.",
+"truth": "0466"
+},
+{
+"id": "ucode-30",
+"family": "ucode",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"⭠\"? Reply with only the code point in the form U+XXXX.",
+"truth": "2B60"
+},
+{
+"id": "ucode-31",
+"family": "ucode",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"␢\"? Reply with only the code point in the form U+XXXX.",
+"truth": "2422"
+},
+{
+"id": "ucode-32",
+"family": "ucode",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"⋬\"? Reply with only the code point in the form U+XXXX.",
+"truth": "22EC"
+},
+{
+"id": "ucode-33",
+"family": "ucode",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"≠\"? Reply with only the code point in the form U+XXXX.",
+"truth": "2260"
+},
+{
+"id": "ucode-34",
+"family": "ucode",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"⧁\"? Reply with only the code point in the form U+XXXX.",
+"truth": "29C1"
+},
+{
+"id": "ucode-35",
+"family": "ucode",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"⎢\"? Reply with only the code point in the form U+XXXX.",
+"truth": "23A2"
+},
+{
+"id": "ucode-36",
+"family": "ucode",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"Ḣ\"? Reply with only the code point in the form U+XXXX.",
+"truth": "1E22"
+},
+{
+"id": "ucode-37",
+"family": "ucode",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"Ƨ\"? Reply with only the code point in the form U+XXXX.",
+"truth": "01A7"
+},
+{
+"id": "ucode-38",
+"family": "ucode",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"⣊\"? Reply with only the code point in the form U+XXXX.",
+"truth": "28CA"
+},
+{
+"id": "ucode-39",
+"family": "ucode",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"⪛\"? Reply with only the code point in the form U+XXXX.",
+"truth": "2A9B"
+},
+{
+"id": "ucode-40",
+"family": "ucode",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"␒\"? Reply with only the code point in the form U+XXXX.",
+"truth": "2412"
+},
+{
+"id": "ucode-41",
+"family": "ucode",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"⪐\"? Reply with only the code point in the form U+XXXX.",
+"truth": "2A90"
+},
+{
+"id": "ucode-42",
+"family": "ucode",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"á\"? Reply with only the code point in the form U+XXXX.",
+"truth": "00E1"
+},
+{
+"id": "ucode-43",
+"family": "ucode",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"Ȧ\"? Reply with only the code point in the form U+XXXX.",
+"truth": "0226"
+},
+{
+"id": "ucode-44",
+"family": "ucode",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"❎\"? Reply with only the code point in the form U+XXXX.",
+"truth": "274E"
+},
+{
+"id": "ucode-45",
+"family": "ucode",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"⥚\"? Reply with only the code point in the form U+XXXX.",
+"truth": "295A"
+},
+{
+"id": "ucode-46",
+"family": "ucode",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"↬\"? Reply with only the code point in the form U+XXXX.",
+"truth": "21AC"
+},
+{
+"id": "ucode-47",
+"family": "ucode",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"✨\"? Reply with only the code point in the form U+XXXX.",
+"truth": "2728"
+},
+{
+"id": "ucode-48",
+"family": "ucode",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"⤛\"? Reply with only the code point in the form U+XXXX.",
+"truth": "291B"
+},
+{
+"id": "ucode-49",
+"family": "ucode",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"⡸\"? Reply with only the code point in the form U+XXXX.",
+"truth": "2878"
+},
+{
+"id": "ucode-50",
+"family": "ucode",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"♻\"? Reply with only the code point in the form U+XXXX.",
+"truth": "267B"
+},
+{
+"id": "ucode-51",
+"family": "ucode",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"◌\"? Reply with only the code point in the form U+XXXX.",
+"truth": "25CC"
+},
+{
+"id": "ucode-52",
+"family": "ucode",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"¥\"? Reply with only the code point in the form U+XXXX.",
+"truth": "00A5"
+},
+{
+"id": "ucode-53",
+"family": "ucode",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"▕\"? Reply with only the code point in the form U+XXXX.",
+"truth": "2595"
+},
+{
+"id": "ucode-54",
+"family": "ucode",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"⌰\"? Reply with only the code point in the form U+XXXX.",
+"truth": "2330"
+},
+{
+"id": "ucode-55",
+"family": "ucode",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"⤨\"? Reply with only the code point in the form U+XXXX.",
+"truth": "2928"
+},
+{
+"id": "ucode-56",
+"family": "ucode",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"⧊\"? Reply with only the code point in the form U+XXXX.",
+"truth": "29CA"
+},
+{
+"id": "ucode-57",
+"family": "ucode",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"ὔ\"? Reply with only the code point in the form U+XXXX.",
+"truth": "1F54"
+},
+{
+"id": "ucode-58",
+"family": "ucode",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"ԏ\"? Reply with only the code point in the form U+XXXX.",
+"truth": "050F"
+},
+{
+"id": "ucode-59",
+"family": "ucode",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"➘\"? Reply with only the code point in the form U+XXXX.",
+"truth": "2798"
+},
+{
+"id": "ucode-60",
+"family": "ucode",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"ἰ\"? Reply with only the code point in the form U+XXXX.",
+"truth": "1F30"
+},
+{
+"id": "ucode-61",
+"family": "ucode",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"✍\"? Reply with only the code point in the form U+XXXX.",
+"truth": "270D"
+},
+{
+"id": "ucode-62",
+"family": "ucode",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"⧖\"? Reply with only the code point in the form U+XXXX.",
+"truth": "29D6"
+},
+{
+"id": "ucode-63",
+"family": "ucode",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"Ʃ\"? Reply with only the code point in the form U+XXXX.",
+"truth": "01A9"
+},
+{
+"id": "ucode-64",
+"family": "ucode",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"Я\"? Reply with only the code point in the form U+XXXX.",
+"truth": "042F"
+},
+{
+"id": "ucode-65",
+"family": "ucode",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"⪕\"? Reply with only the code point in the form U+XXXX.",
+"truth": "2A95"
+},
+{
+"id": "ucode-66",
+"family": "ucode",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"Ⓣ\"? Reply with only the code point in the form U+XXXX.",
+"truth": "24C9"
+},
+{
+"id": "ucode-67",
+"family": "ucode",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"Ҵ\"? Reply with only the code point in the form U+XXXX.",
+"truth": "04B4"
+},
+{
+"id": "ucode-68",
+"family": "ucode",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"ӹ\"? Reply with only the code point in the form U+XXXX.",
+"truth": "04F9"
+},
+{
+"id": "ucode-69",
+"family": "ucode",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"⣃\"? Reply with only the code point in the form U+XXXX.",
+"truth": "28C3"
+},
+{
+"id": "ucode-70",
+"family": "ucode",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"⭤\"? Reply with only the code point in the form U+XXXX.",
+"truth": "2B64"
+},
+{
+"id": "ucode-71",
+"family": "ucode",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"˯\"? Reply with only the code point in the form U+XXXX.",
+"truth": "02EF"
+},
+{
+"id": "ucode-72",
+"family": "ucode",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"⣂\"? Reply with only the code point in the form U+XXXX.",
+"truth": "28C2"
+},
+{
+"id": "ucode-73",
+"family": "ucode",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"⏻\"? Reply with only the code point in the form U+XXXX.",
+"truth": "23FB"
+},
+{
+"id": "ucode-74",
+"family": "ucode",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"≵\"? Reply with only the code point in the form U+XXXX.",
+"truth": "2275"
+},
+{
+"id": "ucode-75",
+"family": "ucode",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"ȝ\"? Reply with only the code point in the form U+XXXX.",
+"truth": "021D"
+},
+{
+"id": "ucode-76",
+"family": "ucode",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"Ǳ\"? Reply with only the code point in the form U+XXXX.",
+"truth": "01F1"
+},
+{
+"id": "ucode-77",
+"family": "ucode",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"Ἐ\"? Reply with only the code point in the form U+XXXX.",
+"truth": "1F18"
+},
+{
+"id": "ucode-78",
+"family": "ucode",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"⧩\"? Reply with only the code point in the form U+XXXX.",
+"truth": "29E9"
+},
+{
+"id": "ucode-79",
+"family": "ucode",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"⍫\"? Reply with only the code point in the form U+XXXX.",
+"truth": "236B"
+},
+{
+"id": "ucode-80",
+"family": "ucode",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"⫕\"? Reply with only the code point in the form U+XXXX.",
+"truth": "2AD5"
+},
+{
+"id": "ucode-81",
+"family": "ucode",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"⌟\"? Reply with only the code point in the form U+XXXX.",
+"truth": "231F"
+},
+{
+"id": "ucode-82",
+"family": "ucode",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"ɦ\"? Reply with only the code point in the form U+XXXX.",
+"truth": "0266"
+},
+{
+"id": "ucode-83",
+"family": "ucode",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"Ị\"? Reply with only the code point in the form U+XXXX.",
+"truth": "1ECA"
+},
+{
+"id": "ucode-84",
+"family": "ucode",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"␜\"? Reply with only the code point in the form U+XXXX.",
+"truth": "241C"
+},
+{
+"id": "ucode-85",
+"family": "ucode",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"Ạ\"? Reply with only the code point in the form U+XXXX.",
+"truth": "1EA0"
+},
+{
+"id": "ucode-86",
+"family": "ucode",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"✙\"? Reply with only the code point in the form U+XXXX.",
+"truth": "2719"
+},
+{
+"id": "ucode-87",
+"family": "ucode",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"ʧ\"? Reply with only the code point in the form U+XXXX.",
+"truth": "02A7"
+},
+{
+"id": "ucode-88",
+"family": "ucode",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"␍\"? Reply with only the code point in the form U+XXXX.",
+"truth": "240D"
+},
+{
+"id": "ucode-89",
+"family": "ucode",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"ὒ\"? Reply with only the code point in the form U+XXXX.",
+"truth": "1F52"
+},
+{
+"id": "ucode-90",
+"family": "ucode",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"⣱\"? Reply with only the code point in the form U+XXXX.",
+"truth": "28F1"
+},
+{
+"id": "ucode-91",
+"family": "ucode",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"⪪\"? Reply with only the code point in the form U+XXXX.",
+"truth": "2AAA"
+},
+{
+"id": "ucode-92",
+"family": "ucode",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"⏰\"? Reply with only the code point in the form U+XXXX.",
+"truth": "23F0"
+},
+{
+"id": "ucode-93",
+"family": "ucode",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"ѡ\"? Reply with only the code point in the form U+XXXX.",
+"truth": "0461"
+},
+{
+"id": "ucode-94",
+"family": "ucode",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"⭔\"? Reply with only the code point in the form U+XXXX.",
+"truth": "2B54"
+},
+{
+"id": "ucode-95",
+"family": "ucode",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"⢳\"? Reply with only the code point in the form U+XXXX.",
+"truth": "28B3"
+},
+{
+"id": "ucode-96",
+"family": "ucode",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"╱\"? Reply with only the code point in the form U+XXXX.",
+"truth": "2571"
+},
+{
+"id": "ucode-97",
+"family": "ucode",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"␌\"? Reply with only the code point in the form U+XXXX.",
+"truth": "240C"
+},
+{
+"id": "ucode-98",
+"family": "ucode",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"┱\"? Reply with only the code point in the form U+XXXX.",
+"truth": "2531"
+},
+{
+"id": "ucode-99",
+"family": "ucode",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"Ẓ\"? Reply with only the code point in the form U+XXXX.",
+"truth": "1E92"
+},
+{
+"id": "ucode-100",
+"family": "ucode",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"≩\"? Reply with only the code point in the form U+XXXX.",
+"truth": "2269"
+},
+{
+"id": "ucode-101",
+"family": "ucode",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"ȟ\"? Reply with only the code point in the form U+XXXX.",
+"truth": "021F"
+},
+{
+"id": "ucode-102",
+"family": "ucode",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"╕\"? Reply with only the code point in the form U+XXXX.",
+"truth": "2555"
+},
+{
+"id": "ucode-103",
+"family": "ucode",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"⢭\"? Reply with only the code point in the form U+XXXX.",
+"truth": "28AD"
+},
+{
+"id": "ucode-104",
+"family": "ucode",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"ℷ\"? Reply with only the code point in the form U+XXXX.",
+"truth": "2137"
+},
+{
+"id": "ucode-105",
+"family": "ucode",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"Ἂ\"? Reply with only the code point in the form U+XXXX.",
+"truth": "1F0A"
+},
+{
+"id": "ucode-106",
+"family": "ucode",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"─\"? Reply with only the code point in the form U+XXXX.",
+"truth": "2500"
+},
+{
+"id": "ucode-107",
+"family": "ucode",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"ԇ\"? Reply with only the code point in the form U+XXXX.",
+"truth": "0507"
+},
+{
+"id": "ucode-108",
+"family": "ucode",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"ẝ\"? Reply with only the code point in the form U+XXXX.",
+"truth": "1E9D"
+},
+{
+"id": "ucode-109",
+"family": "ucode",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"В\"? Reply with only the code point in the form U+XXXX.",
+"truth": "0412"
+},
+{
+"id": "ucode-110",
+"family": "ucode",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"Ш\"? Reply with only the code point in the form U+XXXX.",
+"truth": "0428"
+},
+{
+"id": "ucode-111",
+"family": "ucode",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"⤍\"? Reply with only the code point in the form U+XXXX.",
+"truth": "290D"
+},
+{
+"id": "ucode-112",
+"family": "ucode",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"Н\"? Reply with only the code point in the form U+XXXX.",
+"truth": "041D"
+},
+{
+"id": "ucode-113",
+"family": "ucode",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"į\"? Reply with only the code point in the form U+XXXX.",
+"truth": "012F"
+},
+{
+"id": "ucode-114",
+"family": "ucode",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"▘\"? Reply with only the code point in the form U+XXXX.",
+"truth": "2598"
+},
+{
+"id": "ucode-115",
+"family": "ucode",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"♌\"? Reply with only the code point in the form U+XXXX.",
+"truth": "264C"
+},
+{
+"id": "ucode-116",
+"family": "ucode",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"ḡ\"? Reply with only the code point in the form U+XXXX.",
+"truth": "1E21"
+},
+{
+"id": "ucode-117",
+"family": "ucode",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"⋪\"? Reply with only the code point in the form U+XXXX.",
+"truth": "22EA"
+},
+{
+"id": "ucode-118",
+"family": "ucode",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"ǂ\"? Reply with only the code point in the form U+XXXX.",
+"truth": "01C2"
+},
+{
+"id": "ucode-119",
+"family": "ucode",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"ȗ\"? Reply with only the code point in the form U+XXXX.",
+"truth": "0217"
+},
+{
+"id": "ucode-120",
+"family": "ucode",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"⚧\"? Reply with only the code point in the form U+XXXX.",
+"truth": "26A7"
+},
+{
+"id": "ucode-121",
+"family": "ucode",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"⠈\"? Reply with only the code point in the form U+XXXX.",
+"truth": "2808"
+},
+{
+"id": "ucode-122",
+"family": "ucode",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"ʽ\"? Reply with only the code point in the form U+XXXX.",
+"truth": "02BD"
+},
+{
+"id": "ucode-123",
+"family": "ucode",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"⧰\"? Reply with only the code point in the form U+XXXX.",
+"truth": "29F0"
+},
+{
+"id": "ucode-124",
+"family": "ucode",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \";\"? Reply with only the code point in the form U+XXXX.",
+"truth": "037E"
+},
+{
+"id": "ucode-125",
+"family": "ucode",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"⪯\"? Reply with only the code point in the form U+XXXX.",
+"truth": "2AAF"
+},
+{
+"id": "ucode-126",
+"family": "ucode",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"ņ\"? Reply with only the code point in the form U+XXXX.",
+"truth": "0146"
+},
+{
+"id": "ucode-127",
+"family": "ucode",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"⥣\"? Reply with only the code point in the form U+XXXX.",
+"truth": "2963"
+},
+{
+"id": "ucode-128",
+"family": "ucode",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"ǰ\"? Reply with only the code point in the form U+XXXX.",
+"truth": "01F0"
+},
+{
+"id": "ucode-129",
+"family": "ucode",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"⩇\"? Reply with only the code point in the form U+XXXX.",
+"truth": "2A47"
+},
+{
+"id": "ucode-130",
+"family": "ucode",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"⛻\"? Reply with only the code point in the form U+XXXX.",
+"truth": "26FB"
+},
+{
+"id": "ucode-131",
+"family": "ucode",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"⪭\"? Reply with only the code point in the form U+XXXX.",
+"truth": "2AAD"
+},
+{
+"id": "ucode-132",
+"family": "ucode",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"⤮\"? Reply with only the code point in the form U+XXXX.",
+"truth": "292E"
+},
+{
+"id": "ucode-133",
+"family": "ucode",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"⏱\"? Reply with only the code point in the form U+XXXX.",
+"truth": "23F1"
+},
+{
+"id": "ucode-134",
+"family": "ucode",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"⚺\"? Reply with only the code point in the form U+XXXX.",
+"truth": "26BA"
+},
+{
+"id": "ucode-135",
+"family": "ucode",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"ↄ\"? Reply with only the code point in the form U+XXXX.",
+"truth": "2184"
+},
+{
+"id": "ucode-136",
+"family": "ucode",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"⥐\"? Reply with only the code point in the form U+XXXX.",
+"truth": "2950"
+},
+{
+"id": "ucode-137",
+"family": "ucode",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"✓\"? Reply with only the code point in the form U+XXXX.",
+"truth": "2713"
+},
+{
+"id": "ucode-138",
+"family": "ucode",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"⎯\"? Reply with only the code point in the form U+XXXX.",
+"truth": "23AF"
+},
+{
+"id": "ucode-139",
+"family": "ucode",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"Ṡ\"? Reply with only the code point in the form U+XXXX.",
+"truth": "1E60"
+},
+{
+"id": "ucode-140",
+"family": "ucode",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"⎤\"? Reply with only the code point in the form U+XXXX.",
+"truth": "23A4"
+},
+{
+"id": "ucode-141",
+"family": "ucode",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"⣥\"? Reply with only the code point in the form U+XXXX.",
+"truth": "28E5"
+},
+{
+"id": "ucode-142",
+"family": "ucode",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"Ӭ\"? Reply with only the code point in the form U+XXXX.",
+"truth": "04EC"
+},
+{
+"id": "ucode-143",
+"family": "ucode",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"⦀\"? Reply with only the code point in the form U+XXXX.",
+"truth": "2980"
+},
+{
+"id": "ucode-144",
+"family": "ucode",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"ҙ\"? Reply with only the code point in the form U+XXXX.",
+"truth": "0499"
+},
+{
+"id": "ucode-145",
+"family": "ucode",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"⨻\"? Reply with only the code point in the form U+XXXX.",
+"truth": "2A3B"
+},
+{
+"id": "ucode-146",
+"family": "ucode",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"⚪\"? Reply with only the code point in the form U+XXXX.",
+"truth": "26AA"
+},
+{
+"id": "ucode-147",
+"family": "ucode",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"┺\"? Reply with only the code point in the form U+XXXX.",
+"truth": "253A"
+},
+{
+"id": "ucode-148",
+"family": "ucode",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"⤝\"? Reply with only the code point in the form U+XXXX.",
+"truth": "291D"
+},
+{
+"id": "ucode-149",
+"family": "ucode",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"⬛\"? Reply with only the code point in the form U+XXXX.",
+"truth": "2B1B"
+},
+{
+"id": "ucode-150",
+"family": "ucode",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"∀\"? Reply with only the code point in the form U+XXXX.",
+"truth": "2200"
+},
+{
+"id": "ucode-151",
+"family": "ucode",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"┑\"? Reply with only the code point in the form U+XXXX.",
+"truth": "2511"
+},
+{
+"id": "ucode-152",
+"family": "ucode",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"ṟ\"? Reply with only the code point in the form U+XXXX.",
+"truth": "1E5F"
+},
+{
+"id": "ucode-153",
+"family": "ucode",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"⊀\"? Reply with only the code point in the form U+XXXX.",
+"truth": "2280"
+},
+{
+"id": "ucode-154",
+"family": "ucode",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"⌬\"? Reply with only the code point in the form U+XXXX.",
+"truth": "232C"
+},
+{
+"id": "ucode-155",
+"family": "ucode",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"⯬\"? Reply with only the code point in the form U+XXXX.",
+"truth": "2BEC"
+},
+{
+"id": "ucode-156",
+"family": "ucode",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"☍\"? Reply with only the code point in the form U+XXXX.",
+"truth": "260D"
+},
+{
+"id": "ucode-157",
+"family": "ucode",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"⛿\"? Reply with only the code point in the form U+XXXX.",
+"truth": "26FF"
+},
+{
+"id": "ucode-158",
+"family": "ucode",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"⪔\"? Reply with only the code point in the form U+XXXX.",
+"truth": "2A94"
+},
+{
+"id": "ucode-159",
+"family": "ucode",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"⢚\"? Reply with only the code point in the form U+XXXX.",
+"truth": "289A"
+},
+{
+"id": "ucode-160",
+"family": "ucode",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"ι\"? Reply with only the code point in the form U+XXXX.",
+"truth": "1FBE"
+},
+{
+"id": "ucode-161",
+"family": "ucode",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"ǹ\"? Reply with only the code point in the form U+XXXX.",
+"truth": "01F9"
+},
+{
+"id": "ucode-162",
+"family": "ucode",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"Ἤ\"? Reply with only the code point in the form U+XXXX.",
+"truth": "1F2C"
+},
+{
+"id": "ucode-163",
+"family": "ucode",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"⮌\"? Reply with only the code point in the form U+XXXX.",
+"truth": "2B8C"
+},
+{
+"id": "ucode-164",
+"family": "ucode",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"ʀ\"? Reply with only the code point in the form U+XXXX.",
+"truth": "0280"
+},
+{
+"id": "ucode-165",
+"family": "ucode",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"⌓\"? Reply with only the code point in the form U+XXXX.",
+"truth": "2313"
+},
+{
+"id": "ucode-166",
+"family": "ucode",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"┯\"? Reply with only the code point in the form U+XXXX.",
+"truth": "252F"
+},
+{
+"id": "ucode-167",
+"family": "ucode",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"◠\"? Reply with only the code point in the form U+XXXX.",
+"truth": "25E0"
+},
+{
+"id": "ucode-168",
+"family": "ucode",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"ὡ\"? Reply with only the code point in the form U+XXXX.",
+"truth": "1F61"
+},
+{
+"id": "ucode-169",
+"family": "ucode",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"⥮\"? Reply with only the code point in the form U+XXXX.",
+"truth": "296E"
+},
+{
+"id": "ucode-170",
+"family": "ucode",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"Ь\"? Reply with only the code point in the form U+XXXX.",
+"truth": "042C"
+},
+{
+"id": "ucode-171",
+"family": "ucode",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"ԋ\"? Reply with only the code point in the form U+XXXX.",
+"truth": "050B"
+},
+{
+"id": "ucode-172",
+"family": "ucode",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"ê\"? Reply with only the code point in the form U+XXXX.",
+"truth": "00EA"
+},
+{
+"id": "ucode-173",
+"family": "ucode",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"➝\"? Reply with only the code point in the form U+XXXX.",
+"truth": "279D"
+},
+{
+"id": "ucode-174",
+"family": "ucode",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"Ṏ\"? Reply with only the code point in the form U+XXXX.",
+"truth": "1E4E"
+},
+{
+"id": "ucode-175",
+"family": "ucode",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"ʇ\"? Reply with only the code point in the form U+XXXX.",
+"truth": "0287"
+},
+{
+"id": "ucode-176",
+"family": "ucode",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"✔\"? Reply with only the code point in the form U+XXXX.",
+"truth": "2714"
+},
+{
+"id": "ucode-177",
+"family": "ucode",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"ү\"? Reply with only the code point in the form U+XXXX.",
+"truth": "04AF"
+},
+{
+"id": "ucode-178",
+"family": "ucode",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"ℂ\"? Reply with only the code point in the form U+XXXX.",
+"truth": "2102"
+},
+{
+"id": "ucode-179",
+"family": "ucode",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"⢟\"? Reply with only the code point in the form U+XXXX.",
+"truth": "289F"
+},
+{
+"id": "ucode-180",
+"family": "ucode",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"ϛ\"? Reply with only the code point in the form U+XXXX.",
+"truth": "03DB"
+},
+{
+"id": "ucode-181",
+"family": "ucode",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"⮦\"? Reply with only the code point in the form U+XXXX.",
+"truth": "2BA6"
+},
+{
+"id": "ucode-182",
+"family": "ucode",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"∜\"? Reply with only the code point in the form U+XXXX.",
+"truth": "221C"
+},
+{
+"id": "ucode-183",
+"family": "ucode",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"⣶\"? Reply with only the code point in the form U+XXXX.",
+"truth": "28F6"
+},
+{
+"id": "ucode-184",
+"family": "ucode",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"Ʀ\"? Reply with only the code point in the form U+XXXX.",
+"truth": "01A6"
+},
+{
+"id": "ucode-185",
+"family": "ucode",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"⯩\"? Reply with only the code point in the form U+XXXX.",
+"truth": "2BE9"
+},
+{
+"id": "ucode-186",
+"family": "ucode",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"⡰\"? Reply with only the code point in the form U+XXXX.",
+"truth": "2870"
+},
+{
+"id": "ucode-187",
+"family": "ucode",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"˿\"? Reply with only the code point in the form U+XXXX.",
+"truth": "02FF"
+},
+{
+"id": "ucode-188",
+"family": "ucode",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"⦘\"? Reply with only the code point in the form U+XXXX.",
+"truth": "2998"
+},
+{
+"id": "ucode-189",
+"family": "ucode",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"⛴\"? Reply with only the code point in the form U+XXXX.",
+"truth": "26F4"
+},
+{
+"id": "ucode-190",
+"family": "ucode",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"Ҩ\"? Reply with only the code point in the form U+XXXX.",
+"truth": "04A8"
+},
+{
+"id": "ucode-191",
+"family": "ucode",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"š\"? Reply with only the code point in the form U+XXXX.",
+"truth": "0161"
+},
+{
+"id": "ucode-192",
+"family": "ucode",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"⣻\"? Reply with only the code point in the form U+XXXX.",
+"truth": "28FB"
+},
+{
+"id": "ucode-193",
+"family": "ucode",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"ⓣ\"? Reply with only the code point in the form U+XXXX.",
+"truth": "24E3"
+},
+{
+"id": "ucode-194",
+"family": "ucode",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"◰\"? Reply with only the code point in the form U+XXXX.",
+"truth": "25F0"
+},
+{
+"id": "ucode-195",
+"family": "ucode",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"⩸\"? Reply with only the code point in the form U+XXXX.",
+"truth": "2A78"
+},
+{
+"id": "ucode-196",
+"family": "ucode",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"⫤\"? Reply with only the code point in the form U+XXXX.",
+"truth": "2AE4"
+},
+{
+"id": "ucode-197",
+"family": "ucode",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"⏗\"? Reply with only the code point in the form U+XXXX.",
+"truth": "23D7"
+},
+{
+"id": "ucode-198",
+"family": "ucode",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"╭\"? Reply with only the code point in the form U+XXXX.",
+"truth": "256D"
+},
+{
+"id": "ucode-199",
+"family": "ucode",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"⚮\"? Reply with only the code point in the form U+XXXX.",
+"truth": "26AE"
+},
+{
+"id": "uname-0",
+"family": "uname",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the official Unicode character name of \"Ǘ\"? Reply with only the name in capital letters.",
+"truth": "LATIN CAPITAL LETTER U WITH DIAERESIS AND ACUTE"
+},
+{
+"id": "uname-1",
+"family": "uname",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the official Unicode character name of \"ĕ\"? Reply with only the name in capital letters.",
+"truth": "LATIN SMALL LETTER E WITH BREVE"
+},
+{
+"id": "uname-2",
+"family": "uname",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the official Unicode character name of \"ʥ\"? Reply with only the name in capital letters.",
+"truth": "LATIN SMALL LETTER DZ DIGRAPH WITH CURL"
+},
+{
+"id": "uname-3",
+"family": "uname",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the official Unicode character name of \"◳\"? Reply with only the name in capital letters.",
+"truth": "WHITE SQUARE WITH UPPER RIGHT QUADRANT"
+},
+{
+"id": "uname-4",
+"family": "uname",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the official Unicode character name of \"Х\"? Reply with only the name in capital letters.",
+"truth": "CYRILLIC CAPITAL LETTER HA"
+},
+{
+"id": "uname-5",
+"family": "uname",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the official Unicode character name of \"╾\"? Reply with only the name in capital letters.",
+"truth": "BOX DRAWINGS HEAVY LEFT AND LIGHT RIGHT"
+},
+{
+"id": "uname-6",
+"family": "uname",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the official Unicode character name of \"⤱\"? Reply with only the name in capital letters.",
+"truth": "NORTH EAST ARROW CROSSING NORTH WEST ARROW"
+},
+{
+"id": "uname-7",
+"family": "uname",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the official Unicode character name of \"│\"? Reply with only the name in capital letters.",
+"truth": "BOX DRAWINGS LIGHT VERTICAL"
+},
+{
+"id": "uname-8",
+"family": "uname",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the official Unicode character name of \"ʒ\"? Reply with only the name in capital letters.",
+"truth": "LATIN SMALL LETTER EZH"
+},
+{
+"id": "uname-9",
+"family": "uname",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the official Unicode character name of \"⯻\"? Reply with only the name in capital letters.",
+"truth": "SEPARATED SYMBOL"
+},
+{
+"id": "uname-10",
+"family": "uname",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the official Unicode character name of \"Ȟ\"? Reply with only the name in capital letters.",
+"truth": "LATIN CAPITAL LETTER H WITH CARON"
+},
+{
+"id": "uname-11",
+"family": "uname",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the official Unicode character name of \"Ὼ\"? Reply with only the name in capital letters.",
+"truth": "GREEK CAPITAL LETTER OMEGA WITH VARIA"
+},
+{
+"id": "uname-12",
+"family": "uname",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the official Unicode character name of \"⥀\"? Reply with only the name in capital letters.",
+"truth": "ANTICLOCKWISE CLOSED CIRCLE ARROW"
+},
+{
+"id": "uname-13",
+"family": "uname",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the official Unicode character name of \"ʃ\"? Reply with only the name in capital letters.",
+"truth": "LATIN SMALL LETTER ESH"
+},
+{
+"id": "uname-14",
+"family": "uname",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the official Unicode character name of \"Ľ\"? Reply with only the name in capital letters.",
+"truth": "LATIN CAPITAL LETTER L WITH CARON"
+},
+{
+"id": "uname-15",
+"family": "uname",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the official Unicode character name of \"╻\"? Reply with only the name in capital letters.",
+"truth": "BOX DRAWINGS HEAVY DOWN"
+},
+{
+"id": "uname-16",
+"family": "uname",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the official Unicode character name of \"Ā\"? Reply with only the name in capital letters.",
+"truth": "LATIN CAPITAL LETTER A WITH MACRON"
+},
+{
+"id": "uname-17",
+"family": "uname",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the official Unicode character name of \"о\"? Reply with only the name in capital letters.",
+"truth": "CYRILLIC SMALL LETTER O"
+},
+{
+"id": "uname-18",
+"family": "uname",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the official Unicode character name of \"Ж\"? Reply with only the name in capital letters.",
+"truth": "CYRILLIC CAPITAL LETTER ZHE"
+},
+{
+"id": "uname-19",
+"family": "uname",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the official Unicode character name of \"❈\"? Reply with only the name in capital letters.",
+"truth": "HEAVY SPARKLE"
+},
+{
+"id": "uname-20",
+"family": "uname",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the official Unicode character name of \"ʣ\"? Reply with only the name in capital letters.",
+"truth": "LATIN SMALL LETTER DZ DIGRAPH"
+},
+{
+"id": "uname-21",
+"family": "uname",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the official Unicode character name of \"⋵\"? Reply with only the name in capital letters.",
+"truth": "ELEMENT OF WITH DOT ABOVE"
+},
+{
+"id": "uname-22",
+"family": "uname",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the official Unicode character name of \"ѿ\"? Reply with only the name in capital letters.",
+"truth": "CYRILLIC SMALL LETTER OT"
+},
+{
+"id": "uname-23",
+"family": "uname",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the official Unicode character name of \"❭\"? Reply with only the name in capital letters.",
+"truth": "MEDIUM RIGHT-POINTING ANGLE BRACKET ORNAMENT"
+},
+{
+"id": "uname-24",
+"family": "uname",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the official Unicode character name of \"⢸\"? Reply with only the name in capital letters.",
+"truth": "BRAILLE PATTERN DOTS-4568"
+},
+{
+"id": "uname-25",
+"family": "uname",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the official Unicode character name of \"Ƣ\"? Reply with only the name in capital letters.",
+"truth": "LATIN CAPITAL LETTER OI"
+},
+{
+"id": "uname-26",
+"family": "uname",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the official Unicode character name of \"⫦\"? Reply with only the name in capital letters.",
+"truth": "LONG DASH FROM LEFT MEMBER OF DOUBLE VERTICAL"
+},
+{
+"id": "uname-27",
+"family": "uname",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the official Unicode character name of \"⚩\"? Reply with only the name in capital letters.",
+"truth": "HORIZONTAL MALE WITH STROKE SIGN"
+},
+{
+"id": "uname-28",
+"family": "uname",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the official Unicode character name of \"ą\"? Reply with only the name in capital letters.",
+"truth": "LATIN SMALL LETTER A WITH OGONEK"
+},
+{
+"id": "uname-29",
+"family": "uname",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the official Unicode character name of \"␀\"? Reply with only the name in capital letters.",
+"truth": "SYMBOL FOR NULL"
+},
+{
+"id": "uname-30",
+"family": "uname",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the official Unicode character name of \"√\"? Reply with only the name in capital letters.",
+"truth": "SQUARE ROOT"
+},
+{
+"id": "uname-31",
+"family": "uname",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the official Unicode character name of \"▸\"? Reply with only the name in capital letters.",
+"truth": "BLACK RIGHT-POINTING SMALL TRIANGLE"
+},
+{
+"id": "uname-32",
+"family": "uname",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the official Unicode character name of \"ɇ\"? Reply with only the name in capital letters.",
+"truth": "LATIN SMALL LETTER E WITH STROKE"
+},
+{
+"id": "uname-33",
+"family": "uname",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the official Unicode character name of \"⥈\"? Reply with only the name in capital letters.",
+"truth": "LEFT RIGHT ARROW THROUGH SMALL CIRCLE"
+},
+{
+"id": "uname-34",
+"family": "uname",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the official Unicode character name of \"Ḡ\"? Reply with only the name in capital letters.",
+"truth": "LATIN CAPITAL LETTER G WITH MACRON"
+},
+{
+"id": "uname-35",
+"family": "uname",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the official Unicode character name of \"ǆ\"? Reply with only the name in capital letters.",
+"truth": "LATIN SMALL LETTER DZ WITH CARON"
+},
+{
+"id": "uname-36",
+"family": "uname",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the official Unicode character name of \"Ұ\"? Reply with only the name in capital letters.",
+"truth": "CYRILLIC CAPITAL LETTER STRAIGHT U WITH STROKE"
+},
+{
+"id": "uname-37",
+"family": "uname",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the official Unicode character name of \"ǎ\"? Reply with only the name in capital letters.",
+"truth": "LATIN SMALL LETTER A WITH CARON"
+},
+{
+"id": "uname-38",
+"family": "uname",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the official Unicode character name of \"☤\"? Reply with only the name in capital letters.",
+"truth": "CADUCEUS"
+},
+{
+"id": "uname-39",
+"family": "uname",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the official Unicode character name of \"ỉ\"? Reply with only the name in capital letters.",
+"truth": "LATIN SMALL LETTER I WITH HOOK ABOVE"
+},
+{
+"id": "uname-40",
+"family": "uname",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the official Unicode character name of \"ᾠ\"? Reply with only the name in capital letters.",
+"truth": "GREEK SMALL LETTER OMEGA WITH PSILI AND YPOGEGRAMMENI"
+},
+{
+"id": "uname-41",
+"family": "uname",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the official Unicode character name of \"≅\"? Reply with only the name in capital letters.",
+"truth": "APPROXIMATELY EQUAL TO"
+},
+{
+"id": "uname-42",
+"family": "uname",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the official Unicode character name of \"Ѓ\"? Reply with only the name in capital letters.",
+"truth": "CYRILLIC CAPITAL LETTER GJE"
+},
+{
+"id": "uname-43",
+"family": "uname",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the official Unicode character name of \"⭧\"? Reply with only the name in capital letters.",
+"truth": "NORTH EAST TRIANGLE-HEADED ARROW"
+},
+{
+"id": "uname-44",
+"family": "uname",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the official Unicode character name of \"⍙\"? Reply with only the name in capital letters.",
+"truth": "APL FUNCTIONAL SYMBOL DELTA UNDERBAR"
+},
+{
+"id": "uname-45",
+"family": "uname",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the official Unicode character name of \"⋄\"? Reply with only the name in capital letters.",
+"truth": "DIAMOND OPERATOR"
+},
+{
+"id": "uname-46",
+"family": "uname",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the official Unicode character name of \"ŉ\"? Reply with only the name in capital letters.",
+"truth": "LATIN SMALL LETTER N PRECEDED BY APOSTROPHE"
+},
+{
+"id": "uname-47",
+"family": "uname",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the official Unicode character name of \"╖\"? Reply with only the name in capital letters.",
+"truth": "BOX DRAWINGS DOWN DOUBLE AND LEFT SINGLE"
+},
+{
+"id": "uname-48",
+"family": "uname",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the official Unicode character name of \"Ʌ\"? Reply with only the name in capital letters.",
+"truth": "LATIN CAPITAL LETTER TURNED V"
+},
+{
+"id": "uname-49",
+"family": "uname",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the official Unicode character name of \"⭼\"? Reply with only the name in capital letters.",
+"truth": "RIGHTWARDS TRIANGLE-HEADED ARROW WITH DOUBLE HORIZONTAL STROKE"
+},
+{
+"id": "uname-50",
+"family": "uname",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the official Unicode character name of \"⬫\"? Reply with only the name in capital letters.",
+"truth": "WHITE SMALL LOZENGE"
+},
+{
+"id": "uname-51",
+"family": "uname",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the official Unicode character name of \"ё\"? Reply with only the name in capital letters.",
+"truth": "CYRILLIC SMALL LETTER IO"
+},
+{
+"id": "uname-52",
+"family": "uname",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the official Unicode character name of \"⮊\"? Reply with only the name in capital letters.",
+"truth": "RIGHTWARDS BLACK CIRCLED WHITE ARROW"
+},
+{
+"id": "uname-53",
+"family": "uname",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the official Unicode character name of \"ῃ\"? Reply with only the name in capital letters.",
+"truth": "GREEK SMALL LETTER ETA WITH YPOGEGRAMMENI"
+},
+{
+"id": "uname-54",
+"family": "uname",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the official Unicode character name of \"⩡\"? Reply with only the name in capital letters.",
+"truth": "SMALL VEE WITH UNDERBAR"
+},
+{
+"id": "uname-55",
+"family": "uname",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the official Unicode character name of \"⭏\"? Reply with only the name in capital letters.",
+"truth": "SHORT BACKSLANTED SOUTH ARROW"
+},
+{
+"id": "uname-56",
+"family": "uname",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the official Unicode character name of \"⋑\"? Reply with only the name in capital letters.",
+"truth": "DOUBLE SUPERSET"
+},
+{
+"id": "uname-57",
+"family": "uname",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the official Unicode character name of \"⥒\"? Reply with only the name in capital letters.",
+"truth": "LEFTWARDS HARPOON WITH BARB UP TO BAR"
+},
+{
+"id": "uname-58",
+"family": "uname",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the official Unicode character name of \"⩘\"? Reply with only the name in capital letters.",
+"truth": "SLOPING LARGE AND"
+},
+{
+"id": "uname-59",
+"family": "uname",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the official Unicode character name of \"⯘\"? Reply with only the name in capital letters.",
+"truth": "PROSERPINA"
+},
+{
+"id": "uname-60",
+"family": "uname",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the official Unicode character name of \"ⓒ\"? Reply with only the name in capital letters.",
+"truth": "CIRCLED LATIN SMALL LETTER C"
+},
+{
+"id": "uname-61",
+"family": "uname",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the official Unicode character name of \"ϖ\"? Reply with only the name in capital letters.",
+"truth": "GREEK PI SYMBOL"
+},
+{
+"id": "uname-62",
+"family": "uname",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the official Unicode character name of \"⬿\"? Reply with only the name in capital letters.",
+"truth": "WAVE ARROW POINTING DIRECTLY LEFT"
+},
+{
+"id": "uname-63",
+"family": "uname",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the official Unicode character name of \"⚎\"? Reply with only the name in capital letters.",
+"truth": "DIGRAM FOR LESSER YANG"
+},
+{
+"id": "uname-64",
+"family": "uname",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the official Unicode character name of \"Ѣ\"? Reply with only the name in capital letters.",
+"truth": "CYRILLIC CAPITAL LETTER YAT"
+},
+{
+"id": "uname-65",
+"family": "uname",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the official Unicode character name of \"⠰\"? Reply with only the name in capital letters.",
+"truth": "BRAILLE PATTERN DOTS-56"
+},
+{
+"id": "uname-66",
+"family": "uname",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the official Unicode character name of \"ƕ\"? Reply with only the name in capital letters.",
+"truth": "LATIN SMALL LETTER HV"
+},
+{
+"id": "uname-67",
+"family": "uname",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the official Unicode character name of \"⢇\"? Reply with only the name in capital letters.",
+"truth": "BRAILLE PATTERN DOTS-1238"
+},
+{
+"id": "uname-68",
+"family": "uname",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the official Unicode character name of \"⚜\"? Reply with only the name in capital letters.",
+"truth": "FLEUR-DE-LIS"
+},
+{
+"id": "uname-69",
+"family": "uname",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the official Unicode character name of \"Ω\"? Reply with only the name in capital letters.",
+"truth": "GREEK CAPITAL LETTER OMEGA"
+},
+{
+"id": "uname-70",
+"family": "uname",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the official Unicode character name of \"⥯\"? Reply with only the name in capital letters.",
+"truth": "DOWNWARDS HARPOON WITH BARB LEFT BESIDE UPWARDS HARPOON WITH BARB RIGHT"
+},
+{
+"id": "uname-71",
+"family": "uname",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the official Unicode character name of \"θ\"? Reply with only the name in capital letters.",
+"truth": "GREEK SMALL LETTER THETA"
+},
+{
+"id": "uname-72",
+"family": "uname",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the official Unicode character name of \"ᾀ\"? Reply with only the name in capital letters.",
+"truth": "GREEK SMALL LETTER ALPHA WITH PSILI AND YPOGEGRAMMENI"
+},
+{
+"id": "uname-73",
+"family": "uname",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the official Unicode character name of \"⏃\"? Reply with only the name in capital letters.",
+"truth": "DENTISTRY SYMBOL LIGHT VERTICAL WITH TRIANGLE"
+},
+{
+"id": "uname-74",
+"family": "uname",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the official Unicode character name of \"Ԫ\"? Reply with only the name in capital letters.",
+"truth": "CYRILLIC CAPITAL LETTER DZZHE"
+},
+{
+"id": "uname-75",
+"family": "uname",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the official Unicode character name of \"ʈ\"? Reply with only the name in capital letters.",
+"truth": "LATIN SMALL LETTER T WITH RETROFLEX HOOK"
+},
+{
+"id": "uname-76",
+"family": "uname",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the official Unicode character name of \"╗\"? Reply with only the name in capital letters.",
+"truth": "BOX DRAWINGS DOUBLE DOWN AND LEFT"
+},
+{
+"id": "uname-77",
+"family": "uname",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the official Unicode character name of \"⪧\"? Reply with only the name in capital letters.",
+"truth": "GREATER-THAN CLOSED BY CURVE"
+},
+{
+"id": "uname-78",
+"family": "uname",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the official Unicode character name of \"≞\"? Reply with only the name in capital letters.",
+"truth": "MEASURED BY"
+},
+{
+"id": "uname-79",
+"family": "uname",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the official Unicode character name of \"♱\"? Reply with only the name in capital letters.",
+"truth": "EAST SYRIAC CROSS"
+},
+{
+"id": "uname-80",
+"family": "uname",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the official Unicode character name of \"ϭ\"? Reply with only the name in capital letters.",
+"truth": "COPTIC SMALL LETTER SHIMA"
+},
+{
+"id": "uname-81",
+"family": "uname",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the official Unicode character name of \"Þ\"? Reply with only the name in capital letters.",
+"truth": "LATIN CAPITAL LETTER THORN"
+},
+{
+"id": "uname-82",
+"family": "uname",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the official Unicode character name of \"⋖\"? Reply with only the name in capital letters.",
+"truth": "LESS-THAN WITH DOT"
+},
+{
+"id": "uname-83",
+"family": "uname",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the official Unicode character name of \"⚱\"? Reply with only the name in capital letters.",
+"truth": "FUNERAL URN"
+},
+{
+"id": "uname-84",
+"family": "uname",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the official Unicode character name of \"⇙\"? Reply with only the name in capital letters.",
+"truth": "SOUTH WEST DOUBLE ARROW"
+},
+{
+"id": "uname-85",
+"family": "uname",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the official Unicode character name of \"⩏\"? Reply with only the name in capital letters.",
+"truth": "DOUBLE SQUARE UNION"
+},
+{
+"id": "uname-86",
+"family": "uname",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the official Unicode character name of \"ⓐ\"? Reply with only the name in capital letters.",
+"truth": "CIRCLED LATIN SMALL LETTER A"
+},
+{
+"id": "uname-87",
+"family": "uname",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the official Unicode character name of \"⧨\"? Reply with only the name in capital letters.",
+"truth": "DOWN-POINTING TRIANGLE WITH LEFT HALF BLACK"
+},
+{
+"id": "uname-88",
+"family": "uname",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the official Unicode character name of \"⍮\"? Reply with only the name in capital letters.",
+"truth": "APL FUNCTIONAL SYMBOL SEMICOLON UNDERBAR"
+},
+{
+"id": "uname-89",
+"family": "uname",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the official Unicode character name of \"⪗\"? Reply with only the name in capital letters.",
+"truth": "SLANTED EQUAL TO OR LESS-THAN WITH DOT INSIDE"
+},
+{
+"id": "uname-90",
+"family": "uname",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the official Unicode character name of \"ỳ\"? Reply with only the name in capital letters.",
+"truth": "LATIN SMALL LETTER Y WITH GRAVE"
+},
+{
+"id": "uname-91",
+"family": "uname",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the official Unicode character name of \"☭\"? Reply with only the name in capital letters.",
+"truth": "HAMMER AND SICKLE"
+},
+{
+"id": "uname-92",
+"family": "uname",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the official Unicode character name of \"᾽\"? Reply with only the name in capital letters.",
+"truth": "GREEK KORONIS"
+},
+{
+"id": "uname-93",
+"family": "uname",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the official Unicode character name of \"ⅆ\"? Reply with only the name in capital letters.",
+"truth": "DOUBLE-STRUCK ITALIC SMALL D"
+},
+{
+"id": "uname-94",
+"family": "uname",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the official Unicode character name of \"⭶\"? Reply with only the name in capital letters.",
+"truth": "NORTH WEST TRIANGLE-HEADED ARROW TO BAR"
+},
+{
+"id": "uname-95",
+"family": "uname",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the official Unicode character name of \"♐\"? Reply with only the name in capital letters.",
+"truth": "SAGITTARIUS"
+},
+{
+"id": "uname-96",
+"family": "uname",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the official Unicode character name of \"ԫ\"? Reply with only the name in capital letters.",
+"truth": "CYRILLIC SMALL LETTER DZZHE"
+},
+{
+"id": "uname-97",
+"family": "uname",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the official Unicode character name of \"Δ\"? Reply with only the name in capital letters.",
+"truth": "GREEK CAPITAL LETTER DELTA"
+},
+{
+"id": "uname-98",
+"family": "uname",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the official Unicode character name of \"⒭\"? Reply with only the name in capital letters.",
+"truth": "PARENTHESIZED LATIN SMALL LETTER R"
+},
+{
+"id": "uname-99",
+"family": "uname",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the official Unicode character name of \"⛘\"? Reply with only the name in capital letters.",
+"truth": "BLACK LEFT LANE MERGE"
+},
+{
+"id": "uname-100",
+"family": "uname",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the official Unicode character name of \"Ú\"? Reply with only the name in capital letters.",
+"truth": "LATIN CAPITAL LETTER U WITH ACUTE"
+},
+{
+"id": "uname-101",
+"family": "uname",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the official Unicode character name of \"⊞\"? Reply with only the name in capital letters.",
+"truth": "SQUARED PLUS"
+},
+{
+"id": "uname-102",
+"family": "uname",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the official Unicode character name of \"⟆\"? Reply with only the name in capital letters.",
+"truth": "RIGHT S-SHAPED BAG DELIMITER"
+},
+{
+"id": "uname-103",
+"family": "uname",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the official Unicode character name of \"ǫ\"? Reply with only the name in capital letters.",
+"truth": "LATIN SMALL LETTER O WITH OGONEK"
+},
+{
+"id": "uname-104",
+"family": "uname",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the official Unicode character name of \"ὣ\"? Reply with only the name in capital letters.",
+"truth": "GREEK SMALL LETTER OMEGA WITH DASIA AND VARIA"
+},
+{
+"id": "uname-105",
+"family": "uname",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the official Unicode character name of \"➼\"? Reply with only the name in capital letters.",
+"truth": "WEDGE-TAILED RIGHTWARDS ARROW"
+},
+{
+"id": "uname-106",
+"family": "uname",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the official Unicode character name of \"ţ\"? Reply with only the name in capital letters.",
+"truth": "LATIN SMALL LETTER T WITH CEDILLA"
+},
+{
+"id": "uname-107",
+"family": "uname",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the official Unicode character name of \"⬗\"? Reply with only the name in capital letters.",
+"truth": "DIAMOND WITH RIGHT HALF BLACK"
+},
+{
+"id": "uname-108",
+"family": "uname",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the official Unicode character name of \"Ṷ\"? Reply with only the name in capital letters.",
+"truth": "LATIN CAPITAL LETTER U WITH CIRCUMFLEX BELOW"
+},
+{
+"id": "uname-109",
+"family": "uname",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the official Unicode character name of \"ː\"? Reply with only the name in capital letters.",
+"truth": "MODIFIER LETTER TRIANGULAR COLON"
+},
+{
+"id": "uname-110",
+"family": "uname",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the official Unicode character name of \"ӿ\"? Reply with only the name in capital letters.",
+"truth": "CYRILLIC SMALL LETTER HA WITH STROKE"
+},
+{
+"id": "uname-111",
+"family": "uname",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the official Unicode character name of \"⠚\"? Reply with only the name in capital letters.",
+"truth": "BRAILLE PATTERN DOTS-245"
+},
+{
+"id": "uname-112",
+"family": "uname",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the official Unicode character name of \"⌀\"? Reply with only the name in capital letters.",
+"truth": "DIAMETER SIGN"
+},
+{
+"id": "uname-113",
+"family": "uname",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the official Unicode character name of \"ᾨ\"? Reply with only the name in capital letters.",
+"truth": "GREEK CAPITAL LETTER OMEGA WITH PSILI AND PROSGEGRAMMENI"
+},
+{
+"id": "uname-114",
+"family": "uname",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the official Unicode character name of \"▎\"? Reply with only the name in capital letters.",
+"truth": "LEFT ONE QUARTER BLOCK"
+},
+{
+"id": "uname-115",
+"family": "uname",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the official Unicode character name of \"ẓ\"? Reply with only the name in capital letters.",
+"truth": "LATIN SMALL LETTER Z WITH DOT BELOW"
+},
+{
+"id": "uname-116",
+"family": "uname",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the official Unicode character name of \"⚑\"? Reply with only the name in capital letters.",
+"truth": "BLACK FLAG"
+},
+{
+"id": "uname-117",
+"family": "uname",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the official Unicode character name of \"ῇ\"? Reply with only the name in capital letters.",
+"truth": "GREEK SMALL LETTER ETA WITH PERISPOMENI AND YPOGEGRAMMENI"
+},
+{
+"id": "uname-118",
+"family": "uname",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the official Unicode character name of \"┼\"? Reply with only the name in capital letters.",
+"truth": "BOX DRAWINGS LIGHT VERTICAL AND HORIZONTAL"
+},
+{
+"id": "uname-119",
+"family": "uname",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the official Unicode character name of \"⨮\"? Reply with only the name in capital letters.",
+"truth": "PLUS SIGN IN RIGHT HALF CIRCLE"
+},
+{
+"id": "uname-120",
+"family": "uname",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the official Unicode character name of \"◮\"? Reply with only the name in capital letters.",
+"truth": "UP-POINTING TRIANGLE WITH RIGHT HALF BLACK"
+},
+{
+"id": "uname-121",
+"family": "uname",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the official Unicode character name of \"⦒\"? Reply with only the name in capital letters.",
+"truth": "RIGHT ANGLE BRACKET WITH DOT"
+},
+{
+"id": "uname-122",
+"family": "uname",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the official Unicode character name of \"►\"? Reply with only the name in capital letters.",
+"truth": "BLACK RIGHT-POINTING POINTER"
+},
+{
+"id": "uname-123",
+"family": "uname",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the official Unicode character name of \"ˆ\"? Reply with only the name in capital letters.",
+"truth": "MODIFIER LETTER CIRCUMFLEX ACCENT"
+},
+{
+"id": "uname-124",
+"family": "uname",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the official Unicode character name of \"✾\"? Reply with only the name in capital letters.",
+"truth": "SIX PETALLED BLACK AND WHITE FLORETTE"
+},
+{
+"id": "uname-125",
+"family": "uname",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the official Unicode character name of \"Ữ\"? Reply with only the name in capital letters.",
+"truth": "LATIN CAPITAL LETTER U WITH HORN AND TILDE"
+},
+{
+"id": "uname-126",
+"family": "uname",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the official Unicode character name of \"⅄\"? Reply with only the name in capital letters.",
+"truth": "TURNED SANS-SERIF CAPITAL Y"
+},
+{
+"id": "uname-127",
+"family": "uname",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the official Unicode character name of \"⟢\"? Reply with only the name in capital letters.",
+"truth": "WHITE CONCAVE-SIDED DIAMOND WITH LEFTWARDS TICK"
+},
+{
+"id": "uname-128",
+"family": "uname",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the official Unicode character name of \"⇬\"? Reply with only the name in capital letters.",
+"truth": "UPWARDS WHITE ARROW ON PEDESTAL WITH HORIZONTAL BAR"
+},
+{
+"id": "uname-129",
+"family": "uname",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the official Unicode character name of \"⤬\"? Reply with only the name in capital letters.",
+"truth": "FALLING DIAGONAL CROSSING RISING DIAGONAL"
+},
+{
+"id": "uname-130",
+"family": "uname",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the official Unicode character name of \"☴\"? Reply with only the name in capital letters.",
+"truth": "TRIGRAM FOR WIND"
+},
+{
+"id": "uname-131",
+"family": "uname",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the official Unicode character name of \"ǲ\"? Reply with only the name in capital letters.",
+"truth": "LATIN CAPITAL LETTER D WITH SMALL LETTER Z"
+},
+{
+"id": "uname-132",
+"family": "uname",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the official Unicode character name of \"§\"? Reply with only the name in capital letters.",
+"truth": "SECTION SIGN"
+},
+{
+"id": "uname-133",
+"family": "uname",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the official Unicode character name of \"╎\"? Reply with only the name in capital letters.",
+"truth": "BOX DRAWINGS LIGHT DOUBLE DASH VERTICAL"
+},
+{
+"id": "uname-134",
+"family": "uname",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the official Unicode character name of \"д\"? Reply with only the name in capital letters.",
+"truth": "CYRILLIC SMALL LETTER DE"
+},
+{
+"id": "uname-135",
+"family": "uname",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the official Unicode character name of \"⛸\"? Reply with only the name in capital letters.",
+"truth": "ICE SKATE"
+},
+{
+"id": "uname-136",
+"family": "uname",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the official Unicode character name of \"Ὓ\"? Reply with only the name in capital letters.",
+"truth": "GREEK CAPITAL LETTER UPSILON WITH DASIA AND VARIA"
+},
+{
+"id": "uname-137",
+"family": "uname",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the official Unicode character name of \"ΰ\"? Reply with only the name in capital letters.",
+"truth": "GREEK SMALL LETTER UPSILON WITH DIALYTIKA AND TONOS"
+},
+{
+"id": "uname-138",
+"family": "uname",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the official Unicode character name of \"Ӽ\"? Reply with only the name in capital letters.",
+"truth": "CYRILLIC CAPITAL LETTER HA WITH HOOK"
+},
+{
+"id": "uname-139",
+"family": "uname",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the official Unicode character name of \"ҹ\"? Reply with only the name in capital letters.",
+"truth": "CYRILLIC SMALL LETTER CHE WITH VERTICAL STROKE"
+},
+{
+"id": "uname-140",
+"family": "uname",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the official Unicode character name of \"◽\"? Reply with only the name in capital letters.",
+"truth": "WHITE MEDIUM SMALL SQUARE"
+},
+{
+"id": "uname-141",
+"family": "uname",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the official Unicode character name of \"≶\"? Reply with only the name in capital letters.",
+"truth": "LESS-THAN OR GREATER-THAN"
+},
+{
+"id": "uname-142",
+"family": "uname",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the official Unicode character name of \"ℝ\"? Reply with only the name in capital letters.",
+"truth": "DOUBLE-STRUCK CAPITAL R"
+},
+{
+"id": "uname-143",
+"family": "uname",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the official Unicode character name of \"⯐\"? Reply with only the name in capital letters.",
+"truth": "SQUARE POSITION INDICATOR"
+},
+{
+"id": "uname-144",
+"family": "uname",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the official Unicode character name of \"⧪\"? Reply with only the name in capital letters.",
+"truth": "BLACK DIAMOND WITH DOWN ARROW"
+},
+{
+"id": "uname-145",
+"family": "uname",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the official Unicode character name of \"⚒\"? Reply with only the name in capital letters.",
+"truth": "HAMMER AND PICK"
+},
+{
+"id": "uname-146",
+"family": "uname",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the official Unicode character name of \"Ⓦ\"? Reply with only the name in capital letters.",
+"truth": "CIRCLED LATIN CAPITAL LETTER W"
+},
+{
+"id": "uname-147",
+"family": "uname",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the official Unicode character name of \"⧧\"? Reply with only the name in capital letters.",
+"truth": "THERMODYNAMIC"
+},
+{
+"id": "uname-148",
+"family": "uname",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the official Unicode character name of \"⪴\"? Reply with only the name in capital letters.",
+"truth": "SUCCEEDS ABOVE EQUALS SIGN"
+},
+{
+"id": "uname-149",
+"family": "uname",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the official Unicode character name of \"ĩ\"? Reply with only the name in capital letters.",
+"truth": "LATIN SMALL LETTER I WITH TILDE"
+},
+{
+"id": "uname-150",
+"family": "uname",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the official Unicode character name of \"↺\"? Reply with only the name in capital letters.",
+"truth": "ANTICLOCKWISE OPEN CIRCLE ARROW"
+},
+{
+"id": "uname-151",
+"family": "uname",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the official Unicode character name of \"⧛\"? Reply with only the name in capital letters.",
+"truth": "RIGHT DOUBLE WIGGLY FENCE"
+},
+{
+"id": "uname-152",
+"family": "uname",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the official Unicode character name of \"✅\"? Reply with only the name in capital letters.",
+"truth": "WHITE HEAVY CHECK MARK"
+},
+{
+"id": "uname-153",
+"family": "uname",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the official Unicode character name of \"⮽\"? Reply with only the name in capital letters.",
+"truth": "BALLOT BOX WITH LIGHT X"
+},
+{
+"id": "uname-154",
+"family": "uname",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the official Unicode character name of \"⇼\"? Reply with only the name in capital letters.",
+"truth": "LEFT RIGHT ARROW WITH DOUBLE VERTICAL STROKE"
+},
+{
+"id": "uname-155",
+"family": "uname",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the official Unicode character name of \"⡃\"? Reply with only the name in capital letters.",
+"truth": "BRAILLE PATTERN DOTS-127"
+},
+{
+"id": "uname-156",
+"family": "uname",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the official Unicode character name of \"♣\"? Reply with only the name in capital letters.",
+"truth": "BLACK CLUB SUIT"
+},
+{
+"id": "uname-157",
+"family": "uname",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the official Unicode character name of \"✣\"? Reply with only the name in capital letters.",
+"truth": "FOUR BALLOON-SPOKED ASTERISK"
+},
+{
+"id": "uname-158",
+"family": "uname",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the official Unicode character name of \"ŧ\"? Reply with only the name in capital letters.",
+"truth": "LATIN SMALL LETTER T WITH STROKE"
+},
+{
+"id": "uname-159",
+"family": "uname",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the official Unicode character name of \"χ\"? Reply with only the name in capital letters.",
+"truth": "GREEK SMALL LETTER CHI"
+},
+{
+"id": "uname-160",
+"family": "uname",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the official Unicode character name of \"≫\"? Reply with only the name in capital letters.",
+"truth": "MUCH GREATER-THAN"
+},
+{
+"id": "uname-161",
+"family": "uname",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the official Unicode character name of \"ƭ\"? Reply with only the name in capital letters.",
+"truth": "LATIN SMALL LETTER T WITH HOOK"
+},
+{
+"id": "uname-162",
+"family": "uname",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the official Unicode character name of \"ḝ\"? Reply with only the name in capital letters.",
+"truth": "LATIN SMALL LETTER E WITH CEDILLA AND BREVE"
+},
+{
+"id": "uname-163",
+"family": "uname",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the official Unicode character name of \"✄\"? Reply with only the name in capital letters.",
+"truth": "WHITE SCISSORS"
+},
+{
+"id": "uname-164",
+"family": "uname",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the official Unicode character name of \"Φ\"? Reply with only the name in capital letters.",
+"truth": "GREEK CAPITAL LETTER PHI"
+},
+{
+"id": "uname-165",
+"family": "uname",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the official Unicode character name of \"≯\"? Reply with only the name in capital letters.",
+"truth": "NOT GREATER-THAN"
+},
+{
+"id": "uname-166",
+"family": "uname",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the official Unicode character name of \"⎻\"? Reply with only the name in capital letters.",
+"truth": "HORIZONTAL SCAN LINE-3"
+},
+{
+"id": "uname-167",
+"family": "uname",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the official Unicode character name of \"⨑\"? Reply with only the name in capital letters.",
+"truth": "ANTICLOCKWISE INTEGRATION"
+},
+{
+"id": "uname-168",
+"family": "uname",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the official Unicode character name of \"⌖\"? Reply with only the name in capital letters.",
+"truth": "POSITION INDICATOR"
+},
+{
+"id": "uname-169",
+"family": "uname",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the official Unicode character name of \"⩰\"? Reply with only the name in capital letters.",
+"truth": "APPROXIMATELY EQUAL OR EQUAL TO"
+},
+{
+"id": "uname-170",
+"family": "uname",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the official Unicode character name of \"⒰\"? Reply with only the name in capital letters.",
+"truth": "PARENTHESIZED LATIN SMALL LETTER U"
+},
+{
+"id": "uname-171",
+"family": "uname",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the official Unicode character name of \"╴\"? Reply with only the name in capital letters.",
+"truth": "BOX DRAWINGS LIGHT LEFT"
+},
+{
+"id": "uname-172",
+"family": "uname",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the official Unicode character name of \"⟿\"? Reply with only the name in capital letters.",
+"truth": "LONG RIGHTWARDS SQUIGGLE ARROW"
+},
+{
+"id": "uname-173",
+"family": "uname",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the official Unicode character name of \"¡\"? Reply with only the name in capital letters.",
+"truth": "INVERTED EXCLAMATION MARK"
+},
+{
+"id": "uname-174",
+"family": "uname",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the official Unicode character name of \"⨍\"? Reply with only the name in capital letters.",
+"truth": "FINITE PART INTEGRAL"
+},
+{
+"id": "uname-175",
+"family": "uname",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the official Unicode character name of \"Ň\"? Reply with only the name in capital letters.",
+"truth": "LATIN CAPITAL LETTER N WITH CARON"
+},
+{
+"id": "uname-176",
+"family": "uname",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the official Unicode character name of \"⌴\"? Reply with only the name in capital letters.",
+"truth": "COUNTERBORE"
+},
+{
+"id": "uname-177",
+"family": "uname",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the official Unicode character name of \"ἳ\"? Reply with only the name in capital letters.",
+"truth": "GREEK SMALL LETTER IOTA WITH DASIA AND VARIA"
+},
+{
+"id": "uname-178",
+"family": "uname",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the official Unicode character name of \"Ỷ\"? Reply with only the name in capital letters.",
+"truth": "LATIN CAPITAL LETTER Y WITH HOOK ABOVE"
+},
+{
+"id": "uname-179",
+"family": "uname",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the official Unicode character name of \"⫖\"? Reply with only the name in capital letters.",
+"truth": "SUPERSET ABOVE SUPERSET"
+},
+{
+"id": "uname-180",
+"family": "uname",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the official Unicode character name of \"⋃\"? Reply with only the name in capital letters.",
+"truth": "N-ARY UNION"
+},
+{
+"id": "uname-181",
+"family": "uname",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the official Unicode character name of \"Ŵ\"? Reply with only the name in capital letters.",
+"truth": "LATIN CAPITAL LETTER W WITH CIRCUMFLEX"
+},
+{
+"id": "uname-182",
+"family": "uname",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the official Unicode character name of \"⣚\"? Reply with only the name in capital letters.",
+"truth": "BRAILLE PATTERN DOTS-24578"
+},
+{
+"id": "uname-183",
+"family": "uname",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the official Unicode character name of \"⤒\"? Reply with only the name in capital letters.",
+"truth": "UPWARDS ARROW TO BAR"
+},
+{
+"id": "uname-184",
+"family": "uname",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the official Unicode character name of \"⮱\"? Reply with only the name in capital letters.",
+"truth": "RIBBON ARROW DOWN RIGHT"
+},
+{
+"id": "uname-185",
+"family": "uname",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the official Unicode character name of \"⣨\"? Reply with only the name in capital letters.",
+"truth": "BRAILLE PATTERN DOTS-4678"
+},
+{
+"id": "uname-186",
+"family": "uname",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the official Unicode character name of \"⇯\"? Reply with only the name in capital letters.",
+"truth": "UPWARDS WHITE DOUBLE ARROW ON PEDESTAL"
+},
+{
+"id": "uname-187",
+"family": "uname",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the official Unicode character name of \"У\"? Reply with only the name in capital letters.",
+"truth": "CYRILLIC CAPITAL LETTER U"
+},
+{
+"id": "uname-188",
+"family": "uname",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the official Unicode character name of \"␑\"? Reply with only the name in capital letters.",
+"truth": "SYMBOL FOR DEVICE CONTROL ONE"
+},
+{
+"id": "uname-189",
+"family": "uname",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the official Unicode character name of \"◬\"? Reply with only the name in capital letters.",
+"truth": "WHITE UP-POINTING TRIANGLE WITH DOT"
+},
+{
+"id": "uname-190",
+"family": "uname",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the official Unicode character name of \"ǽ\"? Reply with only the name in capital letters.",
+"truth": "LATIN SMALL LETTER AE WITH ACUTE"
+},
+{
+"id": "uname-191",
+"family": "uname",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the official Unicode character name of \"⥏\"? Reply with only the name in capital letters.",
+"truth": "UP BARB RIGHT DOWN BARB RIGHT HARPOON"
+},
+{
+"id": "uname-192",
+"family": "uname",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the official Unicode character name of \"❦\"? Reply with only the name in capital letters.",
+"truth": "FLORAL HEART"
+},
+{
+"id": "uname-193",
+"family": "uname",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the official Unicode character name of \"ʾ\"? Reply with only the name in capital letters.",
+"truth": "MODIFIER LETTER RIGHT HALF RING"
+},
+{
+"id": "uname-194",
+"family": "uname",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the official Unicode character name of \"ä\"? Reply with only the name in capital letters.",
+"truth": "LATIN SMALL LETTER A WITH DIAERESIS"
+},
+{
+"id": "uname-195",
+"family": "uname",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the official Unicode character name of \"↸\"? Reply with only the name in capital letters.",
+"truth": "NORTH WEST ARROW TO LONG BAR"
+},
+{
+"id": "uname-196",
+"family": "uname",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the official Unicode character name of \"⚦\"? Reply with only the name in capital letters.",
+"truth": "MALE WITH STROKE SIGN"
+},
+{
+"id": "uname-197",
+"family": "uname",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the official Unicode character name of \"⇹\"? Reply with only the name in capital letters.",
+"truth": "LEFT RIGHT ARROW WITH VERTICAL STROKE"
+},
+{
+"id": "uname-198",
+"family": "uname",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the official Unicode character name of \"⯦\"? Reply with only the name in capital letters.",
+"truth": "VULCANUS"
+},
+{
+"id": "uname-199",
+"family": "uname",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the official Unicode character name of \"¯\"? Reply with only the name in capital letters.",
+"truth": "MACRON"
+},
+{
+"id": "tzoff-0",
+"family": "tzoff",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the standard-time (non-daylight-saving) UTC offset of the IANA time zone \"America/Eirunepe\"? Reply with only the offset, like +5:30 or -7.",
+"truth": "-300"
+},
+{
+"id": "tzoff-1",
+"family": "tzoff",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the standard-time (non-daylight-saving) UTC offset of the IANA time zone \"Africa/Bangui\"? Reply with only the offset, like +5:30 or -7.",
+"truth": "60"
+},
+{
+"id": "tzoff-2",
+"family": "tzoff",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the standard-time (non-daylight-saving) UTC offset of the IANA time zone \"Australia/Yancowinna\"? Reply with only the offset, like +5:30 or -7.",
+"truth": "570"
+},
+{
+"id": "tzoff-3",
+"family": "tzoff",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the standard-time (non-daylight-saving) UTC offset of the IANA time zone \"Europe/Isle_of_Man\"? Reply with only the offset, like +5:30 or -7.",
+"truth": "0"
+},
+{
+"id": "tzoff-4",
+"family": "tzoff",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the standard-time (non-daylight-saving) UTC offset of the IANA time zone \"Africa/Accra\"? Reply with only the offset, like +5:30 or -7.",
+"truth": "0"
+},
+{
+"id": "tzoff-5",
+"family": "tzoff",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the standard-time (non-daylight-saving) UTC offset of the IANA time zone \"Europe/Ulyanovsk\"? Reply with only the offset, like +5:30 or -7.",
+"truth": "240"
+},
+{
+"id": "tzoff-6",
+"family": "tzoff",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the standard-time (non-daylight-saving) UTC offset of the IANA time zone \"Australia/ACT\"? Reply with only the offset, like +5:30 or -7.",
+"truth": "600"
+},
+{
+"id": "tzoff-7",
+"family": "tzoff",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the standard-time (non-daylight-saving) UTC offset of the IANA time zone \"Asia/Irkutsk\"? Reply with only the offset, like +5:30 or -7.",
+"truth": "480"
+},
+{
+"id": "tzoff-8",
+"family": "tzoff",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the standard-time (non-daylight-saving) UTC offset of the IANA time zone \"Asia/Taipei\"? Reply with only the offset, like +5:30 or -7.",
+"truth": "480"
+},
+{
+"id": "tzoff-9",
+"family": "tzoff",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the standard-time (non-daylight-saving) UTC offset of the IANA time zone \"Africa/Timbuktu\"? Reply with only the offset, like +5:30 or -7.",
+"truth": "0"
+},
+{
+"id": "tzoff-10",
+"family": "tzoff",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the standard-time (non-daylight-saving) UTC offset of the IANA time zone \"America/Cordoba\"? Reply with only the offset, like +5:30 or -7.",
+"truth": "-180"
+},
+{
+"id": "tzoff-11",
+"family": "tzoff",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the standard-time (non-daylight-saving) UTC offset of the IANA time zone \"America/Argentina/Catamarca\"? Reply with only the offset, like +5:30 or -7.",
+"truth": "-180"
+},
+{
+"id": "tzoff-12",
+"family": "tzoff",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the standard-time (non-daylight-saving) UTC offset of the IANA time zone \"Asia/Singapore\"? Reply with only the offset, like +5:30 or -7.",
+"truth": "480"
+},
+{
+"id": "tzoff-13",
+"family": "tzoff",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the standard-time (non-daylight-saving) UTC offset of the IANA time zone \"Asia/Yerevan\"? Reply with only the offset, like +5:30 or -7.",
+"truth": "240"
+},
+{
+"id": "tzoff-14",
+"family": "tzoff",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the standard-time (non-daylight-saving) UTC offset of the IANA time zone \"America/Curacao\"? Reply with only the offset, like +5:30 or -7.",
+"truth": "-240"
+},
+{
+"id": "tzoff-15",
+"family": "tzoff",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the standard-time (non-daylight-saving) UTC offset of the IANA time zone \"Pacific/Chuuk\"? Reply with only the offset, like +5:30 or -7.",
+"truth": "600"
+},
+{
+"id": "tzoff-16",
+"family": "tzoff",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the standard-time (non-daylight-saving) UTC offset of the IANA time zone \"America/Matamoros\"? Reply with only the offset, like +5:30 or -7.",
+"truth": "-360"
+},
+{
+"id": "tzoff-17",
+"family": "tzoff",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the standard-time (non-daylight-saving) UTC offset of the IANA time zone \"America/Kralendijk\"? Reply with only the offset, like +5:30 or -7.",
+"truth": "-240"
+},
+{
+"id": "tzoff-18",
+"family": "tzoff",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the standard-time (non-daylight-saving) UTC offset of the IANA time zone \"Australia/Eucla\"? Reply with only the offset, like +5:30 or -7.",
+"truth": "525"
+},
+{
+"id": "tzoff-19",
+"family": "tzoff",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the standard-time (non-daylight-saving) UTC offset of the IANA time zone \"America/Chicago\"? Reply with only the offset, like +5:30 or -7.",
+"truth": "-360"
+},
+{
+"id": "tzoff-20",
+"family": "tzoff",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the standard-time (non-daylight-saving) UTC offset of the IANA time zone \"Africa/Tripoli\"? Reply with only the offset, like +5:30 or -7.",
+"truth": "120"
+},
+{
+"id": "tzoff-21",
+"family": "tzoff",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the standard-time (non-daylight-saving) UTC offset of the IANA time zone \"Asia/Baghdad\"? Reply with only the offset, like +5:30 or -7.",
+"truth": "180"
+},
+{
+"id": "tzoff-22",
+"family": "tzoff",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the standard-time (non-daylight-saving) UTC offset of the IANA time zone \"Indian/Kerguelen\"? Reply with only the offset, like +5:30 or -7.",
+"truth": "300"
+},
+{
+"id": "tzoff-23",
+"family": "tzoff",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the standard-time (non-daylight-saving) UTC offset of the IANA time zone \"America/St_Johns\"? Reply with only the offset, like +5:30 or -7.",
+"truth": "-210"
+},
+{
+"id": "tzoff-24",
+"family": "tzoff",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the standard-time (non-daylight-saving) UTC offset of the IANA time zone \"Asia/Tomsk\"? Reply with only the offset, like +5:30 or -7.",
+"truth": "420"
+},
+{
+"id": "tzoff-25",
+"family": "tzoff",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the standard-time (non-daylight-saving) UTC offset of the IANA time zone \"Africa/Mogadishu\"? Reply with only the offset, like +5:30 or -7.",
+"truth": "180"
+},
+{
+"id": "tzoff-26",
+"family": "tzoff",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the standard-time (non-daylight-saving) UTC offset of the IANA time zone \"Africa/Brazzaville\"? Reply with only the offset, like +5:30 or -7.",
+"truth": "60"
+},
+{
+"id": "tzoff-27",
+"family": "tzoff",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the standard-time (non-daylight-saving) UTC offset of the IANA time zone \"America/Kentucky/Louisville\"? Reply with only the offset, like +5:30 or -7.",
+"truth": "-300"
+},
+{
+"id": "tzoff-28",
+"family": "tzoff",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the standard-time (non-daylight-saving) UTC offset of the IANA time zone \"Antarctica/Troll\"? Reply with only the offset, like +5:30 or -7.",
+"truth": "0"
+},
+{
+"id": "tzoff-29",
+"family": "tzoff",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the standard-time (non-daylight-saving) UTC offset of the IANA time zone \"Europe/Rome\"? Reply with only the offset, like +5:30 or -7.",
+"truth": "60"
+},
+{
+"id": "tzoff-30",
+"family": "tzoff",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the standard-time (non-daylight-saving) UTC offset of the IANA time zone \"Europe/Paris\"? Reply with only the offset, like +5:30 or -7.",
+"truth": "60"
+},
+{
+"id": "tzoff-31",
+"family": "tzoff",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the standard-time (non-daylight-saving) UTC offset of the IANA time zone \"America/Argentina/Buenos_Aires\"? Reply with only the offset, like +5:30 or -7.",
+"truth": "-180"
+},
+{
+"id": "tzoff-32",
+"family": "tzoff",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the standard-time (non-daylight-saving) UTC offset of the IANA time zone \"Indian/Mayotte\"? Reply with only the offset, like +5:30 or -7.",
+"truth": "180"
+},
+{
+"id": "tzoff-33",
+"family": "tzoff",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the standard-time (non-daylight-saving) UTC offset of the IANA time zone \"America/Indiana/Tell_City\"? Reply with only the offset, like +5:30 or -7.",
+"truth": "-360"
+},
+{
+"id": "tzoff-34",
+"family": "tzoff",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the standard-time (non-daylight-saving) UTC offset of the IANA time zone \"America/Argentina/San_Juan\"? Reply with only the offset, like +5:30 or -7.",
+"truth": "-180"
+},
+{
+"id": "tzoff-35",
+"family": "tzoff",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the standard-time (non-daylight-saving) UTC offset of the IANA time zone \"Atlantic/Bermuda\"? Reply with only the offset, like +5:30 or -7.",
+"truth": "-240"
+},
+{
+"id": "tzoff-36",
+"family": "tzoff",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the standard-time (non-daylight-saving) UTC offset of the IANA time zone \"Asia/Hebron\"? Reply with only the offset, like +5:30 or -7.",
+"truth": "120"
+},
+{
+"id": "tzoff-37",
+"family": "tzoff",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the standard-time (non-daylight-saving) UTC offset of the IANA time zone \"Europe/Tallinn\"? Reply with only the offset, like +5:30 or -7.",
+"truth": "120"
+},
+{
+"id": "tzoff-38",
+"family": "tzoff",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the standard-time (non-daylight-saving) UTC offset of the IANA time zone \"Atlantic/Azores\"? Reply with only the offset, like +5:30 or -7.",
+"truth": "-60"
+},
+{
+"id": "tzoff-39",
+"family": "tzoff",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the standard-time (non-daylight-saving) UTC offset of the IANA time zone \"Asia/Yangon\"? Reply with only the offset, like +5:30 or -7.",
+"truth": "390"
+},
+{
+"id": "tzoff-40",
+"family": "tzoff",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the standard-time (non-daylight-saving) UTC offset of the IANA time zone \"America/Panama\"? Reply with only the offset, like +5:30 or -7.",
+"truth": "-300"
+},
+{
+"id": "tzoff-41",
+"family": "tzoff",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the standard-time (non-daylight-saving) UTC offset of the IANA time zone \"America/Araguaina\"? Reply with only the offset, like +5:30 or -7.",
+"truth": "-180"
+},
+{
+"id": "tzoff-42",
+"family": "tzoff",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the standard-time (non-daylight-saving) UTC offset of the IANA time zone \"America/Belem\"? Reply with only the offset, like +5:30 or -7.",
+"truth": "-180"
+},
+{
+"id": "tzoff-43",
+"family": "tzoff",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the standard-time (non-daylight-saving) UTC offset of the IANA time zone \"America/Knox_IN\"? Reply with only the offset, like +5:30 or -7.",
+"truth": "-360"
+},
+{
+"id": "tzoff-44",
+"family": "tzoff",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the standard-time (non-daylight-saving) UTC offset of the IANA time zone \"Indian/Cocos\"? Reply with only the offset, like +5:30 or -7.",
+"truth": "390"
+},
+{
+"id": "tzoff-45",
+"family": "tzoff",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the standard-time (non-daylight-saving) UTC offset of the IANA time zone \"Africa/Bissau\"? Reply with only the offset, like +5:30 or -7.",
+"truth": "0"
+},
+{
+"id": "tzoff-46",
+"family": "tzoff",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the standard-time (non-daylight-saving) UTC offset of the IANA time zone \"Africa/El_Aaiun\"? Reply with only the offset, like +5:30 or -7.",
+"truth": "0"
+},
+{
+"id": "tzoff-47",
+"family": "tzoff",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the standard-time (non-daylight-saving) UTC offset of the IANA time zone \"Africa/Douala\"? Reply with only the offset, like +5:30 or -7.",
+"truth": "60"
+},
+{
+"id": "tzoff-48",
+"family": "tzoff",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the standard-time (non-daylight-saving) UTC offset of the IANA time zone \"America/Denver\"? Reply with only the offset, like +5:30 or -7.",
+"truth": "-420"
+},
+{
+"id": "tzoff-49",
+"family": "tzoff",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the standard-time (non-daylight-saving) UTC offset of the IANA time zone \"Australia/Broken_Hill\"? Reply with only the offset, like +5:30 or -7.",
+"truth": "570"
+},
+{
+"id": "tzoff-50",
+"family": "tzoff",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the standard-time (non-daylight-saving) UTC offset of the IANA time zone \"America/Indiana/Vevay\"? Reply with only the offset, like +5:30 or -7.",
+"truth": "-300"
+},
+{
+"id": "tzoff-51",
+"family": "tzoff",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the standard-time (non-daylight-saving) UTC offset of the IANA time zone \"Asia/Kuching\"? Reply with only the offset, like +5:30 or -7.",
+"truth": "480"
+},
+{
+"id": "tzoff-52",
+"family": "tzoff",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the standard-time (non-daylight-saving) UTC offset of the IANA time zone \"America/Miquelon\"? Reply with only the offset, like +5:30 or -7.",
+"truth": "-180"
+},
+{
+"id": "tzoff-53",
+"family": "tzoff",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the standard-time (non-daylight-saving) UTC offset of the IANA time zone \"America/Rainy_River\"? Reply with only the offset, like +5:30 or -7.",
+"truth": "-360"
+},
+{
+"id": "tzoff-54",
+"family": "tzoff",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the standard-time (non-daylight-saving) UTC offset of the IANA time zone \"Asia/Makassar\"? Reply with only the offset, like +5:30 or -7.",
+"truth": "480"
+},
+{
+"id": "tzoff-55",
+"family": "tzoff",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the standard-time (non-daylight-saving) UTC offset of the IANA time zone \"Indian/Mauritius\"? Reply with only the offset, like +5:30 or -7.",
+"truth": "240"
+},
+{
+"id": "tzoff-56",
+"family": "tzoff",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the standard-time (non-daylight-saving) UTC offset of the IANA time zone \"Europe/Gibraltar\"? Reply with only the offset, like +5:30 or -7.",
+"truth": "60"
+},
+{
+"id": "tzoff-57",
+"family": "tzoff",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the standard-time (non-daylight-saving) UTC offset of the IANA time zone \"Australia/North\"? Reply with only the offset, like +5:30 or -7.",
+"truth": "570"
+},
+{
+"id": "tzoff-58",
+"family": "tzoff",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the standard-time (non-daylight-saving) UTC offset of the IANA time zone \"Pacific/Pohnpei\"? Reply with only the offset, like +5:30 or -7.",
+"truth": "660"
+},
+{
+"id": "tzoff-59",
+"family": "tzoff",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the standard-time (non-daylight-saving) UTC offset of the IANA time zone \"Atlantic/Canary\"? Reply with only the offset, like +5:30 or -7.",
+"truth": "0"
+},
+{
+"id": "tzoff-60",
+"family": "tzoff",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the standard-time (non-daylight-saving) UTC offset of the IANA time zone \"Asia/Choibalsan\"? Reply with only the offset, like +5:30 or -7.",
+"truth": "480"
+},
+{
+"id": "tzoff-61",
+"family": "tzoff",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the standard-time (non-daylight-saving) UTC offset of the IANA time zone \"Australia/Tasmania\"? Reply with only the offset, like +5:30 or -7.",
+"truth": "600"
+},
+{
+"id": "tzoff-62",
+"family": "tzoff",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the standard-time (non-daylight-saving) UTC offset of the IANA time zone \"Asia/Yakutsk\"? Reply with only the offset, like +5:30 or -7.",
+"truth": "540"
+},
+{
+"id": "tzoff-63",
+"family": "tzoff",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the standard-time (non-daylight-saving) UTC offset of the IANA time zone \"Asia/Aden\"? Reply with only the offset, like +5:30 or -7.",
+"truth": "180"
+},
+{
+"id": "tzoff-64",
+"family": "tzoff",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the standard-time (non-daylight-saving) UTC offset of the IANA time zone \"Asia/Vientiane\"? Reply with only the offset, like +5:30 or -7.",
+"truth": "420"
+},
+{
+"id": "tzoff-65",
+"family": "tzoff",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the standard-time (non-daylight-saving) UTC offset of the IANA time zone \"Antarctica/Davis\"? Reply with only the offset, like +5:30 or -7.",
+"truth": "420"
+},
+{
+"id": "tzoff-66",
+"family": "tzoff",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the standard-time (non-daylight-saving) UTC offset of the IANA time zone \"America/Regina\"? Reply with only the offset, like +5:30 or -7.",
+"truth": "-360"
+},
+{
+"id": "tzoff-67",
+"family": "tzoff",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the standard-time (non-daylight-saving) UTC offset of the IANA time zone \"Asia/Kabul\"? Reply with only the offset, like +5:30 or -7.",
+"truth": "270"
+},
+{
+"id": "tzoff-68",
+"family": "tzoff",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the standard-time (non-daylight-saving) UTC offset of the IANA time zone \"America/Cayenne\"? Reply with only the offset, like +5:30 or -7.",
+"truth": "-180"
+},
+{
+"id": "tzoff-69",
+"family": "tzoff",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the standard-time (non-daylight-saving) UTC offset of the IANA time zone \"America/Detroit\"? Reply with only the offset, like +5:30 or -7.",
+"truth": "-300"
+},
+{
+"id": "tzoff-70",
+"family": "tzoff",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the standard-time (non-daylight-saving) UTC offset of the IANA time zone \"America/Rio_Branco\"? Reply with only the offset, like +5:30 or -7.",
+"truth": "-300"
+},
+{
+"id": "tzoff-71",
+"family": "tzoff",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the standard-time (non-daylight-saving) UTC offset of the IANA time zone \"Asia/Pyongyang\"? Reply with only the offset, like +5:30 or -7.",
+"truth": "540"
+},
+{
+"id": "tzoff-72",
+"family": "tzoff",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the standard-time (non-daylight-saving) UTC offset of the IANA time zone \"America/Maceio\"? Reply with only the offset, like +5:30 or -7.",
+"truth": "-180"
+},
+{
+"id": "tzoff-73",
+"family": "tzoff",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the standard-time (non-daylight-saving) UTC offset of the IANA time zone \"Africa/Asmara\"? Reply with only the offset, like +5:30 or -7.",
+"truth": "180"
+},
+{
+"id": "tzoff-74",
+"family": "tzoff",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the standard-time (non-daylight-saving) UTC offset of the IANA time zone \"America/Argentina/Tucuman\"? Reply with only the offset, like +5:30 or -7.",
+"truth": "-180"
+},
+{
+"id": "tzoff-75",
+"family": "tzoff",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the standard-time (non-daylight-saving) UTC offset of the IANA time zone \"America/Bahia_Banderas\"? Reply with only the offset, like +5:30 or -7.",
+"truth": "-360"
+},
+{
+"id": "tzoff-76",
+"family": "tzoff",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the standard-time (non-daylight-saving) UTC offset of the IANA time zone \"America/Jujuy\"? Reply with only the offset, like +5:30 or -7.",
+"truth": "-180"
+},
+{
+"id": "tzoff-77",
+"family": "tzoff",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the standard-time (non-daylight-saving) UTC offset of the IANA time zone \"America/Nome\"? Reply with only the offset, like +5:30 or -7.",
+"truth": "-540"
+},
+{
+"id": "tzoff-78",
+"family": "tzoff",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the standard-time (non-daylight-saving) UTC offset of the IANA time zone \"America/North_Dakota/Beulah\"? Reply with only the offset, like +5:30 or -7.",
+"truth": "-360"
+},
+{
+"id": "tzoff-79",
+"family": "tzoff",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the standard-time (non-daylight-saving) UTC offset of the IANA time zone \"Europe/Oslo\"? Reply with only the offset, like +5:30 or -7.",
+"truth": "60"
+},
+{
+"id": "tzoff-80",
+"family": "tzoff",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the standard-time (non-daylight-saving) UTC offset of the IANA time zone \"America/Rankin_Inlet\"? Reply with only the offset, like +5:30 or -7.",
+"truth": "-360"
+},
+{
+"id": "tzoff-81",
+"family": "tzoff",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the standard-time (non-daylight-saving) UTC offset of the IANA time zone \"Pacific/Wake\"? Reply with only the offset, like +5:30 or -7.",
+"truth": "720"
+},
+{
+"id": "tzoff-82",
+"family": "tzoff",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the standard-time (non-daylight-saving) UTC offset of the IANA time zone \"Africa/Ouagadougou\"? Reply with only the offset, like +5:30 or -7.",
+"truth": "0"
+},
+{
+"id": "tzoff-83",
+"family": "tzoff",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the standard-time (non-daylight-saving) UTC offset of the IANA time zone \"America/North_Dakota/Center\"? Reply with only the offset, like +5:30 or -7.",
+"truth": "-360"
+},
+{
+"id": "tzoff-84",
+"family": "tzoff",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the standard-time (non-daylight-saving) UTC offset of the IANA time zone \"Europe/Mariehamn\"? Reply with only the offset, like +5:30 or -7.",
+"truth": "120"
+},
+{
+"id": "tzoff-85",
+"family": "tzoff",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the standard-time (non-daylight-saving) UTC offset of the IANA time zone \"Asia/Tel_Aviv\"? Reply with only the offset, like +5:30 or -7.",
+"truth": "120"
+},
+{
+"id": "tzoff-86",
+"family": "tzoff",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the standard-time (non-daylight-saving) UTC offset of the IANA time zone \"Africa/Dar_es_Salaam\"? Reply with only the offset, like +5:30 or -7.",
+"truth": "180"
+},
+{
+"id": "tzoff-87",
+"family": "tzoff",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the standard-time (non-daylight-saving) UTC offset of the IANA time zone \"Europe/Zurich\"? Reply with only the offset, like +5:30 or -7.",
+"truth": "60"
+},
+{
+"id": "tzoff-88",
+"family": "tzoff",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the standard-time (non-daylight-saving) UTC offset of the IANA time zone \"Europe/Samara\"? Reply with only the offset, like +5:30 or -7.",
+"truth": "240"
+},
+{
+"id": "tzoff-89",
+"family": "tzoff",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the standard-time (non-daylight-saving) UTC offset of the IANA time zone \"America/Bogota\"? Reply with only the offset, like +5:30 or -7.",
+"truth": "-300"
+},
+{
+"id": "tzoff-90",
+"family": "tzoff",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the standard-time (non-daylight-saving) UTC offset of the IANA time zone \"America/Bahia\"? Reply with only the offset, like +5:30 or -7.",
+"truth": "-180"
+},
+{
+"id": "tzoff-91",
+"family": "tzoff",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the standard-time (non-daylight-saving) UTC offset of the IANA time zone \"Asia/Phnom_Penh\"? Reply with only the offset, like +5:30 or -7.",
+"truth": "420"
+},
+{
+"id": "tzoff-92",
+"family": "tzoff",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the standard-time (non-daylight-saving) UTC offset of the IANA time zone \"America/Lower_Princes\"? Reply with only the offset, like +5:30 or -7.",
+"truth": "-240"
+},
+{
+"id": "tzoff-93",
+"family": "tzoff",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the standard-time (non-daylight-saving) UTC offset of the IANA time zone \"America/Porto_Velho\"? Reply with only the offset, like +5:30 or -7.",
+"truth": "-240"
+},
+{
+"id": "tzoff-94",
+"family": "tzoff",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the standard-time (non-daylight-saving) UTC offset of the IANA time zone \"America/St_Barthelemy\"? Reply with only the offset, like +5:30 or -7.",
+"truth": "-240"
+},
+{
+"id": "tzoff-95",
+"family": "tzoff",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the standard-time (non-daylight-saving) UTC offset of the IANA time zone \"Asia/Katmandu\"? Reply with only the offset, like +5:30 or -7.",
+"truth": "345"
+},
+{
+"id": "tzoff-96",
+"family": "tzoff",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the standard-time (non-daylight-saving) UTC offset of the IANA time zone \"America/Argentina/Rio_Gallegos\"? Reply with only the offset, like +5:30 or -7.",
+"truth": "-180"
+},
+{
+"id": "tzoff-97",
+"family": "tzoff",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the standard-time (non-daylight-saving) UTC offset of the IANA time zone \"America/Managua\"? Reply with only the offset, like +5:30 or -7.",
+"truth": "-360"
+},
+{
+"id": "tzoff-98",
+"family": "tzoff",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the standard-time (non-daylight-saving) UTC offset of the IANA time zone \"Pacific/Bougainville\"? Reply with only the offset, like +5:30 or -7.",
+"truth": "660"
+},
+{
+"id": "tzoff-99",
+"family": "tzoff",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the standard-time (non-daylight-saving) UTC offset of the IANA time zone \"Asia/Bahrain\"? Reply with only the offset, like +5:30 or -7.",
+"truth": "180"
+},
+{
+"id": "tzoff-100",
+"family": "tzoff",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the standard-time (non-daylight-saving) UTC offset of the IANA time zone \"Europe/Berlin\"? Reply with only the offset, like +5:30 or -7.",
+"truth": "60"
+},
+{
+"id": "tzoff-101",
+"family": "tzoff",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the standard-time (non-daylight-saving) UTC offset of the IANA time zone \"America/Guayaquil\"? Reply with only the offset, like +5:30 or -7.",
+"truth": "-300"
+},
+{
+"id": "tzoff-102",
+"family": "tzoff",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the standard-time (non-daylight-saving) UTC offset of the IANA time zone \"Africa/Harare\"? Reply with only the offset, like +5:30 or -7.",
+"truth": "120"
+},
+{
+"id": "tzoff-103",
+"family": "tzoff",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the standard-time (non-daylight-saving) UTC offset of the IANA time zone \"America/Menominee\"? Reply with only the offset, like +5:30 or -7.",
+"truth": "-360"
+},
+{
+"id": "tzoff-104",
+"family": "tzoff",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the standard-time (non-daylight-saving) UTC offset of the IANA time zone \"Pacific/Efate\"? Reply with only the offset, like +5:30 or -7.",
+"truth": "660"
+},
+{
+"id": "tzoff-105",
+"family": "tzoff",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the standard-time (non-daylight-saving) UTC offset of the IANA time zone \"Asia/Ho_Chi_Minh\"? Reply with only the offset, like +5:30 or -7.",
+"truth": "420"
+},
+{
+"id": "tzoff-106",
+"family": "tzoff",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the standard-time (non-daylight-saving) UTC offset of the IANA time zone \"Europe/Belgrade\"? Reply with only the offset, like +5:30 or -7.",
+"truth": "60"
+},
+{
+"id": "tzoff-107",
+"family": "tzoff",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the standard-time (non-daylight-saving) UTC offset of the IANA time zone \"Africa/Lusaka\"? Reply with only the offset, like +5:30 or -7.",
+"truth": "120"
+},
+{
+"id": "tzoff-108",
+"family": "tzoff",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the standard-time (non-daylight-saving) UTC offset of the IANA time zone \"Pacific/Noumea\"? Reply with only the offset, like +5:30 or -7.",
+"truth": "660"
+},
+{
+"id": "tzoff-109",
+"family": "tzoff",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the standard-time (non-daylight-saving) UTC offset of the IANA time zone \"America/St_Thomas\"? Reply with only the offset, like +5:30 or -7.",
+"truth": "-240"
+},
+{
+"id": "tzoff-110",
+"family": "tzoff",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the standard-time (non-daylight-saving) UTC offset of the IANA time zone \"America/New_York\"? Reply with only the offset, like +5:30 or -7.",
+"truth": "-300"
+},
+{
+"id": "tzoff-111",
+"family": "tzoff",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the standard-time (non-daylight-saving) UTC offset of the IANA time zone \"America/Martinique\"? Reply with only the offset, like +5:30 or -7.",
+"truth": "-240"
+},
+{
+"id": "tzoff-112",
+"family": "tzoff",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the standard-time (non-daylight-saving) UTC offset of the IANA time zone \"America/Tijuana\"? Reply with only the offset, like +5:30 or -7.",
+"truth": "-480"
+},
+{
+"id": "tzoff-113",
+"family": "tzoff",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the standard-time (non-daylight-saving) UTC offset of the IANA time zone \"America/Anchorage\"? Reply with only the offset, like +5:30 or -7.",
+"truth": "-540"
+},
+{
+"id": "tzoff-114",
+"family": "tzoff",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the standard-time (non-daylight-saving) UTC offset of the IANA time zone \"Pacific/Rarotonga\"? Reply with only the offset, like +5:30 or -7.",
+"truth": "-600"
+},
+{
+"id": "tzoff-115",
+"family": "tzoff",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the standard-time (non-daylight-saving) UTC offset of the IANA time zone \"Asia/Macao\"? Reply with only the offset, like +5:30 or -7.",
+"truth": "480"
+},
+{
+"id": "tzoff-116",
+"family": "tzoff",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the standard-time (non-daylight-saving) UTC offset of the IANA time zone \"Asia/Bangkok\"? Reply with only the offset, like +5:30 or -7.",
+"truth": "420"
+},
+{
+"id": "tzoff-117",
+"family": "tzoff",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the standard-time (non-daylight-saving) UTC offset of the IANA time zone \"Asia/Atyrau\"? Reply with only the offset, like +5:30 or -7.",
+"truth": "300"
+},
+{
+"id": "tzoff-118",
+"family": "tzoff",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the standard-time (non-daylight-saving) UTC offset of the IANA time zone \"Europe/Riga\"? Reply with only the offset, like +5:30 or -7.",
+"truth": "120"
+},
+{
+"id": "tzoff-119",
+"family": "tzoff",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the standard-time (non-daylight-saving) UTC offset of the IANA time zone \"America/Nuuk\"? Reply with only the offset, like +5:30 or -7.",
+"truth": "-120"
+},
+{
+"id": "tzoff-120",
+"family": "tzoff",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the standard-time (non-daylight-saving) UTC offset of the IANA time zone \"America/Argentina/Jujuy\"? Reply with only the offset, like +5:30 or -7.",
+"truth": "-180"
+},
+{
+"id": "tzoff-121",
+"family": "tzoff",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the standard-time (non-daylight-saving) UTC offset of the IANA time zone \"Asia/Baku\"? Reply with only the offset, like +5:30 or -7.",
+"truth": "240"
+},
+{
+"id": "tzoff-122",
+"family": "tzoff",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the standard-time (non-daylight-saving) UTC offset of the IANA time zone \"Pacific/Gambier\"? Reply with only the offset, like +5:30 or -7.",
+"truth": "-540"
+},
+{
+"id": "tzoff-123",
+"family": "tzoff",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the standard-time (non-daylight-saving) UTC offset of the IANA time zone \"Australia/NSW\"? Reply with only the offset, like +5:30 or -7.",
+"truth": "600"
+},
+{
+"id": "tzoff-124",
+"family": "tzoff",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the standard-time (non-daylight-saving) UTC offset of the IANA time zone \"Asia/Chongqing\"? Reply with only the offset, like +5:30 or -7.",
+"truth": "480"
+},
+{
+"id": "tzoff-125",
+"family": "tzoff",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the standard-time (non-daylight-saving) UTC offset of the IANA time zone \"America/Winnipeg\"? Reply with only the offset, like +5:30 or -7.",
+"truth": "-360"
+},
+{
+"id": "tzoff-126",
+"family": "tzoff",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the standard-time (non-daylight-saving) UTC offset of the IANA time zone \"Africa/Djibouti\"? Reply with only the offset, like +5:30 or -7.",
+"truth": "180"
+},
+{
+"id": "tzoff-127",
+"family": "tzoff",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the standard-time (non-daylight-saving) UTC offset of the IANA time zone \"Europe/Budapest\"? Reply with only the offset, like +5:30 or -7.",
+"truth": "60"
+},
+{
+"id": "tzoff-128",
+"family": "tzoff",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the standard-time (non-daylight-saving) UTC offset of the IANA time zone \"America/Noronha\"? Reply with only the offset, like +5:30 or -7.",
+"truth": "-120"
+},
+{
+"id": "tzoff-129",
+"family": "tzoff",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the standard-time (non-daylight-saving) UTC offset of the IANA time zone \"Australia/Darwin\"? Reply with only the offset, like +5:30 or -7.",
+"truth": "570"
+},
+{
+"id": "tzoff-130",
+"family": "tzoff",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the standard-time (non-daylight-saving) UTC offset of the IANA time zone \"Pacific/Auckland\"? Reply with only the offset, like +5:30 or -7.",
+"truth": "720"
+},
+{
+"id": "tzoff-131",
+"family": "tzoff",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the standard-time (non-daylight-saving) UTC offset of the IANA time zone \"America/Buenos_Aires\"? Reply with only the offset, like +5:30 or -7.",
+"truth": "-180"
+},
+{
+"id": "tzoff-132",
+"family": "tzoff",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the standard-time (non-daylight-saving) UTC offset of the IANA time zone \"Asia/Tokyo\"? Reply with only the offset, like +5:30 or -7.",
+"truth": "540"
+},
+{
+"id": "tzoff-133",
+"family": "tzoff",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the standard-time (non-daylight-saving) UTC offset of the IANA time zone \"Asia/Magadan\"? Reply with only the offset, like +5:30 or -7.",
+"truth": "660"
+},
+{
+"id": "tzoff-134",
+"family": "tzoff",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the standard-time (non-daylight-saving) UTC offset of the IANA time zone \"Europe/Sofia\"? Reply with only the offset, like +5:30 or -7.",
+"truth": "120"
+},
+{
+"id": "tzoff-135",
+"family": "tzoff",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the standard-time (non-daylight-saving) UTC offset of the IANA time zone \"Europe/Uzhgorod\"? Reply with only the offset, like +5:30 or -7.",
+"truth": "120"
+},
+{
+"id": "tzoff-136",
+"family": "tzoff",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the standard-time (non-daylight-saving) UTC offset of the IANA time zone \"Africa/Ndjamena\"? Reply with only the offset, like +5:30 or -7.",
+"truth": "60"
+},
+{
+"id": "tzoff-137",
+"family": "tzoff",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the standard-time (non-daylight-saving) UTC offset of the IANA time zone \"Africa/Lome\"? Reply with only the offset, like +5:30 or -7.",
+"truth": "0"
+},
+{
+"id": "tzoff-138",
+"family": "tzoff",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the standard-time (non-daylight-saving) UTC offset of the IANA time zone \"Africa/Nairobi\"? Reply with only the offset, like +5:30 or -7.",
+"truth": "180"
+},
+{
+"id": "tzoff-139",
+"family": "tzoff",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the standard-time (non-daylight-saving) UTC offset of the IANA time zone \"Pacific/Palau\"? Reply with only the offset, like +5:30 or -7.",
+"truth": "540"
+},
+{
+"id": "tzoff-140",
+"family": "tzoff",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the standard-time (non-daylight-saving) UTC offset of the IANA time zone \"America/Fort_Wayne\"? Reply with only the offset, like +5:30 or -7.",
+"truth": "-300"
+},
+{
+"id": "tzoff-141",
+"family": "tzoff",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the standard-time (non-daylight-saving) UTC offset of the IANA time zone \"Africa/Lagos\"? Reply with only the offset, like +5:30 or -7.",
+"truth": "60"
+},
+{
+"id": "tzoff-142",
+"family": "tzoff",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the standard-time (non-daylight-saving) UTC offset of the IANA time zone \"America/Santo_Domingo\"? Reply with only the offset, like +5:30 or -7.",
+"truth": "-240"
+},
+{
+"id": "tzoff-143",
+"family": "tzoff",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the standard-time (non-daylight-saving) UTC offset of the IANA time zone \"Europe/Saratov\"? Reply with only the offset, like +5:30 or -7.",
+"truth": "240"
+},
+{
+"id": "tzoff-144",
+"family": "tzoff",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the standard-time (non-daylight-saving) UTC offset of the IANA time zone \"Europe/Belfast\"? Reply with only the offset, like +5:30 or -7.",
+"truth": "0"
+},
+{
+"id": "tzoff-145",
+"family": "tzoff",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the standard-time (non-daylight-saving) UTC offset of the IANA time zone \"America/Sitka\"? Reply with only the offset, like +5:30 or -7.",
+"truth": "-540"
+},
+{
+"id": "tzoff-146",
+"family": "tzoff",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the standard-time (non-daylight-saving) UTC offset of the IANA time zone \"Asia/Kuala_Lumpur\"? Reply with only the offset, like +5:30 or -7.",
+"truth": "480"
+},
+{
+"id": "tzoff-147",
+"family": "tzoff",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the standard-time (non-daylight-saving) UTC offset of the IANA time zone \"Asia/Harbin\"? Reply with only the offset, like +5:30 or -7.",
+"truth": "480"
+},
+{
+"id": "tzoff-148",
+"family": "tzoff",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the standard-time (non-daylight-saving) UTC offset of the IANA time zone \"Europe/Ljubljana\"? Reply with only the offset, like +5:30 or -7.",
+"truth": "60"
+},
+{
+"id": "tzoff-149",
+"family": "tzoff",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the standard-time (non-daylight-saving) UTC offset of the IANA time zone \"Antarctica/South_Pole\"? Reply with only the offset, like +5:30 or -7.",
+"truth": "720"
+},
+{
+"id": "tzoff-150",
+"family": "tzoff",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the standard-time (non-daylight-saving) UTC offset of the IANA time zone \"Asia/Brunei\"? Reply with only the offset, like +5:30 or -7.",
+"truth": "480"
+},
+{
+"id": "tzoff-151",
+"family": "tzoff",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the standard-time (non-daylight-saving) UTC offset of the IANA time zone \"Asia/Pontianak\"? Reply with only the offset, like +5:30 or -7.",
+"truth": "420"
+},
+{
+"id": "tzoff-152",
+"family": "tzoff",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the standard-time (non-daylight-saving) UTC offset of the IANA time zone \"America/Ensenada\"? Reply with only the offset, like +5:30 or -7.",
+"truth": "-480"
+},
+{
+"id": "tzoff-153",
+"family": "tzoff",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the standard-time (non-daylight-saving) UTC offset of the IANA time zone \"America/Virgin\"? Reply with only the offset, like +5:30 or -7.",
+"truth": "-240"
+},
+{
+"id": "tzoff-154",
+"family": "tzoff",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the standard-time (non-daylight-saving) UTC offset of the IANA time zone \"Africa/Monrovia\"? Reply with only the offset, like +5:30 or -7.",
+"truth": "0"
+},
+{
+"id": "tzoff-155",
+"family": "tzoff",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the standard-time (non-daylight-saving) UTC offset of the IANA time zone \"Europe/Podgorica\"? Reply with only the offset, like +5:30 or -7.",
+"truth": "60"
+},
+{
+"id": "tzoff-156",
+"family": "tzoff",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the standard-time (non-daylight-saving) UTC offset of the IANA time zone \"America/Fort_Nelson\"? Reply with only the offset, like +5:30 or -7.",
+"truth": "-420"
+},
+{
+"id": "tzoff-157",
+"family": "tzoff",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the standard-time (non-daylight-saving) UTC offset of the IANA time zone \"America/Indiana/Vincennes\"? Reply with only the offset, like +5:30 or -7.",
+"truth": "-300"
+},
+{
+"id": "tzoff-158",
+"family": "tzoff",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the standard-time (non-daylight-saving) UTC offset of the IANA time zone \"Europe/Volgograd\"? Reply with only the offset, like +5:30 or -7.",
+"truth": "180"
+},
+{
+"id": "tzoff-159",
+"family": "tzoff",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the standard-time (non-daylight-saving) UTC offset of the IANA time zone \"Australia/Lindeman\"? Reply with only the offset, like +5:30 or -7.",
+"truth": "600"
+},
+{
+"id": "tzoff-160",
+"family": "tzoff",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the standard-time (non-daylight-saving) UTC offset of the IANA time zone \"America/Yellowknife\"? Reply with only the offset, like +5:30 or -7.",
+"truth": "-420"
+},
+{
+"id": "tzoff-161",
+"family": "tzoff",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the standard-time (non-daylight-saving) UTC offset of the IANA time zone \"America/Costa_Rica\"? Reply with only the offset, like +5:30 or -7.",
+"truth": "-360"
+},
+{
+"id": "tzoff-162",
+"family": "tzoff",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the standard-time (non-daylight-saving) UTC offset of the IANA time zone \"America/Porto_Acre\"? Reply with only the offset, like +5:30 or -7.",
+"truth": "-300"
+},
+{
+"id": "tzoff-163",
+"family": "tzoff",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the standard-time (non-daylight-saving) UTC offset of the IANA time zone \"Europe/Jersey\"? Reply with only the offset, like +5:30 or -7.",
+"truth": "0"
+},
+{
+"id": "tzoff-164",
+"family": "tzoff",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the standard-time (non-daylight-saving) UTC offset of the IANA time zone \"Africa/Libreville\"? Reply with only the offset, like +5:30 or -7.",
+"truth": "60"
+},
+{
+"id": "tzoff-165",
+"family": "tzoff",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the standard-time (non-daylight-saving) UTC offset of the IANA time zone \"Africa/Casablanca\"? Reply with only the offset, like +5:30 or -7.",
+"truth": "0"
+},
+{
+"id": "tzoff-166",
+"family": "tzoff",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the standard-time (non-daylight-saving) UTC offset of the IANA time zone \"Asia/Hovd\"? Reply with only the offset, like +5:30 or -7.",
+"truth": "420"
+},
+{
+"id": "tzoff-167",
+"family": "tzoff",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the standard-time (non-daylight-saving) UTC offset of the IANA time zone \"Pacific/Honolulu\"? Reply with only the offset, like +5:30 or -7.",
+"truth": "-600"
+},
+{
+"id": "tzoff-168",
+"family": "tzoff",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the standard-time (non-daylight-saving) UTC offset of the IANA time zone \"America/Dawson\"? Reply with only the offset, like +5:30 or -7.",
+"truth": "-420"
+},
+{
+"id": "tzoff-169",
+"family": "tzoff",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the standard-time (non-daylight-saving) UTC offset of the IANA time zone \"Pacific/Ponape\"? Reply with only the offset, like +5:30 or -7.",
+"truth": "660"
+},
+{
+"id": "tzoff-170",
+"family": "tzoff",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the standard-time (non-daylight-saving) UTC offset of the IANA time zone \"Australia/South\"? Reply with only the offset, like +5:30 or -7.",
+"truth": "570"
+},
+{
+"id": "tzoff-171",
+"family": "tzoff",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the standard-time (non-daylight-saving) UTC offset of the IANA time zone \"Pacific/Kwajalein\"? Reply with only the offset, like +5:30 or -7.",
+"truth": "720"
+},
+{
+"id": "tzoff-172",
+"family": "tzoff",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the standard-time (non-daylight-saving) UTC offset of the IANA time zone \"Pacific/Funafuti\"? Reply with only the offset, like +5:30 or -7.",
+"truth": "720"
+},
+{
+"id": "tzoff-173",
+"family": "tzoff",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the standard-time (non-daylight-saving) UTC offset of the IANA time zone \"Europe/Stockholm\"? Reply with only the offset, like +5:30 or -7.",
+"truth": "60"
+},
+{
+"id": "tzoff-174",
+"family": "tzoff",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the standard-time (non-daylight-saving) UTC offset of the IANA time zone \"Europe/Moscow\"? Reply with only the offset, like +5:30 or -7.",
+"truth": "180"
+},
+{
+"id": "tzoff-175",
+"family": "tzoff",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the standard-time (non-daylight-saving) UTC offset of the IANA time zone \"America/El_Salvador\"? Reply with only the offset, like +5:30 or -7.",
+"truth": "-360"
+},
+{
+"id": "tzoff-176",
+"family": "tzoff",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the standard-time (non-daylight-saving) UTC offset of the IANA time zone \"America/Atikokan\"? Reply with only the offset, like +5:30 or -7.",
+"truth": "-300"
+},
+{
+"id": "tzoff-177",
+"family": "tzoff",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the standard-time (non-daylight-saving) UTC offset of the IANA time zone \"Africa/Windhoek\"? Reply with only the offset, like +5:30 or -7.",
+"truth": "120"
+},
+{
+"id": "tzoff-178",
+"family": "tzoff",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the standard-time (non-daylight-saving) UTC offset of the IANA time zone \"Australia/Brisbane\"? Reply with only the offset, like +5:30 or -7.",
+"truth": "600"
+},
+{
+"id": "tzoff-179",
+"family": "tzoff",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the standard-time (non-daylight-saving) UTC offset of the IANA time zone \"Europe/Vaduz\"? Reply with only the offset, like +5:30 or -7.",
+"truth": "60"
+},
+{
+"id": "tzoff-180",
+"family": "tzoff",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the standard-time (non-daylight-saving) UTC offset of the IANA time zone \"America/Rosario\"? Reply with only the offset, like +5:30 or -7.",
+"truth": "-180"
+},
+{
+"id": "tzoff-181",
+"family": "tzoff",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the standard-time (non-daylight-saving) UTC offset of the IANA time zone \"America/Puerto_Rico\"? Reply with only the offset, like +5:30 or -7.",
+"truth": "-240"
+},
+{
+"id": "tzoff-182",
+"family": "tzoff",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the standard-time (non-daylight-saving) UTC offset of the IANA time zone \"Asia/Kathmandu\"? Reply with only the offset, like +5:30 or -7.",
+"truth": "345"
+},
+{
+"id": "tzoff-183",
+"family": "tzoff",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the standard-time (non-daylight-saving) UTC offset of the IANA time zone \"Europe/San_Marino\"? Reply with only the offset, like +5:30 or -7.",
+"truth": "60"
+},
+{
+"id": "tzoff-184",
+"family": "tzoff",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the standard-time (non-daylight-saving) UTC offset of the IANA time zone \"Asia/Seoul\"? Reply with only the offset, like +5:30 or -7.",
+"truth": "540"
+},
+{
+"id": "tzoff-185",
+"family": "tzoff",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the standard-time (non-daylight-saving) UTC offset of the IANA time zone \"Asia/Bishkek\"? Reply with only the offset, like +5:30 or -7.",
+"truth": "360"
+},
+{
+"id": "tzoff-186",
+"family": "tzoff",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the standard-time (non-daylight-saving) UTC offset of the IANA time zone \"America/Atka\"? Reply with only the offset, like +5:30 or -7.",
+"truth": "-600"
+},
+{
+"id": "tzoff-187",
+"family": "tzoff",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the standard-time (non-daylight-saving) UTC offset of the IANA time zone \"Asia/Macau\"? Reply with only the offset, like +5:30 or -7.",
+"truth": "480"
+},
+{
+"id": "tzoff-188",
+"family": "tzoff",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the standard-time (non-daylight-saving) UTC offset of the IANA time zone \"America/St_Vincent\"? Reply with only the offset, like +5:30 or -7.",
+"truth": "-240"
+},
+{
+"id": "tzoff-189",
+"family": "tzoff",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the standard-time (non-daylight-saving) UTC offset of the IANA time zone \"Pacific/Easter\"? Reply with only the offset, like +5:30 or -7.",
+"truth": "-360"
+},
+{
+"id": "tzoff-190",
+"family": "tzoff",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the standard-time (non-daylight-saving) UTC offset of the IANA time zone \"Pacific/Enderbury\"? Reply with only the offset, like +5:30 or -7.",
+"truth": "780"
+},
+{
+"id": "tzoff-191",
+"family": "tzoff",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the standard-time (non-daylight-saving) UTC offset of the IANA time zone \"Europe/Vilnius\"? Reply with only the offset, like +5:30 or -7.",
+"truth": "120"
+},
+{
+"id": "tzoff-192",
+"family": "tzoff",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the standard-time (non-daylight-saving) UTC offset of the IANA time zone \"America/Montreal\"? Reply with only the offset, like +5:30 or -7.",
+"truth": "-300"
+},
+{
+"id": "tzoff-193",
+"family": "tzoff",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the standard-time (non-daylight-saving) UTC offset of the IANA time zone \"Asia/Chungking\"? Reply with only the offset, like +5:30 or -7.",
+"truth": "480"
+},
+{
+"id": "tzoff-194",
+"family": "tzoff",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the standard-time (non-daylight-saving) UTC offset of the IANA time zone \"Asia/Nicosia\"? Reply with only the offset, like +5:30 or -7.",
+"truth": "120"
+},
+{
+"id": "tzoff-195",
+"family": "tzoff",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the standard-time (non-daylight-saving) UTC offset of the IANA time zone \"Asia/Thimbu\"? Reply with only the offset, like +5:30 or -7.",
+"truth": "360"
+},
+{
+"id": "tzoff-196",
+"family": "tzoff",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the standard-time (non-daylight-saving) UTC offset of the IANA time zone \"Asia/Karachi\"? Reply with only the offset, like +5:30 or -7.",
+"truth": "300"
+},
+{
+"id": "tzoff-197",
+"family": "tzoff",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the standard-time (non-daylight-saving) UTC offset of the IANA time zone \"Pacific/Pago_Pago\"? Reply with only the offset, like +5:30 or -7.",
+"truth": "-660"
+},
+{
+"id": "tzoff-198",
+"family": "tzoff",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the standard-time (non-daylight-saving) UTC offset of the IANA time zone \"Atlantic/St_Helena\"? Reply with only the offset, like +5:30 or -7.",
+"truth": "0"
+},
+{
+"id": "tzoff-199",
+"family": "tzoff",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the standard-time (non-daylight-saving) UTC offset of the IANA time zone \"America/North_Dakota/New_Salem\"? Reply with only the offset, like +5:30 or -7.",
+"truth": "-360"
+}
+]
+}
