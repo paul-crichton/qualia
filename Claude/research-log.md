@@ -240,3 +240,10 @@ M1a (untrained impairment sense, Qwen-7B) is now running on the 4090; M0 is runn
 - Held-out self-check AUROC 0.717 → 0.766 (+0.049 [+0.024, +0.072]), matching confidence (0.784; CI includes 0) and beating outcome-label training (0.748).
 - Training integrates what prompting couldn't (T1: +0.009).
 - Next (M1 proper): keep the answer text fixed while the internal state varies, to separate state-sensing from text-checking.
+
+**M1f: fixed text, disrupted processing.**
+- Null for both arms.
+- Noise cuts the model's probability of its own fixed answer by about e³, but the untrained self-check still says "Yes" (+4.4), and item-level disruption doesn't predict report change (ρ = 0.003; trained +0.04, CI includes 0).
+- The trained arm barely escaped the collapse threshold, and its clean AUROC fell in the multi-turn format.
+- So the self-check reads text, not state. M1e's integration likely runs through text features.
+- M1 needs interventions in training, or an explicit wire.
