@@ -247,3 +247,9 @@ M1a (untrained impairment sense, Qwen-7B) is now running on the 4090; M0 is runn
 - The trained arm barely escaped the collapse threshold, and its clean AUROC fell in the multi-turn format.
 - So the self-check reads text, not state. M1e's integration likely runs through text features.
 - M1 needs interventions in training, or an explicit wire.
+
+**M1g: interventional training of the self-check.**
+- The pre-registered item-level state-sensing fails at all three mechanisms, even in distribution. Clean self-assessment drops 0.74 → 0.57.
+- **Exploratory:** the trained report acquired a condition-level alarm that transfers to held-out late-layer noise. The untrained report doesn't move (+0.00) while the trained one drops −0.69 (1.2 SD).
+- "Something is wrong" transfers; "how wrong" does not.
+- Next: confirmatory test with a sham-perturbation control.
