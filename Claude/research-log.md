@@ -298,3 +298,10 @@ M1a (untrained impairment sense, Qwen-7B) is now running on the 4090; M0 is runn
 - L1 replicates narrowly (0.482); I1 fails again (0.526).
 - Item-level ρ(Δz, Δs) +0.44 under damping (exploratory; near a collapse cliff).
 - Next: multi-mechanism training with held-out mechanisms.
+
+**M1k (Mac, Gemma-4-E2B): replication fails; exploratory surprise.**
+- Seeds 1 and 2 were excluded by the collapse rule: LoRA on all layers made answers fragile, and targets saturated at the clip. K2 and K3 fail.
+- NDeep architectural check confirmed (Δz exactly 0 while the answer is damaged).
+- Exploratory: untrained Gemma's self-check is natively damage-sensitive with the text fixed (N-late −4.4, N-mid −3.1) and weakly perturbation-sensitive (patch leakage 0.17 / 0.07; post-answer shams −0.3 / −0.7).
+- Hypothesis: KV sharing makes the report read the same bottleneck as the answer.
+- Next: matched-damage Gemma vs Qwen, plus a KV-bottleneck ablation; restrict the LoRA, with a clean-Δs validity rule.

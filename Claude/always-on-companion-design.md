@@ -433,7 +433,7 @@ Ranked roughly by plausibility × impact ÷ cost. Each has a pre-registrable fir
 - The always-on system then supplies an endless stream of *natural* interventions with measurable consequences: every nightly adapter, merge, quantisation change and rolled-back bad update.
 - **The breakthrough version:** a monitor trained on its own life's history of real self-modifications.
 
-**2. Architectural blindsight: mapping reportable vs unreportable state.** *Partly measured by M1k.*
+**2. Architectural blindsight and alignment: mapping reportable vs unreportable state.** *Partly measured by M1k.* M1k also found, exploratorily, that *untrained* Gemma's self-check is natively damage-sensitive and only weakly perturbation-sensitive (17% leakage vs Qwen's 42% after training). A candidate cause: the KV bottleneck makes the answer and the report read the same channel.
 - In KV-shared models, damage at layers ≥15 of earlier tokens is provably invisible to later tokens. That gives a ground-truth map, from the architecture itself, of what a model *could* ever report about its own processing.
 - Tests:
   - Which kinds of answer failure originate in the invisible layers?
