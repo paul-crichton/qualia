@@ -279,3 +279,10 @@ M1a (untrained impairment sense, Qwen-7B) is now running on the 4090; M0 is runn
 - Seeds 3–5 with fresh noise: ShamLate / N-late 0.358 [0.336, 0.380]; held-out damage −1.04 (untrained +0.05); trained sham −0.08.
 - The first replicated self-monitoring positive (fixed text, held-out families, layers and sham site).
 - Open: item-level grading, the positional confound, other damage types, a felt-impairment readout.
+
+**M1j: position-matched patched sham. Primary J1 fails.**
+- Same noise and prefix positions, erased one layer up so the answer is exactly unchanged.
+- PatchLate moves the trained report 0.60 [0.58, 0.61] as much as real late damage (−0.48 vs −0.81). PatchMid 0.09 passes, but that patch removes far more downstream perturbation.
+- M1i's I1–I3 replicate a third time (I1 0.43).
+- The alarm is mostly perturbation-of-question/answer-processing, only partly consequence-weighted.
+- Next: patched shams as training negatives.
