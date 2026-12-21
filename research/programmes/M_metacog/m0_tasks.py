@@ -73,9 +73,13 @@ Md Mendelevium,No Nobelium,Lr Lawrencium,Rf Rutherfordium,Db Dubnium,Sg Seaborgi
 Ds Darmstadtium,Rg Roentgenium,Cn Copernicium,Nh Nihonium,Fl Flerovium,Mc Moscovium,Lv Livermorium,Ts Tennessine,Og Oganesson"""
 
 
-def words():
-    import e1e_error_prediction as E
-    return E.words()
+def words():  # identical to e1e_error_prediction.words(), without importing the MLX-side modules
+    import concepts as C
+    ws = sorted({c for c, _ in C.all_concepts() if c.isalpha()})
+    extra = ["strawberry", "banana", "mississippi", "bookkeeper", "committee", "balloon", "assessment", "parallel",
+             "occurrence", "necessary", "embarrass", "possession", "sleepless", "tennessee", "coffee", "letter",
+             "address", "success", "giraffe", "pepper", "rhythm", "queue", "kayak", "level", "difference"]
+    return sorted(set(ws + extra))
 
 
 def _norm(s):
