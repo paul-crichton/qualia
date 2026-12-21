@@ -42,8 +42,9 @@ def main():
     ap.add_argument("--smoke", action="store_true")
     ap.add_argument("--out", default=str(RESEARCH / "runs"))
     ap.add_argument("--model", default=r"E:\Qualia\hf_cache\models--tomg-group-umd--huginn-0125\snapshots\bb6621b65e90b6a4b9b29ef88dc83866d450470c")
+    ap.add_argument("--device", default="cuda", help="cuda (primary, 4090) or mps (Mac replication)")
     args = ap.parse_args()
-    dev = "cuda"
+    dev = args.device
     from transformers import AutoTokenizer
     from transformers.dynamic_module_utils import get_class_from_dynamic_module
     tok = AutoTokenizer.from_pretrained(args.model, trust_remote_code=True)
@@ -60,7 +61,8 @@ def main():
     prompts = [("reasoning", p) for p in REASONING] + [("control", p) for p in CONTROL]
     if args.smoke:
         prompts = prompts[:2] + prompts[20:22]
-    rec = RunRecorder(args.out, "C2_huginn_time" + ("_smoke" if args.smoke else ""), PROTOCOL, {**vars(args), "depths": DEPTHS})
+    tag = "" if dev == "cuda" else f"_{dev}"
+    rec = RunRecorder(args.out, "C2_huginn_time" + tag + ("_smoke" if args.smoke else ""), PROTOCOL, {**vars(args), "depths": DEPTHS})
 
     @torch.no_grad()
     def prefix_then_suffix(pre_ids, suf_ids, K):

@@ -51,3 +51,6 @@
 | | self − other | −0.034 [−0.20, 0.12] | −0.027 [−0.21, 0.14] |
 
 Gemma's self-advantage **survives** controlling for its own confidence on the test question. Its in-context judgement of "will this one go wrong for this assistant?" uses something beyond the answer-confidence signal, most plausibly recognising its own failure patterns in the examples it is shown. gpt-oss shows no self-advantage either way. This is still consistent with self-simulation rather than introspection, but it is the most robust self-specific effect in Programme E so far. **The next test is replication with a different small/large pair** (e.g. Qwen-7B vs a 32B model on paulpc).
+
+## Update: replication failed (E1e-r)
+On five new task families (results/E1e_r_new_tasks.md), Gemma's self-advantage was −0.043 [−0.166, +0.083]. By E1e-r's pre-registered rule, the effect above is treated as **task-specific and not built on**. The privileged-information result (own confidence beats outsiders) did replicate.

@@ -128,3 +128,20 @@ Committed to `main`.
 - `out-of-the-box-ideas.md`;
 - `things-to-build.md`;
 - `wild-consciousness-probes.md`. My top pick is Huginn subjective time: does "did that take you long to think about?" track the hidden recurrence depth?
+
+### 2026-12-20 (late): E1e-r and W1
+
+**E1e-r: Gemma's error-prediction self-advantage does not replicate** on five new task families (−0.04 [−0.17, +0.08]). Pre-registered consequence: treat it as task-specific and don't build on it.
+- What does replicate: own token confidence beats any outsider at predicting own errors. The information is privileged.
+- Gemma's zero-shot self-report tracked its confidence on the new tasks (+0.31) but not on the old ones. That's inconsistent.
+
+**W1 attentional blink: none** (Gemma at ceiling; gpt-oss flat).
+- The models' errors are order swaps spread across lags, unlike humans.
+- No serial access bottleneck: whatever produces the blink in humans isn't there.
+
+**Programme E after a full day:**
+- One durable fact: models carry privileged information about themselves (their own likelihoods and confidence) that outsiders lack.
+- Every attempt to find it *reported* — self-prediction, self-recognition, error prediction, zero-shot self-report — has been null, deflated (E1f), or failed to replicate (E1e-r).
+- That consistent gap is the result. The constructive next step is to try to *build* the missing wire (things-to-build #4), not to keep looking for it.
+
+**Mac:** Huginn weights copied and checksum-verified (`~/qualia_models/huginn-0125`), and PyTorch/MPS is ready for a C2 replication if wanted.
