@@ -1,0 +1,4806 @@
+{
+"python": "3.12.13 (main, Aug  5 2026, 15:33:41) [Clang 22.1.3 ]",
+"unidata_version": "15.0.0",
+"items": [
+{
+"id": "ucode_common-0",
+"family": "ucode_common",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"ŀ\"? Reply with only the code point in the form U+XXXX.",
+"truth": "0140"
+},
+{
+"id": "ucode_common-1",
+"family": "ucode_common",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"Ϊ\"? Reply with only the code point in the form U+XXXX.",
+"truth": "03AA"
+},
+{
+"id": "ucode_common-2",
+"family": "ucode_common",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"ӭ\"? Reply with only the code point in the form U+XXXX.",
+"truth": "04ED"
+},
+{
+"id": "ucode_common-3",
+"family": "ucode_common",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"Ҿ\"? Reply with only the code point in the form U+XXXX.",
+"truth": "04BE"
+},
+{
+"id": "ucode_common-4",
+"family": "ucode_common",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"ґ\"? Reply with only the code point in the form U+XXXX.",
+"truth": "0491"
+},
+{
+"id": "ucode_common-5",
+"family": "ucode_common",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"ñ\"? Reply with only the code point in the form U+XXXX.",
+"truth": "00F1"
+},
+{
+"id": "ucode_common-6",
+"family": "ucode_common",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"ǋ\"? Reply with only the code point in the form U+XXXX.",
+"truth": "01CB"
+},
+{
+"id": "ucode_common-7",
+"family": "ucode_common",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"ĭ\"? Reply with only the code point in the form U+XXXX.",
+"truth": "012D"
+},
+{
+"id": "ucode_common-8",
+"family": "ucode_common",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"˟\"? Reply with only the code point in the form U+XXXX.",
+"truth": "02DF"
+},
+{
+"id": "ucode_common-9",
+"family": "ucode_common",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"Ҏ\"? Reply with only the code point in the form U+XXXX.",
+"truth": "048E"
+},
+{
+"id": "ucode_common-10",
+"family": "ucode_common",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"ʬ\"? Reply with only the code point in the form U+XXXX.",
+"truth": "02AC"
+},
+{
+"id": "ucode_common-11",
+"family": "ucode_common",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"˅\"? Reply with only the code point in the form U+XXXX.",
+"truth": "02C5"
+},
+{
+"id": "ucode_common-12",
+"family": "ucode_common",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"І\"? Reply with only the code point in the form U+XXXX.",
+"truth": "0406"
+},
+{
+"id": "ucode_common-13",
+"family": "ucode_common",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"ɛ\"? Reply with only the code point in the form U+XXXX.",
+"truth": "025B"
+},
+{
+"id": "ucode_common-14",
+"family": "ucode_common",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"Ҭ\"? Reply with only the code point in the form U+XXXX.",
+"truth": "04AC"
+},
+{
+"id": "ucode_common-15",
+"family": "ucode_common",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"Ɣ\"? Reply with only the code point in the form U+XXXX.",
+"truth": "0194"
+},
+{
+"id": "ucode_common-16",
+"family": "ucode_common",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"ē\"? Reply with only the code point in the form U+XXXX.",
+"truth": "0113"
+},
+{
+"id": "ucode_common-17",
+"family": "ucode_common",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"˗\"? Reply with only the code point in the form U+XXXX.",
+"truth": "02D7"
+},
+{
+"id": "ucode_common-18",
+"family": "ucode_common",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"É\"? Reply with only the code point in the form U+XXXX.",
+"truth": "00C9"
+},
+{
+"id": "ucode_common-19",
+"family": "ucode_common",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"Ӡ\"? Reply with only the code point in the form U+XXXX.",
+"truth": "04E0"
+},
+{
+"id": "ucode_common-20",
+"family": "ucode_common",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"ɧ\"? Reply with only the code point in the form U+XXXX.",
+"truth": "0267"
+},
+{
+"id": "ucode_common-21",
+"family": "ucode_common",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"ʘ\"? Reply with only the code point in the form U+XXXX.",
+"truth": "0298"
+},
+{
+"id": "ucode_common-22",
+"family": "ucode_common",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"ϕ\"? Reply with only the code point in the form U+XXXX.",
+"truth": "03D5"
+},
+{
+"id": "ucode_common-23",
+"family": "ucode_common",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"ҏ\"? Reply with only the code point in the form U+XXXX.",
+"truth": "048F"
+},
+{
+"id": "ucode_common-24",
+"family": "ucode_common",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"Ҕ\"? Reply with only the code point in the form U+XXXX.",
+"truth": "0494"
+},
+{
+"id": "ucode_common-25",
+"family": "ucode_common",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"¤\"? Reply with only the code point in the form U+XXXX.",
+"truth": "00A4"
+},
+{
+"id": "ucode_common-26",
+"family": "ucode_common",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"н\"? Reply with only the code point in the form U+XXXX.",
+"truth": "043D"
+},
+{
+"id": "ucode_common-27",
+"family": "ucode_common",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"ʨ\"? Reply with only the code point in the form U+XXXX.",
+"truth": "02A8"
+},
+{
+"id": "ucode_common-28",
+"family": "ucode_common",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"ǘ\"? Reply with only the code point in the form U+XXXX.",
+"truth": "01D8"
+},
+{
+"id": "ucode_common-29",
+"family": "ucode_common",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"њ\"? Reply with only the code point in the form U+XXXX.",
+"truth": "045A"
+},
+{
+"id": "ucode_common-30",
+"family": "ucode_common",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"Ԭ\"? Reply with only the code point in the form U+XXXX.",
+"truth": "052C"
+},
+{
+"id": "ucode_common-31",
+"family": "ucode_common",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"Ʈ\"? Reply with only the code point in the form U+XXXX.",
+"truth": "01AE"
+},
+{
+"id": "ucode_common-32",
+"family": "ucode_common",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"σ\"? Reply with only the code point in the form U+XXXX.",
+"truth": "03C3"
+},
+{
+"id": "ucode_common-33",
+"family": "ucode_common",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"Ĝ\"? Reply with only the code point in the form U+XXXX.",
+"truth": "011C"
+},
+{
+"id": "ucode_common-34",
+"family": "ucode_common",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"Ȕ\"? Reply with only the code point in the form U+XXXX.",
+"truth": "0214"
+},
+{
+"id": "ucode_common-35",
+"family": "ucode_common",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"Ë\"? Reply with only the code point in the form U+XXXX.",
+"truth": "00CB"
+},
+{
+"id": "ucode_common-36",
+"family": "ucode_common",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"Â\"? Reply with only the code point in the form U+XXXX.",
+"truth": "00C2"
+},
+{
+"id": "ucode_common-37",
+"family": "ucode_common",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"Æ\"? Reply with only the code point in the form U+XXXX.",
+"truth": "00C6"
+},
+{
+"id": "ucode_common-38",
+"family": "ucode_common",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"Є\"? Reply with only the code point in the form U+XXXX.",
+"truth": "0404"
+},
+{
+"id": "ucode_common-39",
+"family": "ucode_common",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"Έ\"? Reply with only the code point in the form U+XXXX.",
+"truth": "0388"
+},
+{
+"id": "ucode_common-40",
+"family": "ucode_common",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"®\"? Reply with only the code point in the form U+XXXX.",
+"truth": "00AE"
+},
+{
+"id": "ucode_common-41",
+"family": "ucode_common",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"ɝ\"? Reply with only the code point in the form U+XXXX.",
+"truth": "025D"
+},
+{
+"id": "ucode_common-42",
+"family": "ucode_common",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"в\"? Reply with only the code point in the form U+XXXX.",
+"truth": "0432"
+},
+{
+"id": "ucode_common-43",
+"family": "ucode_common",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"Ɯ\"? Reply with only the code point in the form U+XXXX.",
+"truth": "019C"
+},
+{
+"id": "ucode_common-44",
+"family": "ucode_common",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"ʌ\"? Reply with only the code point in the form U+XXXX.",
+"truth": "028C"
+},
+{
+"id": "ucode_common-45",
+"family": "ucode_common",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"џ\"? Reply with only the code point in the form U+XXXX.",
+"truth": "045F"
+},
+{
+"id": "ucode_common-46",
+"family": "ucode_common",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"ԛ\"? Reply with only the code point in the form U+XXXX.",
+"truth": "051B"
+},
+{
+"id": "ucode_common-47",
+"family": "ucode_common",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"Ͳ\"? Reply with only the code point in the form U+XXXX.",
+"truth": "0372"
+},
+{
+"id": "ucode_common-48",
+"family": "ucode_common",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"ƣ\"? Reply with only the code point in the form U+XXXX.",
+"truth": "01A3"
+},
+{
+"id": "ucode_common-49",
+"family": "ucode_common",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"ԩ\"? Reply with only the code point in the form U+XXXX.",
+"truth": "0529"
+},
+{
+"id": "ucode_common-50",
+"family": "ucode_common",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"ʝ\"? Reply with only the code point in the form U+XXXX.",
+"truth": "029D"
+},
+{
+"id": "ucode_common-51",
+"family": "ucode_common",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"ԥ\"? Reply with only the code point in the form U+XXXX.",
+"truth": "0525"
+},
+{
+"id": "ucode_common-52",
+"family": "ucode_common",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"Η\"? Reply with only the code point in the form U+XXXX.",
+"truth": "0397"
+},
+{
+"id": "ucode_common-53",
+"family": "ucode_common",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"Ʋ\"? Reply with only the code point in the form U+XXXX.",
+"truth": "01B2"
+},
+{
+"id": "ucode_common-54",
+"family": "ucode_common",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"ȵ\"? Reply with only the code point in the form U+XXXX.",
+"truth": "0235"
+},
+{
+"id": "ucode_common-55",
+"family": "ucode_common",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"ư\"? Reply with only the code point in the form U+XXXX.",
+"truth": "01B0"
+},
+{
+"id": "ucode_common-56",
+"family": "ucode_common",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"Ф\"? Reply with only the code point in the form U+XXXX.",
+"truth": "0424"
+},
+{
+"id": "ucode_common-57",
+"family": "ucode_common",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"Ɵ\"? Reply with only the code point in the form U+XXXX.",
+"truth": "019F"
+},
+{
+"id": "ucode_common-58",
+"family": "ucode_common",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"Ԥ\"? Reply with only the code point in the form U+XXXX.",
+"truth": "0524"
+},
+{
+"id": "ucode_common-59",
+"family": "ucode_common",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"ʶ\"? Reply with only the code point in the form U+XXXX.",
+"truth": "02B6"
+},
+{
+"id": "ucode_common-60",
+"family": "ucode_common",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"ǵ\"? Reply with only the code point in the form U+XXXX.",
+"truth": "01F5"
+},
+{
+"id": "ucode_common-61",
+"family": "ucode_common",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"Ԇ\"? Reply with only the code point in the form U+XXXX.",
+"truth": "0506"
+},
+{
+"id": "ucode_common-62",
+"family": "ucode_common",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"ʄ\"? Reply with only the code point in the form U+XXXX.",
+"truth": "0284"
+},
+{
+"id": "ucode_common-63",
+"family": "ucode_common",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"Ӣ\"? Reply with only the code point in the form U+XXXX.",
+"truth": "04E2"
+},
+{
+"id": "ucode_common-64",
+"family": "ucode_common",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"Κ\"? Reply with only the code point in the form U+XXXX.",
+"truth": "039A"
+},
+{
+"id": "ucode_common-65",
+"family": "ucode_common",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"ϻ\"? Reply with only the code point in the form U+XXXX.",
+"truth": "03FB"
+},
+{
+"id": "ucode_common-66",
+"family": "ucode_common",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"Ě\"? Reply with only the code point in the form U+XXXX.",
+"truth": "011A"
+},
+{
+"id": "ucode_common-67",
+"family": "ucode_common",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"ż\"? Reply with only the code point in the form U+XXXX.",
+"truth": "017C"
+},
+{
+"id": "ucode_common-68",
+"family": "ucode_common",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"Ϯ\"? Reply with only the code point in the form U+XXXX.",
+"truth": "03EE"
+},
+{
+"id": "ucode_common-69",
+"family": "ucode_common",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"ѝ\"? Reply with only the code point in the form U+XXXX.",
+"truth": "045D"
+},
+{
+"id": "ucode_common-70",
+"family": "ucode_common",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"Ǿ\"? Reply with only the code point in the form U+XXXX.",
+"truth": "01FE"
+},
+{
+"id": "ucode_common-71",
+"family": "ucode_common",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"ı\"? Reply with only the code point in the form U+XXXX.",
+"truth": "0131"
+},
+{
+"id": "ucode_common-72",
+"family": "ucode_common",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"ѳ\"? Reply with only the code point in the form U+XXXX.",
+"truth": "0473"
+},
+{
+"id": "ucode_common-73",
+"family": "ucode_common",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"Ȩ\"? Reply with only the code point in the form U+XXXX.",
+"truth": "0228"
+},
+{
+"id": "ucode_common-74",
+"family": "ucode_common",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"Ԑ\"? Reply with only the code point in the form U+XXXX.",
+"truth": "0510"
+},
+{
+"id": "ucode_common-75",
+"family": "ucode_common",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"я\"? Reply with only the code point in the form U+XXXX.",
+"truth": "044F"
+},
+{
+"id": "ucode_common-76",
+"family": "ucode_common",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"ˤ\"? Reply with only the code point in the form U+XXXX.",
+"truth": "02E4"
+},
+{
+"id": "ucode_common-77",
+"family": "ucode_common",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"ӽ\"? Reply with only the code point in the form U+XXXX.",
+"truth": "04FD"
+},
+{
+"id": "ucode_common-78",
+"family": "ucode_common",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"˫\"? Reply with only the code point in the form U+XXXX.",
+"truth": "02EB"
+},
+{
+"id": "ucode_common-79",
+"family": "ucode_common",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"Л\"? Reply with only the code point in the form U+XXXX.",
+"truth": "041B"
+},
+{
+"id": "ucode_common-80",
+"family": "ucode_common",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"ƀ\"? Reply with only the code point in the form U+XXXX.",
+"truth": "0180"
+},
+{
+"id": "ucode_common-81",
+"family": "ucode_common",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"ȅ\"? Reply with only the code point in the form U+XXXX.",
+"truth": "0205"
+},
+{
+"id": "ucode_common-82",
+"family": "ucode_common",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"Ǫ\"? Reply with only the code point in the form U+XXXX.",
+"truth": "01EA"
+},
+{
+"id": "ucode_common-83",
+"family": "ucode_common",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"ο\"? Reply with only the code point in the form U+XXXX.",
+"truth": "03BF"
+},
+{
+"id": "ucode_common-84",
+"family": "ucode_common",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"ˣ\"? Reply with only the code point in the form U+XXXX.",
+"truth": "02E3"
+},
+{
+"id": "ucode_common-85",
+"family": "ucode_common",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"˩\"? Reply with only the code point in the form U+XXXX.",
+"truth": "02E9"
+},
+{
+"id": "ucode_common-86",
+"family": "ucode_common",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"ɪ\"? Reply with only the code point in the form U+XXXX.",
+"truth": "026A"
+},
+{
+"id": "ucode_common-87",
+"family": "ucode_common",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"ρ\"? Reply with only the code point in the form U+XXXX.",
+"truth": "03C1"
+},
+{
+"id": "ucode_common-88",
+"family": "ucode_common",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"Ï\"? Reply with only the code point in the form U+XXXX.",
+"truth": "00CF"
+},
+{
+"id": "ucode_common-89",
+"family": "ucode_common",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"ˎ\"? Reply with only the code point in the form U+XXXX.",
+"truth": "02CE"
+},
+{
+"id": "ucode_common-90",
+"family": "ucode_common",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"Ƽ\"? Reply with only the code point in the form U+XXXX.",
+"truth": "01BC"
+},
+{
+"id": "ucode_common-91",
+"family": "ucode_common",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"Ѵ\"? Reply with only the code point in the form U+XXXX.",
+"truth": "0474"
+},
+{
+"id": "ucode_common-92",
+"family": "ucode_common",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"Ҹ\"? Reply with only the code point in the form U+XXXX.",
+"truth": "04B8"
+},
+{
+"id": "ucode_common-93",
+"family": "ucode_common",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"ɵ\"? Reply with only the code point in the form U+XXXX.",
+"truth": "0275"
+},
+{
+"id": "ucode_common-94",
+"family": "ucode_common",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"ʁ\"? Reply with only the code point in the form U+XXXX.",
+"truth": "0281"
+},
+{
+"id": "ucode_common-95",
+"family": "ucode_common",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"Д\"? Reply with only the code point in the form U+XXXX.",
+"truth": "0414"
+},
+{
+"id": "ucode_common-96",
+"family": "ucode_common",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"Ů\"? Reply with only the code point in the form U+XXXX.",
+"truth": "016E"
+},
+{
+"id": "ucode_common-97",
+"family": "ucode_common",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"Ɏ\"? Reply with only the code point in the form U+XXXX.",
+"truth": "024E"
+},
+{
+"id": "ucode_common-98",
+"family": "ucode_common",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"Α\"? Reply with only the code point in the form U+XXXX.",
+"truth": "0391"
+},
+{
+"id": "ucode_common-99",
+"family": "ucode_common",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"х\"? Reply with only the code point in the form U+XXXX.",
+"truth": "0445"
+},
+{
+"id": "ucode_common-100",
+"family": "ucode_common",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"Ҟ\"? Reply with only the code point in the form U+XXXX.",
+"truth": "049E"
+},
+{
+"id": "ucode_common-101",
+"family": "ucode_common",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"Р\"? Reply with only the code point in the form U+XXXX.",
+"truth": "0420"
+},
+{
+"id": "ucode_common-102",
+"family": "ucode_common",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"Ѯ\"? Reply with only the code point in the form U+XXXX.",
+"truth": "046E"
+},
+{
+"id": "ucode_common-103",
+"family": "ucode_common",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"ɖ\"? Reply with only the code point in the form U+XXXX.",
+"truth": "0256"
+},
+{
+"id": "ucode_common-104",
+"family": "ucode_common",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"ċ\"? Reply with only the code point in the form U+XXXX.",
+"truth": "010B"
+},
+{
+"id": "ucode_common-105",
+"family": "ucode_common",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"ʞ\"? Reply with only the code point in the form U+XXXX.",
+"truth": "029E"
+},
+{
+"id": "ucode_common-106",
+"family": "ucode_common",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"Г\"? Reply with only the code point in the form U+XXXX.",
+"truth": "0413"
+},
+{
+"id": "ucode_common-107",
+"family": "ucode_common",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"ˬ\"? Reply with only the code point in the form U+XXXX.",
+"truth": "02EC"
+},
+{
+"id": "ucode_common-108",
+"family": "ucode_common",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"Ģ\"? Reply with only the code point in the form U+XXXX.",
+"truth": "0122"
+},
+{
+"id": "ucode_common-109",
+"family": "ucode_common",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"ҡ\"? Reply with only the code point in the form U+XXXX.",
+"truth": "04A1"
+},
+{
+"id": "ucode_common-110",
+"family": "ucode_common",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"Ţ\"? Reply with only the code point in the form U+XXXX.",
+"truth": "0162"
+},
+{
+"id": "ucode_common-111",
+"family": "ucode_common",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"˺\"? Reply with only the code point in the form U+XXXX.",
+"truth": "02FA"
+},
+{
+"id": "ucode_common-112",
+"family": "ucode_common",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"Ӑ\"? Reply with only the code point in the form U+XXXX.",
+"truth": "04D0"
+},
+{
+"id": "ucode_common-113",
+"family": "ucode_common",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"ɒ\"? Reply with only the code point in the form U+XXXX.",
+"truth": "0252"
+},
+{
+"id": "ucode_common-114",
+"family": "ucode_common",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"˙\"? Reply with only the code point in the form U+XXXX.",
+"truth": "02D9"
+},
+{
+"id": "ucode_common-115",
+"family": "ucode_common",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"ѩ\"? Reply with only the code point in the form U+XXXX.",
+"truth": "0469"
+},
+{
+"id": "ucode_common-116",
+"family": "ucode_common",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"Ê\"? Reply with only the code point in the form U+XXXX.",
+"truth": "00CA"
+},
+{
+"id": "ucode_common-117",
+"family": "ucode_common",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"˂\"? Reply with only the code point in the form U+XXXX.",
+"truth": "02C2"
+},
+{
+"id": "ucode_common-118",
+"family": "ucode_common",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"Ø\"? Reply with only the code point in the form U+XXXX.",
+"truth": "00D8"
+},
+{
+"id": "ucode_common-119",
+"family": "ucode_common",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"Ȋ\"? Reply with only the code point in the form U+XXXX.",
+"truth": "020A"
+},
+{
+"id": "ucode_common-120",
+"family": "ucode_common",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"ц\"? Reply with only the code point in the form U+XXXX.",
+"truth": "0446"
+},
+{
+"id": "ucode_common-121",
+"family": "ucode_common",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"Ϟ\"? Reply with only the code point in the form U+XXXX.",
+"truth": "03DE"
+},
+{
+"id": "ucode_common-122",
+"family": "ucode_common",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"υ\"? Reply with only the code point in the form U+XXXX.",
+"truth": "03C5"
+},
+{
+"id": "ucode_common-123",
+"family": "ucode_common",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"ε\"? Reply with only the code point in the form U+XXXX.",
+"truth": "03B5"
+},
+{
+"id": "ucode_common-124",
+"family": "ucode_common",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"ɫ\"? Reply with only the code point in the form U+XXXX.",
+"truth": "026B"
+},
+{
+"id": "ucode_common-125",
+"family": "ucode_common",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"Ѐ\"? Reply with only the code point in the form U+XXXX.",
+"truth": "0400"
+},
+{
+"id": "ucode_common-126",
+"family": "ucode_common",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"ū\"? Reply with only the code point in the form U+XXXX.",
+"truth": "016B"
+},
+{
+"id": "ucode_common-127",
+"family": "ucode_common",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"ũ\"? Reply with only the code point in the form U+XXXX.",
+"truth": "0169"
+},
+{
+"id": "ucode_common-128",
+"family": "ucode_common",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"˦\"? Reply with only the code point in the form U+XXXX.",
+"truth": "02E6"
+},
+{
+"id": "ucode_common-129",
+"family": "ucode_common",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"ƫ\"? Reply with only the code point in the form U+XXXX.",
+"truth": "01AB"
+},
+{
+"id": "ucode_common-130",
+"family": "ucode_common",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"´\"? Reply with only the code point in the form U+XXXX.",
+"truth": "00B4"
+},
+{
+"id": "ucode_common-131",
+"family": "ucode_common",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"Ҙ\"? Reply with only the code point in the form U+XXXX.",
+"truth": "0498"
+},
+{
+"id": "ucode_common-132",
+"family": "ucode_common",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"Ɗ\"? Reply with only the code point in the form U+XXXX.",
+"truth": "018A"
+},
+{
+"id": "ucode_common-133",
+"family": "ucode_common",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"Ά\"? Reply with only the code point in the form U+XXXX.",
+"truth": "0386"
+},
+{
+"id": "ucode_common-134",
+"family": "ucode_common",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"ӄ\"? Reply with only the code point in the form U+XXXX.",
+"truth": "04C4"
+},
+{
+"id": "ucode_common-135",
+"family": "ucode_common",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"Ʊ\"? Reply with only the code point in the form U+XXXX.",
+"truth": "01B1"
+},
+{
+"id": "ucode_common-136",
+"family": "ucode_common",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"ɶ\"? Reply with only the code point in the form U+XXXX.",
+"truth": "0276"
+},
+{
+"id": "ucode_common-137",
+"family": "ucode_common",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"˳\"? Reply with only the code point in the form U+XXXX.",
+"truth": "02F3"
+},
+{
+"id": "ucode_common-138",
+"family": "ucode_common",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"ȴ\"? Reply with only the code point in the form U+XXXX.",
+"truth": "0234"
+},
+{
+"id": "ucode_common-139",
+"family": "ucode_common",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"δ\"? Reply with only the code point in the form U+XXXX.",
+"truth": "03B4"
+},
+{
+"id": "ucode_common-140",
+"family": "ucode_common",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"Ƚ\"? Reply with only the code point in the form U+XXXX.",
+"truth": "023D"
+},
+{
+"id": "ucode_common-141",
+"family": "ucode_common",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"ӫ\"? Reply with only the code point in the form U+XXXX.",
+"truth": "04EB"
+},
+{
+"id": "ucode_common-142",
+"family": "ucode_common",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"Ǜ\"? Reply with only the code point in the form U+XXXX.",
+"truth": "01DB"
+},
+{
+"id": "ucode_common-143",
+"family": "ucode_common",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"Ў\"? Reply with only the code point in the form U+XXXX.",
+"truth": "040E"
+},
+{
+"id": "ucode_common-144",
+"family": "ucode_common",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"қ\"? Reply with only the code point in the form U+XXXX.",
+"truth": "049B"
+},
+{
+"id": "ucode_common-145",
+"family": "ucode_common",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"ϗ\"? Reply with only the code point in the form U+XXXX.",
+"truth": "03D7"
+},
+{
+"id": "ucode_common-146",
+"family": "ucode_common",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"Ѥ\"? Reply with only the code point in the form U+XXXX.",
+"truth": "0464"
+},
+{
+"id": "ucode_common-147",
+"family": "ucode_common",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"©\"? Reply with only the code point in the form U+XXXX.",
+"truth": "00A9"
+},
+{
+"id": "ucode_common-148",
+"family": "ucode_common",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"ɟ\"? Reply with only the code point in the form U+XXXX.",
+"truth": "025F"
+},
+{
+"id": "ucode_common-149",
+"family": "ucode_common",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"ѱ\"? Reply with only the code point in the form U+XXXX.",
+"truth": "0471"
+},
+{
+"id": "ucode_common-150",
+"family": "ucode_common",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"˱\"? Reply with only the code point in the form U+XXXX.",
+"truth": "02F1"
+},
+{
+"id": "ucode_common-151",
+"family": "ucode_common",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"ĺ\"? Reply with only the code point in the form U+XXXX.",
+"truth": "013A"
+},
+{
+"id": "ucode_common-152",
+"family": "ucode_common",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"˸\"? Reply with only the code point in the form U+XXXX.",
+"truth": "02F8"
+},
+{
+"id": "ucode_common-153",
+"family": "ucode_common",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"Ο\"? Reply with only the code point in the form U+XXXX.",
+"truth": "039F"
+},
+{
+"id": "ucode_common-154",
+"family": "ucode_common",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"Ɛ\"? Reply with only the code point in the form U+XXXX.",
+"truth": "0190"
+},
+{
+"id": "ucode_common-155",
+"family": "ucode_common",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"ʐ\"? Reply with only the code point in the form U+XXXX.",
+"truth": "0290"
+},
+{
+"id": "ucode_common-156",
+"family": "ucode_common",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"é\"? Reply with only the code point in the form U+XXXX.",
+"truth": "00E9"
+},
+{
+"id": "ucode_common-157",
+"family": "ucode_common",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"ˏ\"? Reply with only the code point in the form U+XXXX.",
+"truth": "02CF"
+},
+{
+"id": "ucode_common-158",
+"family": "ucode_common",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"Ɍ\"? Reply with only the code point in the form U+XXXX.",
+"truth": "024C"
+},
+{
+"id": "ucode_common-159",
+"family": "ucode_common",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"Ϋ\"? Reply with only the code point in the form U+XXXX.",
+"truth": "03AB"
+},
+{
+"id": "ucode_common-160",
+"family": "ucode_common",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"Θ\"? Reply with only the code point in the form U+XXXX.",
+"truth": "0398"
+},
+{
+"id": "ucode_common-161",
+"family": "ucode_common",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"ҝ\"? Reply with only the code point in the form U+XXXX.",
+"truth": "049D"
+},
+{
+"id": "ucode_common-162",
+"family": "ucode_common",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"˨\"? Reply with only the code point in the form U+XXXX.",
+"truth": "02E8"
+},
+{
+"id": "ucode_common-163",
+"family": "ucode_common",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"ɿ\"? Reply with only the code point in the form U+XXXX.",
+"truth": "027F"
+},
+{
+"id": "ucode_common-164",
+"family": "ucode_common",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"˔\"? Reply with only the code point in the form U+XXXX.",
+"truth": "02D4"
+},
+{
+"id": "ucode_common-165",
+"family": "ucode_common",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"Ɂ\"? Reply with only the code point in the form U+XXXX.",
+"truth": "0241"
+},
+{
+"id": "ucode_common-166",
+"family": "ucode_common",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"ӈ\"? Reply with only the code point in the form U+XXXX.",
+"truth": "04C8"
+},
+{
+"id": "ucode_common-167",
+"family": "ucode_common",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"ȶ\"? Reply with only the code point in the form U+XXXX.",
+"truth": "0236"
+},
+{
+"id": "ucode_common-168",
+"family": "ucode_common",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"£\"? Reply with only the code point in the form U+XXXX.",
+"truth": "00A3"
+},
+{
+"id": "ucode_common-169",
+"family": "ucode_common",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"΅\"? Reply with only the code point in the form U+XXXX.",
+"truth": "0385"
+},
+{
+"id": "ucode_common-170",
+"family": "ucode_common",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"·\"? Reply with only the code point in the form U+XXXX.",
+"truth": "0387"
+},
+{
+"id": "ucode_common-171",
+"family": "ucode_common",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"ϧ\"? Reply with only the code point in the form U+XXXX.",
+"truth": "03E7"
+},
+{
+"id": "ucode_common-172",
+"family": "ucode_common",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"Ϝ\"? Reply with only the code point in the form U+XXXX.",
+"truth": "03DC"
+},
+{
+"id": "ucode_common-173",
+"family": "ucode_common",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"ȧ\"? Reply with only the code point in the form U+XXXX.",
+"truth": "0227"
+},
+{
+"id": "ucode_common-174",
+"family": "ucode_common",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"ʵ\"? Reply with only the code point in the form U+XXXX.",
+"truth": "02B5"
+},
+{
+"id": "ucode_common-175",
+"family": "ucode_common",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"ύ\"? Reply with only the code point in the form U+XXXX.",
+"truth": "03CD"
+},
+{
+"id": "ucode_common-176",
+"family": "ucode_common",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"È\"? Reply with only the code point in the form U+XXXX.",
+"truth": "00C8"
+},
+{
+"id": "ucode_common-177",
+"family": "ucode_common",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"Ư\"? Reply with only the code point in the form U+XXXX.",
+"truth": "01AF"
+},
+{
+"id": "ucode_common-178",
+"family": "ucode_common",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"ϴ\"? Reply with only the code point in the form U+XXXX.",
+"truth": "03F4"
+},
+{
+"id": "ucode_common-179",
+"family": "ucode_common",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"Ų\"? Reply with only the code point in the form U+XXXX.",
+"truth": "0172"
+},
+{
+"id": "ucode_common-180",
+"family": "ucode_common",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"Γ\"? Reply with only the code point in the form U+XXXX.",
+"truth": "0393"
+},
+{
+"id": "ucode_common-181",
+"family": "ucode_common",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"μ\"? Reply with only the code point in the form U+XXXX.",
+"truth": "03BC"
+},
+{
+"id": "ucode_common-182",
+"family": "ucode_common",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"ŷ\"? Reply with only the code point in the form U+XXXX.",
+"truth": "0177"
+},
+{
+"id": "ucode_common-183",
+"family": "ucode_common",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"Đ\"? Reply with only the code point in the form U+XXXX.",
+"truth": "0110"
+},
+{
+"id": "ucode_common-184",
+"family": "ucode_common",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"Ε\"? Reply with only the code point in the form U+XXXX.",
+"truth": "0395"
+},
+{
+"id": "ucode_common-185",
+"family": "ucode_common",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"ԧ\"? Reply with only the code point in the form U+XXXX.",
+"truth": "0527"
+},
+{
+"id": "ucode_common-186",
+"family": "ucode_common",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"Í\"? Reply with only the code point in the form U+XXXX.",
+"truth": "00CD"
+},
+{
+"id": "ucode_common-187",
+"family": "ucode_common",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"П\"? Reply with only the code point in the form U+XXXX.",
+"truth": "041F"
+},
+{
+"id": "ucode_common-188",
+"family": "ucode_common",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"ù\"? Reply with only the code point in the form U+XXXX.",
+"truth": "00F9"
+},
+{
+"id": "ucode_common-189",
+"family": "ucode_common",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"Ĉ\"? Reply with only the code point in the form U+XXXX.",
+"truth": "0108"
+},
+{
+"id": "ucode_common-190",
+"family": "ucode_common",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"º\"? Reply with only the code point in the form U+XXXX.",
+"truth": "00BA"
+},
+{
+"id": "ucode_common-191",
+"family": "ucode_common",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"ʯ\"? Reply with only the code point in the form U+XXXX.",
+"truth": "02AF"
+},
+{
+"id": "ucode_common-192",
+"family": "ucode_common",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"¶\"? Reply with only the code point in the form U+XXXX.",
+"truth": "00B6"
+},
+{
+"id": "ucode_common-193",
+"family": "ucode_common",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"ǧ\"? Reply with only the code point in the form U+XXXX.",
+"truth": "01E7"
+},
+{
+"id": "ucode_common-194",
+"family": "ucode_common",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"Ǆ\"? Reply with only the code point in the form U+XXXX.",
+"truth": "01C4"
+},
+{
+"id": "ucode_common-195",
+"family": "ucode_common",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"Ғ\"? Reply with only the code point in the form U+XXXX.",
+"truth": "0492"
+},
+{
+"id": "ucode_common-196",
+"family": "ucode_common",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"Ĥ\"? Reply with only the code point in the form U+XXXX.",
+"truth": "0124"
+},
+{
+"id": "ucode_common-197",
+"family": "ucode_common",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"Ϩ\"? Reply with only the code point in the form U+XXXX.",
+"truth": "03E8"
+},
+{
+"id": "ucode_common-198",
+"family": "ucode_common",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"Ż\"? Reply with only the code point in the form U+XXXX.",
+"truth": "017B"
+},
+{
+"id": "ucode_common-199",
+"family": "ucode_common",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"Җ\"? Reply with only the code point in the form U+XXXX.",
+"truth": "0496"
+},
+{
+"id": "ucode_common-200",
+"family": "ucode_common",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"Ƕ\"? Reply with only the code point in the form U+XXXX.",
+"truth": "01F6"
+},
+{
+"id": "ucode_common-201",
+"family": "ucode_common",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"ø\"? Reply with only the code point in the form U+XXXX.",
+"truth": "00F8"
+},
+{
+"id": "ucode_common-202",
+"family": "ucode_common",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"Ũ\"? Reply with only the code point in the form U+XXXX.",
+"truth": "0168"
+},
+{
+"id": "ucode_common-203",
+"family": "ucode_common",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"ŝ\"? Reply with only the code point in the form U+XXXX.",
+"truth": "015D"
+},
+{
+"id": "ucode_common-204",
+"family": "ucode_common",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"ќ\"? Reply with only the code point in the form U+XXXX.",
+"truth": "045C"
+},
+{
+"id": "ucode_common-205",
+"family": "ucode_common",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"Ӹ\"? Reply with only the code point in the form U+XXXX.",
+"truth": "04F8"
+},
+{
+"id": "ucode_common-206",
+"family": "ucode_common",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"Ң\"? Reply with only the code point in the form U+XXXX.",
+"truth": "04A2"
+},
+{
+"id": "ucode_common-207",
+"family": "ucode_common",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"Ћ\"? Reply with only the code point in the form U+XXXX.",
+"truth": "040B"
+},
+{
+"id": "ucode_common-208",
+"family": "ucode_common",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"ǟ\"? Reply with only the code point in the form U+XXXX.",
+"truth": "01DF"
+},
+{
+"id": "ucode_common-209",
+"family": "ucode_common",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"Ё\"? Reply with only the code point in the form U+XXXX.",
+"truth": "0401"
+},
+{
+"id": "ucode_common-210",
+"family": "ucode_common",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"ǻ\"? Reply with only the code point in the form U+XXXX.",
+"truth": "01FB"
+},
+{
+"id": "ucode_common-211",
+"family": "ucode_common",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"ʱ\"? Reply with only the code point in the form U+XXXX.",
+"truth": "02B1"
+},
+{
+"id": "ucode_common-212",
+"family": "ucode_common",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"ș\"? Reply with only the code point in the form U+XXXX.",
+"truth": "0219"
+},
+{
+"id": "ucode_common-213",
+"family": "ucode_common",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"ˠ\"? Reply with only the code point in the form U+XXXX.",
+"truth": "02E0"
+},
+{
+"id": "ucode_common-214",
+"family": "ucode_common",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"ˈ\"? Reply with only the code point in the form U+XXXX.",
+"truth": "02C8"
+},
+{
+"id": "ucode_common-215",
+"family": "ucode_common",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"Ĩ\"? Reply with only the code point in the form U+XXXX.",
+"truth": "0128"
+},
+{
+"id": "ucode_common-216",
+"family": "ucode_common",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"Ä\"? Reply with only the code point in the form U+XXXX.",
+"truth": "00C4"
+},
+{
+"id": "ucode_common-217",
+"family": "ucode_common",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"Ȏ\"? Reply with only the code point in the form U+XXXX.",
+"truth": "020E"
+},
+{
+"id": "ucode_common-218",
+"family": "ucode_common",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"ɢ\"? Reply with only the code point in the form U+XXXX.",
+"truth": "0262"
+},
+{
+"id": "ucode_common-219",
+"family": "ucode_common",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"ȳ\"? Reply with only the code point in the form U+XXXX.",
+"truth": "0233"
+},
+{
+"id": "ucode_common-220",
+"family": "ucode_common",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"ʋ\"? Reply with only the code point in the form U+XXXX.",
+"truth": "028B"
+},
+{
+"id": "ucode_common-221",
+"family": "ucode_common",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"ž\"? Reply with only the code point in the form U+XXXX.",
+"truth": "017E"
+},
+{
+"id": "ucode_common-222",
+"family": "ucode_common",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"Ǐ\"? Reply with only the code point in the form U+XXXX.",
+"truth": "01CF"
+},
+{
+"id": "ucode_common-223",
+"family": "ucode_common",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"ģ\"? Reply with only the code point in the form U+XXXX.",
+"truth": "0123"
+},
+{
+"id": "ucode_common-224",
+"family": "ucode_common",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"ǉ\"? Reply with only the code point in the form U+XXXX.",
+"truth": "01C9"
+},
+{
+"id": "ucode_common-225",
+"family": "ucode_common",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"ˮ\"? Reply with only the code point in the form U+XXXX.",
+"truth": "02EE"
+},
+{
+"id": "ucode_common-226",
+"family": "ucode_common",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"Ԟ\"? Reply with only the code point in the form U+XXXX.",
+"truth": "051E"
+},
+{
+"id": "ucode_common-227",
+"family": "ucode_common",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"ϓ\"? Reply with only the code point in the form U+XXXX.",
+"truth": "03D3"
+},
+{
+"id": "ucode_common-228",
+"family": "ucode_common",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"ʗ\"? Reply with only the code point in the form U+XXXX.",
+"truth": "0297"
+},
+{
+"id": "ucode_common-229",
+"family": "ucode_common",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"Á\"? Reply with only the code point in the form U+XXXX.",
+"truth": "00C1"
+},
+{
+"id": "ucode_common-230",
+"family": "ucode_common",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"ƨ\"? Reply with only the code point in the form U+XXXX.",
+"truth": "01A8"
+},
+{
+"id": "ucode_common-231",
+"family": "ucode_common",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"»\"? Reply with only the code point in the form U+XXXX.",
+"truth": "00BB"
+},
+{
+"id": "ucode_common-232",
+"family": "ucode_common",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"ɮ\"? Reply with only the code point in the form U+XXXX.",
+"truth": "026E"
+},
+{
+"id": "ucode_common-233",
+"family": "ucode_common",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"ŏ\"? Reply with only the code point in the form U+XXXX.",
+"truth": "014F"
+},
+{
+"id": "ucode_common-234",
+"family": "ucode_common",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"Ð\"? Reply with only the code point in the form U+XXXX.",
+"truth": "00D0"
+},
+{
+"id": "ucode_common-235",
+"family": "ucode_common",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"Ş\"? Reply with only the code point in the form U+XXXX.",
+"truth": "015E"
+},
+{
+"id": "ucode_common-236",
+"family": "ucode_common",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"Ԓ\"? Reply with only the code point in the form U+XXXX.",
+"truth": "0512"
+},
+{
+"id": "ucode_common-237",
+"family": "ucode_common",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"˪\"? Reply with only the code point in the form U+XXXX.",
+"truth": "02EA"
+},
+{
+"id": "ucode_common-238",
+"family": "ucode_common",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"ѽ\"? Reply with only the code point in the form U+XXXX.",
+"truth": "047D"
+},
+{
+"id": "ucode_common-239",
+"family": "ucode_common",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"Ό\"? Reply with only the code point in the form U+XXXX.",
+"truth": "038C"
+},
+{
+"id": "ucode_common-240",
+"family": "ucode_common",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"Ơ\"? Reply with only the code point in the form U+XXXX.",
+"truth": "01A0"
+},
+{
+"id": "ucode_common-241",
+"family": "ucode_common",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"ϯ\"? Reply with only the code point in the form U+XXXX.",
+"truth": "03EF"
+},
+{
+"id": "ucode_common-242",
+"family": "ucode_common",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"˵\"? Reply with only the code point in the form U+XXXX.",
+"truth": "02F5"
+},
+{
+"id": "ucode_common-243",
+"family": "ucode_common",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"ʭ\"? Reply with only the code point in the form U+XXXX.",
+"truth": "02AD"
+},
+{
+"id": "ucode_common-244",
+"family": "ucode_common",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"Ƥ\"? Reply with only the code point in the form U+XXXX.",
+"truth": "01A4"
+},
+{
+"id": "ucode_common-245",
+"family": "ucode_common",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"˽\"? Reply with only the code point in the form U+XXXX.",
+"truth": "02FD"
+},
+{
+"id": "ucode_common-246",
+"family": "ucode_common",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"Ђ\"? Reply with only the code point in the form U+XXXX.",
+"truth": "0402"
+},
+{
+"id": "ucode_common-247",
+"family": "ucode_common",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"Ԉ\"? Reply with only the code point in the form U+XXXX.",
+"truth": "0508"
+},
+{
+"id": "ucode_common-248",
+"family": "ucode_common",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"ɬ\"? Reply with only the code point in the form U+XXXX.",
+"truth": "026C"
+},
+{
+"id": "ucode_common-249",
+"family": "ucode_common",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"β\"? Reply with only the code point in the form U+XXXX.",
+"truth": "03B2"
+},
+{
+"id": "ucode_common-250",
+"family": "ucode_common",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"Ș\"? Reply with only the code point in the form U+XXXX.",
+"truth": "0218"
+},
+{
+"id": "ucode_common-251",
+"family": "ucode_common",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"ϰ\"? Reply with only the code point in the form U+XXXX.",
+"truth": "03F0"
+},
+{
+"id": "ucode_common-252",
+"family": "ucode_common",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"М\"? Reply with only the code point in the form U+XXXX.",
+"truth": "041C"
+},
+{
+"id": "ucode_common-253",
+"family": "ucode_common",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"í\"? Reply with only the code point in the form U+XXXX.",
+"truth": "00ED"
+},
+{
+"id": "ucode_common-254",
+"family": "ucode_common",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"Ȁ\"? Reply with only the code point in the form U+XXXX.",
+"truth": "0200"
+},
+{
+"id": "ucode_common-255",
+"family": "ucode_common",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"Ķ\"? Reply with only the code point in the form U+XXXX.",
+"truth": "0136"
+},
+{
+"id": "ucode_common-256",
+"family": "ucode_common",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"Ƙ\"? Reply with only the code point in the form U+XXXX.",
+"truth": "0198"
+},
+{
+"id": "ucode_common-257",
+"family": "ucode_common",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"Ý\"? Reply with only the code point in the form U+XXXX.",
+"truth": "00DD"
+},
+{
+"id": "ucode_common-258",
+"family": "ucode_common",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"Ȉ\"? Reply with only the code point in the form U+XXXX.",
+"truth": "0208"
+},
+{
+"id": "ucode_common-259",
+"family": "ucode_common",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"љ\"? Reply with only the code point in the form U+XXXX.",
+"truth": "0459"
+},
+{
+"id": "ucode_common-260",
+"family": "ucode_common",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"ÿ\"? Reply with only the code point in the form U+XXXX.",
+"truth": "00FF"
+},
+{
+"id": "ucode_common-261",
+"family": "ucode_common",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"Ȍ\"? Reply with only the code point in the form U+XXXX.",
+"truth": "020C"
+},
+{
+"id": "ucode_common-262",
+"family": "ucode_common",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"Њ\"? Reply with only the code point in the form U+XXXX.",
+"truth": "040A"
+},
+{
+"id": "ucode_common-263",
+"family": "ucode_common",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"Ŝ\"? Reply with only the code point in the form U+XXXX.",
+"truth": "015C"
+},
+{
+"id": "ucode_common-264",
+"family": "ucode_common",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"Ө\"? Reply with only the code point in the form U+XXXX.",
+"truth": "04E8"
+},
+{
+"id": "ucode_common-265",
+"family": "ucode_common",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"Τ\"? Reply with only the code point in the form U+XXXX.",
+"truth": "03A4"
+},
+{
+"id": "ucode_common-266",
+"family": "ucode_common",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"ǈ\"? Reply with only the code point in the form U+XXXX.",
+"truth": "01C8"
+},
+{
+"id": "ucode_common-267",
+"family": "ucode_common",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"Ļ\"? Reply with only the code point in the form U+XXXX.",
+"truth": "013B"
+},
+{
+"id": "ucode_common-268",
+"family": "ucode_common",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"¬\"? Reply with only the code point in the form U+XXXX.",
+"truth": "00AC"
+},
+{
+"id": "ucode_common-269",
+"family": "ucode_common",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"Ҁ\"? Reply with only the code point in the form U+XXXX.",
+"truth": "0480"
+},
+{
+"id": "ucode_common-270",
+"family": "ucode_common",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"Ò\"? Reply with only the code point in the form U+XXXX.",
+"truth": "00D2"
+},
+{
+"id": "ucode_common-271",
+"family": "ucode_common",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"ς\"? Reply with only the code point in the form U+XXXX.",
+"truth": "03C2"
+},
+{
+"id": "ucode_common-272",
+"family": "ucode_common",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"Ɲ\"? Reply with only the code point in the form U+XXXX.",
+"truth": "019D"
+},
+{
+"id": "ucode_common-273",
+"family": "ucode_common",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"ѹ\"? Reply with only the code point in the form U+XXXX.",
+"truth": "0479"
+},
+{
+"id": "ucode_common-274",
+"family": "ucode_common",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"ʷ\"? Reply with only the code point in the form U+XXXX.",
+"truth": "02B7"
+},
+{
+"id": "ucode_common-275",
+"family": "ucode_common",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"Ŭ\"? Reply with only the code point in the form U+XXXX.",
+"truth": "016C"
+},
+{
+"id": "ucode_common-276",
+"family": "ucode_common",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"Ϧ\"? Reply with only the code point in the form U+XXXX.",
+"truth": "03E6"
+},
+{
+"id": "ucode_common-277",
+"family": "ucode_common",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"˭\"? Reply with only the code point in the form U+XXXX.",
+"truth": "02ED"
+},
+{
+"id": "ucode_common-278",
+"family": "ucode_common",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"Ϲ\"? Reply with only the code point in the form U+XXXX.",
+"truth": "03F9"
+},
+{
+"id": "ucode_common-279",
+"family": "ucode_common",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"ɚ\"? Reply with only the code point in the form U+XXXX.",
+"truth": "025A"
+},
+{
+"id": "ucode_common-280",
+"family": "ucode_common",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"Ƌ\"? Reply with only the code point in the form U+XXXX.",
+"truth": "018B"
+},
+{
+"id": "ucode_common-281",
+"family": "ucode_common",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"ȷ\"? Reply with only the code point in the form U+XXXX.",
+"truth": "0237"
+},
+{
+"id": "ucode_common-282",
+"family": "ucode_common",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"ę\"? Reply with only the code point in the form U+XXXX.",
+"truth": "0119"
+},
+{
+"id": "ucode_common-283",
+"family": "ucode_common",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"Ѿ\"? Reply with only the code point in the form U+XXXX.",
+"truth": "047E"
+},
+{
+"id": "ucode_common-284",
+"family": "ucode_common",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"ί\"? Reply with only the code point in the form U+XXXX.",
+"truth": "03AF"
+},
+{
+"id": "ucode_common-285",
+"family": "ucode_common",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"Ԙ\"? Reply with only the code point in the form U+XXXX.",
+"truth": "0518"
+},
+{
+"id": "ucode_common-286",
+"family": "ucode_common",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"Ԍ\"? Reply with only the code point in the form U+XXXX.",
+"truth": "050C"
+},
+{
+"id": "ucode_common-287",
+"family": "ucode_common",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"Ƅ\"? Reply with only the code point in the form U+XXXX.",
+"truth": "0184"
+},
+{
+"id": "ucode_common-288",
+"family": "ucode_common",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"˜\"? Reply with only the code point in the form U+XXXX.",
+"truth": "02DC"
+},
+{
+"id": "ucode_common-289",
+"family": "ucode_common",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"Ğ\"? Reply with only the code point in the form U+XXXX.",
+"truth": "011E"
+},
+{
+"id": "ucode_common-290",
+"family": "ucode_common",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"ԙ\"? Reply with only the code point in the form U+XXXX.",
+"truth": "0519"
+},
+{
+"id": "ucode_common-291",
+"family": "ucode_common",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"Ԛ\"? Reply with only the code point in the form U+XXXX.",
+"truth": "051A"
+},
+{
+"id": "ucode_common-292",
+"family": "ucode_common",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"Ѷ\"? Reply with only the code point in the form U+XXXX.",
+"truth": "0476"
+},
+{
+"id": "ucode_common-293",
+"family": "ucode_common",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"Ӓ\"? Reply with only the code point in the form U+XXXX.",
+"truth": "04D2"
+},
+{
+"id": "ucode_common-294",
+"family": "ucode_common",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"ї\"? Reply with only the code point in the form U+XXXX.",
+"truth": "0457"
+},
+{
+"id": "ucode_common-295",
+"family": "ucode_common",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"Ƞ\"? Reply with only the code point in the form U+XXXX.",
+"truth": "0220"
+},
+{
+"id": "ucode_common-296",
+"family": "ucode_common",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"Ϛ\"? Reply with only the code point in the form U+XXXX.",
+"truth": "03DA"
+},
+{
+"id": "ucode_common-297",
+"family": "ucode_common",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"ɳ\"? Reply with only the code point in the form U+XXXX.",
+"truth": "0273"
+},
+{
+"id": "ucode_common-298",
+"family": "ucode_common",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"Ǩ\"? Reply with only the code point in the form U+XXXX.",
+"truth": "01E8"
+},
+{
+"id": "ucode_common-299",
+"family": "ucode_common",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"Ц\"? Reply with only the code point in the form U+XXXX.",
+"truth": "0426"
+},
+{
+"id": "ucode_rare-0",
+"family": "ucode_rare",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"∌\"? Reply with only the code point in the form U+XXXX.",
+"truth": "220C"
+},
+{
+"id": "ucode_rare-1",
+"family": "ucode_rare",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"⋐\"? Reply with only the code point in the form U+XXXX.",
+"truth": "22D0"
+},
+{
+"id": "ucode_rare-2",
+"family": "ucode_rare",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"▖\"? Reply with only the code point in the form U+XXXX.",
+"truth": "2596"
+},
+{
+"id": "ucode_rare-3",
+"family": "ucode_rare",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"⧣\"? Reply with only the code point in the form U+XXXX.",
+"truth": "29E3"
+},
+{
+"id": "ucode_rare-4",
+"family": "ucode_rare",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"↪\"? Reply with only the code point in the form U+XXXX.",
+"truth": "21AA"
+},
+{
+"id": "ucode_rare-5",
+"family": "ucode_rare",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"◈\"? Reply with only the code point in the form U+XXXX.",
+"truth": "25C8"
+},
+{
+"id": "ucode_rare-6",
+"family": "ucode_rare",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"❩\"? Reply with only the code point in the form U+XXXX.",
+"truth": "2769"
+},
+{
+"id": "ucode_rare-7",
+"family": "ucode_rare",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"⌈\"? Reply with only the code point in the form U+XXXX.",
+"truth": "2308"
+},
+{
+"id": "ucode_rare-8",
+"family": "ucode_rare",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"⏶\"? Reply with only the code point in the form U+XXXX.",
+"truth": "23F6"
+},
+{
+"id": "ucode_rare-9",
+"family": "ucode_rare",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"⯠\"? Reply with only the code point in the form U+XXXX.",
+"truth": "2BE0"
+},
+{
+"id": "ucode_rare-10",
+"family": "ucode_rare",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"ᾼ\"? Reply with only the code point in the form U+XXXX.",
+"truth": "1FBC"
+},
+{
+"id": "ucode_rare-11",
+"family": "ucode_rare",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"♿\"? Reply with only the code point in the form U+XXXX.",
+"truth": "267F"
+},
+{
+"id": "ucode_rare-12",
+"family": "ucode_rare",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"⦟\"? Reply with only the code point in the form U+XXXX.",
+"truth": "299F"
+},
+{
+"id": "ucode_rare-13",
+"family": "ucode_rare",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"◝\"? Reply with only the code point in the form U+XXXX.",
+"truth": "25DD"
+},
+{
+"id": "ucode_rare-14",
+"family": "ucode_rare",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"⥢\"? Reply with only the code point in the form U+XXXX.",
+"truth": "2962"
+},
+{
+"id": "ucode_rare-15",
+"family": "ucode_rare",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"⡶\"? Reply with only the code point in the form U+XXXX.",
+"truth": "2876"
+},
+{
+"id": "ucode_rare-16",
+"family": "ucode_rare",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"⥙\"? Reply with only the code point in the form U+XXXX.",
+"truth": "2959"
+},
+{
+"id": "ucode_rare-17",
+"family": "ucode_rare",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"⍩\"? Reply with only the code point in the form U+XXXX.",
+"truth": "2369"
+},
+{
+"id": "ucode_rare-18",
+"family": "ucode_rare",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"ἦ\"? Reply with only the code point in the form U+XXXX.",
+"truth": "1F26"
+},
+{
+"id": "ucode_rare-19",
+"family": "ucode_rare",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"Ẵ\"? Reply with only the code point in the form U+XXXX.",
+"truth": "1EB4"
+},
+{
+"id": "ucode_rare-20",
+"family": "ucode_rare",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"ᾈ\"? Reply with only the code point in the form U+XXXX.",
+"truth": "1F88"
+},
+{
+"id": "ucode_rare-21",
+"family": "ucode_rare",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"↡\"? Reply with only the code point in the form U+XXXX.",
+"truth": "21A1"
+},
+{
+"id": "ucode_rare-22",
+"family": "ucode_rare",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"≄\"? Reply with only the code point in the form U+XXXX.",
+"truth": "2244"
+},
+{
+"id": "ucode_rare-23",
+"family": "ucode_rare",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"∶\"? Reply with only the code point in the form U+XXXX.",
+"truth": "2236"
+},
+{
+"id": "ucode_rare-24",
+"family": "ucode_rare",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"⥵\"? Reply with only the code point in the form U+XXXX.",
+"truth": "2975"
+},
+{
+"id": "ucode_rare-25",
+"family": "ucode_rare",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"⏽\"? Reply with only the code point in the form U+XXXX.",
+"truth": "23FD"
+},
+{
+"id": "ucode_rare-26",
+"family": "ucode_rare",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"▩\"? Reply with only the code point in the form U+XXXX.",
+"truth": "25A9"
+},
+{
+"id": "ucode_rare-27",
+"family": "ucode_rare",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"⪊\"? Reply with only the code point in the form U+XXXX.",
+"truth": "2A8A"
+},
+{
+"id": "ucode_rare-28",
+"family": "ucode_rare",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"⣘\"? Reply with only the code point in the form U+XXXX.",
+"truth": "28D8"
+},
+{
+"id": "ucode_rare-29",
+"family": "ucode_rare",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"⏅\"? Reply with only the code point in the form U+XXXX.",
+"truth": "23C5"
+},
+{
+"id": "ucode_rare-30",
+"family": "ucode_rare",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"♋\"? Reply with only the code point in the form U+XXXX.",
+"truth": "264B"
+},
+{
+"id": "ucode_rare-31",
+"family": "ucode_rare",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"◇\"? Reply with only the code point in the form U+XXXX.",
+"truth": "25C7"
+},
+{
+"id": "ucode_rare-32",
+"family": "ucode_rare",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"◎\"? Reply with only the code point in the form U+XXXX.",
+"truth": "25CE"
+},
+{
+"id": "ucode_rare-33",
+"family": "ucode_rare",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"ℒ\"? Reply with only the code point in the form U+XXXX.",
+"truth": "2112"
+},
+{
+"id": "ucode_rare-34",
+"family": "ucode_rare",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"ⓕ\"? Reply with only the code point in the form U+XXXX.",
+"truth": "24D5"
+},
+{
+"id": "ucode_rare-35",
+"family": "ucode_rare",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"⍬\"? Reply with only the code point in the form U+XXXX.",
+"truth": "236C"
+},
+{
+"id": "ucode_rare-36",
+"family": "ucode_rare",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"⪞\"? Reply with only the code point in the form U+XXXX.",
+"truth": "2A9E"
+},
+{
+"id": "ucode_rare-37",
+"family": "ucode_rare",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"⢊\"? Reply with only the code point in the form U+XXXX.",
+"truth": "288A"
+},
+{
+"id": "ucode_rare-38",
+"family": "ucode_rare",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"↫\"? Reply with only the code point in the form U+XXXX.",
+"truth": "21AB"
+},
+{
+"id": "ucode_rare-39",
+"family": "ucode_rare",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"⨯\"? Reply with only the code point in the form U+XXXX.",
+"truth": "2A2F"
+},
+{
+"id": "ucode_rare-40",
+"family": "ucode_rare",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"⦭\"? Reply with only the code point in the form U+XXXX.",
+"truth": "29AD"
+},
+{
+"id": "ucode_rare-41",
+"family": "ucode_rare",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"ῥ\"? Reply with only the code point in the form U+XXXX.",
+"truth": "1FE5"
+},
+{
+"id": "ucode_rare-42",
+"family": "ucode_rare",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"╲\"? Reply with only the code point in the form U+XXXX.",
+"truth": "2572"
+},
+{
+"id": "ucode_rare-43",
+"family": "ucode_rare",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"ắ\"? Reply with only the code point in the form U+XXXX.",
+"truth": "1EAF"
+},
+{
+"id": "ucode_rare-44",
+"family": "ucode_rare",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"⛾\"? Reply with only the code point in the form U+XXXX.",
+"truth": "26FE"
+},
+{
+"id": "ucode_rare-45",
+"family": "ucode_rare",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"Ὃ\"? Reply with only the code point in the form U+XXXX.",
+"truth": "1F4B"
+},
+{
+"id": "ucode_rare-46",
+"family": "ucode_rare",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"⚃\"? Reply with only the code point in the form U+XXXX.",
+"truth": "2683"
+},
+{
+"id": "ucode_rare-47",
+"family": "ucode_rare",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"⇠\"? Reply with only the code point in the form U+XXXX.",
+"truth": "21E0"
+},
+{
+"id": "ucode_rare-48",
+"family": "ucode_rare",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"⅂\"? Reply with only the code point in the form U+XXXX.",
+"truth": "2142"
+},
+{
+"id": "ucode_rare-49",
+"family": "ucode_rare",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"◑\"? Reply with only the code point in the form U+XXXX.",
+"truth": "25D1"
+},
+{
+"id": "ucode_rare-50",
+"family": "ucode_rare",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"ℕ\"? Reply with only the code point in the form U+XXXX.",
+"truth": "2115"
+},
+{
+"id": "ucode_rare-51",
+"family": "ucode_rare",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"⫑\"? Reply with only the code point in the form U+XXXX.",
+"truth": "2AD1"
+},
+{
+"id": "ucode_rare-52",
+"family": "ucode_rare",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"⩑\"? Reply with only the code point in the form U+XXXX.",
+"truth": "2A51"
+},
+{
+"id": "ucode_rare-53",
+"family": "ucode_rare",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"♹\"? Reply with only the code point in the form U+XXXX.",
+"truth": "2679"
+},
+{
+"id": "ucode_rare-54",
+"family": "ucode_rare",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"ὤ\"? Reply with only the code point in the form U+XXXX.",
+"truth": "1F64"
+},
+{
+"id": "ucode_rare-55",
+"family": "ucode_rare",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"⨆\"? Reply with only the code point in the form U+XXXX.",
+"truth": "2A06"
+},
+{
+"id": "ucode_rare-56",
+"family": "ucode_rare",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"⦩\"? Reply with only the code point in the form U+XXXX.",
+"truth": "29A9"
+},
+{
+"id": "ucode_rare-57",
+"family": "ucode_rare",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"⌺\"? Reply with only the code point in the form U+XXXX.",
+"truth": "233A"
+},
+{
+"id": "ucode_rare-58",
+"family": "ucode_rare",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"⧳\"? Reply with only the code point in the form U+XXXX.",
+"truth": "29F3"
+},
+{
+"id": "ucode_rare-59",
+"family": "ucode_rare",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"ό\"? Reply with only the code point in the form U+XXXX.",
+"truth": "1F79"
+},
+{
+"id": "ucode_rare-60",
+"family": "ucode_rare",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"⏷\"? Reply with only the code point in the form U+XXXX.",
+"truth": "23F7"
+},
+{
+"id": "ucode_rare-61",
+"family": "ucode_rare",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"☾\"? Reply with only the code point in the form U+XXXX.",
+"truth": "263E"
+},
+{
+"id": "ucode_rare-62",
+"family": "ucode_rare",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"ⓨ\"? Reply with only the code point in the form U+XXXX.",
+"truth": "24E8"
+},
+{
+"id": "ucode_rare-63",
+"family": "ucode_rare",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"⧫\"? Reply with only the code point in the form U+XXXX.",
+"truth": "29EB"
+},
+{
+"id": "ucode_rare-64",
+"family": "ucode_rare",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"℔\"? Reply with only the code point in the form U+XXXX.",
+"truth": "2114"
+},
+{
+"id": "ucode_rare-65",
+"family": "ucode_rare",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"⠃\"? Reply with only the code point in the form U+XXXX.",
+"truth": "2803"
+},
+{
+"id": "ucode_rare-66",
+"family": "ucode_rare",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"⑃\"? Reply with only the code point in the form U+XXXX.",
+"truth": "2443"
+},
+{
+"id": "ucode_rare-67",
+"family": "ucode_rare",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"ῶ\"? Reply with only the code point in the form U+XXXX.",
+"truth": "1FF6"
+},
+{
+"id": "ucode_rare-68",
+"family": "ucode_rare",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"Ọ\"? Reply with only the code point in the form U+XXXX.",
+"truth": "1ECC"
+},
+{
+"id": "ucode_rare-69",
+"family": "ucode_rare",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"ⓩ\"? Reply with only the code point in the form U+XXXX.",
+"truth": "24E9"
+},
+{
+"id": "ucode_rare-70",
+"family": "ucode_rare",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"Ḷ\"? Reply with only the code point in the form U+XXXX.",
+"truth": "1E36"
+},
+{
+"id": "ucode_rare-71",
+"family": "ucode_rare",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"⫋\"? Reply with only the code point in the form U+XXXX.",
+"truth": "2ACB"
+},
+{
+"id": "ucode_rare-72",
+"family": "ucode_rare",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"⯎\"? Reply with only the code point in the form U+XXXX.",
+"truth": "2BCE"
+},
+{
+"id": "ucode_rare-73",
+"family": "ucode_rare",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"ḿ\"? Reply with only the code point in the form U+XXXX.",
+"truth": "1E3F"
+},
+{
+"id": "ucode_rare-74",
+"family": "ucode_rare",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"ᾦ\"? Reply with only the code point in the form U+XXXX.",
+"truth": "1FA6"
+},
+{
+"id": "ucode_rare-75",
+"family": "ucode_rare",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"✡\"? Reply with only the code point in the form U+XXXX.",
+"truth": "2721"
+},
+{
+"id": "ucode_rare-76",
+"family": "ucode_rare",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"℗\"? Reply with only the code point in the form U+XXXX.",
+"truth": "2117"
+},
+{
+"id": "ucode_rare-77",
+"family": "ucode_rare",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"Ẳ\"? Reply with only the code point in the form U+XXXX.",
+"truth": "1EB2"
+},
+{
+"id": "ucode_rare-78",
+"family": "ucode_rare",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"⊘\"? Reply with only the code point in the form U+XXXX.",
+"truth": "2298"
+},
+{
+"id": "ucode_rare-79",
+"family": "ucode_rare",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"⍿\"? Reply with only the code point in the form U+XXXX.",
+"truth": "237F"
+},
+{
+"id": "ucode_rare-80",
+"family": "ucode_rare",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"⩍\"? Reply with only the code point in the form U+XXXX.",
+"truth": "2A4D"
+},
+{
+"id": "ucode_rare-81",
+"family": "ucode_rare",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"❄\"? Reply with only the code point in the form U+XXXX.",
+"truth": "2744"
+},
+{
+"id": "ucode_rare-82",
+"family": "ucode_rare",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"∣\"? Reply with only the code point in the form U+XXXX.",
+"truth": "2223"
+},
+{
+"id": "ucode_rare-83",
+"family": "ucode_rare",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"ℙ\"? Reply with only the code point in the form U+XXXX.",
+"truth": "2119"
+},
+{
+"id": "ucode_rare-84",
+"family": "ucode_rare",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"⟥\"? Reply with only the code point in the form U+XXXX.",
+"truth": "27E5"
+},
+{
+"id": "ucode_rare-85",
+"family": "ucode_rare",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"∹\"? Reply with only the code point in the form U+XXXX.",
+"truth": "2239"
+},
+{
+"id": "ucode_rare-86",
+"family": "ucode_rare",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"⯾\"? Reply with only the code point in the form U+XXXX.",
+"truth": "2BFE"
+},
+{
+"id": "ucode_rare-87",
+"family": "ucode_rare",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"⎆\"? Reply with only the code point in the form U+XXXX.",
+"truth": "2386"
+},
+{
+"id": "ucode_rare-88",
+"family": "ucode_rare",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"∕\"? Reply with only the code point in the form U+XXXX.",
+"truth": "2215"
+},
+{
+"id": "ucode_rare-89",
+"family": "ucode_rare",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"῟\"? Reply with only the code point in the form U+XXXX.",
+"truth": "1FDF"
+},
+{
+"id": "ucode_rare-90",
+"family": "ucode_rare",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"➢\"? Reply with only the code point in the form U+XXXX.",
+"truth": "27A2"
+},
+{
+"id": "ucode_rare-91",
+"family": "ucode_rare",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"♺\"? Reply with only the code point in the form U+XXXX.",
+"truth": "267A"
+},
+{
+"id": "ucode_rare-92",
+"family": "ucode_rare",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"⦉\"? Reply with only the code point in the form U+XXXX.",
+"truth": "2989"
+},
+{
+"id": "ucode_rare-93",
+"family": "ucode_rare",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"ⓡ\"? Reply with only the code point in the form U+XXXX.",
+"truth": "24E1"
+},
+{
+"id": "ucode_rare-94",
+"family": "ucode_rare",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"⎼\"? Reply with only the code point in the form U+XXXX.",
+"truth": "23BC"
+},
+{
+"id": "ucode_rare-95",
+"family": "ucode_rare",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"⡖\"? Reply with only the code point in the form U+XXXX.",
+"truth": "2856"
+},
+{
+"id": "ucode_rare-96",
+"family": "ucode_rare",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"╔\"? Reply with only the code point in the form U+XXXX.",
+"truth": "2554"
+},
+{
+"id": "ucode_rare-97",
+"family": "ucode_rare",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"ῑ\"? Reply with only the code point in the form U+XXXX.",
+"truth": "1FD1"
+},
+{
+"id": "ucode_rare-98",
+"family": "ucode_rare",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"⋰\"? Reply with only the code point in the form U+XXXX.",
+"truth": "22F0"
+},
+{
+"id": "ucode_rare-99",
+"family": "ucode_rare",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"⭻\"? Reply with only the code point in the form U+XXXX.",
+"truth": "2B7B"
+},
+{
+"id": "ucode_rare-100",
+"family": "ucode_rare",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"╣\"? Reply with only the code point in the form U+XXXX.",
+"truth": "2563"
+},
+{
+"id": "ucode_rare-101",
+"family": "ucode_rare",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"ằ\"? Reply with only the code point in the form U+XXXX.",
+"truth": "1EB1"
+},
+{
+"id": "ucode_rare-102",
+"family": "ucode_rare",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"ṹ\"? Reply with only the code point in the form U+XXXX.",
+"truth": "1E79"
+},
+{
+"id": "ucode_rare-103",
+"family": "ucode_rare",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"ḯ\"? Reply with only the code point in the form U+XXXX.",
+"truth": "1E2F"
+},
+{
+"id": "ucode_rare-104",
+"family": "ucode_rare",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"⩺\"? Reply with only the code point in the form U+XXXX.",
+"truth": "2A7A"
+},
+{
+"id": "ucode_rare-105",
+"family": "ucode_rare",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"╯\"? Reply with only the code point in the form U+XXXX.",
+"truth": "256F"
+},
+{
+"id": "ucode_rare-106",
+"family": "ucode_rare",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"⟠\"? Reply with only the code point in the form U+XXXX.",
+"truth": "27E0"
+},
+{
+"id": "ucode_rare-107",
+"family": "ucode_rare",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"⚻\"? Reply with only the code point in the form U+XXXX.",
+"truth": "26BB"
+},
+{
+"id": "ucode_rare-108",
+"family": "ucode_rare",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"╏\"? Reply with only the code point in the form U+XXXX.",
+"truth": "254F"
+},
+{
+"id": "ucode_rare-109",
+"family": "ucode_rare",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"⛚\"? Reply with only the code point in the form U+XXXX.",
+"truth": "26DA"
+},
+{
+"id": "ucode_rare-110",
+"family": "ucode_rare",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"Ἒ\"? Reply with only the code point in the form U+XXXX.",
+"truth": "1F1A"
+},
+{
+"id": "ucode_rare-111",
+"family": "ucode_rare",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"ἡ\"? Reply with only the code point in the form U+XXXX.",
+"truth": "1F21"
+},
+{
+"id": "ucode_rare-112",
+"family": "ucode_rare",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"╢\"? Reply with only the code point in the form U+XXXX.",
+"truth": "2562"
+},
+{
+"id": "ucode_rare-113",
+"family": "ucode_rare",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"⪏\"? Reply with only the code point in the form U+XXXX.",
+"truth": "2A8F"
+},
+{
+"id": "ucode_rare-114",
+"family": "ucode_rare",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"⟺\"? Reply with only the code point in the form U+XXXX.",
+"truth": "27FA"
+},
+{
+"id": "ucode_rare-115",
+"family": "ucode_rare",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"℈\"? Reply with only the code point in the form U+XXXX.",
+"truth": "2108"
+},
+{
+"id": "ucode_rare-116",
+"family": "ucode_rare",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"⎭\"? Reply with only the code point in the form U+XXXX.",
+"truth": "23AD"
+},
+{
+"id": "ucode_rare-117",
+"family": "ucode_rare",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"⌑\"? Reply with only the code point in the form U+XXXX.",
+"truth": "2311"
+},
+{
+"id": "ucode_rare-118",
+"family": "ucode_rare",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"⫞\"? Reply with only the code point in the form U+XXXX.",
+"truth": "2ADE"
+},
+{
+"id": "ucode_rare-119",
+"family": "ucode_rare",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"⠳\"? Reply with only the code point in the form U+XXXX.",
+"truth": "2833"
+},
+{
+"id": "ucode_rare-120",
+"family": "ucode_rare",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"⮨\"? Reply with only the code point in the form U+XXXX.",
+"truth": "2BA8"
+},
+{
+"id": "ucode_rare-121",
+"family": "ucode_rare",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"☖\"? Reply with only the code point in the form U+XXXX.",
+"truth": "2616"
+},
+{
+"id": "ucode_rare-122",
+"family": "ucode_rare",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"⏕\"? Reply with only the code point in the form U+XXXX.",
+"truth": "23D5"
+},
+{
+"id": "ucode_rare-123",
+"family": "ucode_rare",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"⊅\"? Reply with only the code point in the form U+XXXX.",
+"truth": "2285"
+},
+{
+"id": "ucode_rare-124",
+"family": "ucode_rare",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"⦄\"? Reply with only the code point in the form U+XXXX.",
+"truth": "2984"
+},
+{
+"id": "ucode_rare-125",
+"family": "ucode_rare",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"⋱\"? Reply with only the code point in the form U+XXXX.",
+"truth": "22F1"
+},
+{
+"id": "ucode_rare-126",
+"family": "ucode_rare",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"┳\"? Reply with only the code point in the form U+XXXX.",
+"truth": "2533"
+},
+{
+"id": "ucode_rare-127",
+"family": "ucode_rare",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"⋉\"? Reply with only the code point in the form U+XXXX.",
+"truth": "22C9"
+},
+{
+"id": "ucode_rare-128",
+"family": "ucode_rare",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"⎜\"? Reply with only the code point in the form U+XXXX.",
+"truth": "239C"
+},
+{
+"id": "ucode_rare-129",
+"family": "ucode_rare",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"☪\"? Reply with only the code point in the form U+XXXX.",
+"truth": "262A"
+},
+{
+"id": "ucode_rare-130",
+"family": "ucode_rare",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"ὸ\"? Reply with only the code point in the form U+XXXX.",
+"truth": "1F78"
+},
+{
+"id": "ucode_rare-131",
+"family": "ucode_rare",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"⒣\"? Reply with only the code point in the form U+XXXX.",
+"truth": "24A3"
+},
+{
+"id": "ucode_rare-132",
+"family": "ucode_rare",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"ᾜ\"? Reply with only the code point in the form U+XXXX.",
+"truth": "1F9C"
+},
+{
+"id": "ucode_rare-133",
+"family": "ucode_rare",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"⟘\"? Reply with only the code point in the form U+XXXX.",
+"truth": "27D8"
+},
+{
+"id": "ucode_rare-134",
+"family": "ucode_rare",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"ᾡ\"? Reply with only the code point in the form U+XXXX.",
+"truth": "1FA1"
+},
+{
+"id": "ucode_rare-135",
+"family": "ucode_rare",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"⨗\"? Reply with only the code point in the form U+XXXX.",
+"truth": "2A17"
+},
+{
+"id": "ucode_rare-136",
+"family": "ucode_rare",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"⭐\"? Reply with only the code point in the form U+XXXX.",
+"truth": "2B50"
+},
+{
+"id": "ucode_rare-137",
+"family": "ucode_rare",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"⍉\"? Reply with only the code point in the form U+XXXX.",
+"truth": "2349"
+},
+{
+"id": "ucode_rare-138",
+"family": "ucode_rare",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"⚷\"? Reply with only the code point in the form U+XXXX.",
+"truth": "26B7"
+},
+{
+"id": "ucode_rare-139",
+"family": "ucode_rare",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"┰\"? Reply with only the code point in the form U+XXXX.",
+"truth": "2530"
+},
+{
+"id": "ucode_rare-140",
+"family": "ucode_rare",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"ặ\"? Reply with only the code point in the form U+XXXX.",
+"truth": "1EB7"
+},
+{
+"id": "ucode_rare-141",
+"family": "ucode_rare",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"▓\"? Reply with only the code point in the form U+XXXX.",
+"truth": "2593"
+},
+{
+"id": "ucode_rare-142",
+"family": "ucode_rare",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"⊔\"? Reply with only the code point in the form U+XXXX.",
+"truth": "2294"
+},
+{
+"id": "ucode_rare-143",
+"family": "ucode_rare",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"╠\"? Reply with only the code point in the form U+XXXX.",
+"truth": "2560"
+},
+{
+"id": "ucode_rare-144",
+"family": "ucode_rare",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"⨪\"? Reply with only the code point in the form U+XXXX.",
+"truth": "2A2A"
+},
+{
+"id": "ucode_rare-145",
+"family": "ucode_rare",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"┟\"? Reply with only the code point in the form U+XXXX.",
+"truth": "251F"
+},
+{
+"id": "ucode_rare-146",
+"family": "ucode_rare",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"⎙\"? Reply with only the code point in the form U+XXXX.",
+"truth": "2399"
+},
+{
+"id": "ucode_rare-147",
+"family": "ucode_rare",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"▲\"? Reply with only the code point in the form U+XXXX.",
+"truth": "25B2"
+},
+{
+"id": "ucode_rare-148",
+"family": "ucode_rare",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"ῖ\"? Reply with only the code point in the form U+XXXX.",
+"truth": "1FD6"
+},
+{
+"id": "ucode_rare-149",
+"family": "ucode_rare",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"⦏\"? Reply with only the code point in the form U+XXXX.",
+"truth": "298F"
+},
+{
+"id": "ucode_rare-150",
+"family": "ucode_rare",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"⫂\"? Reply with only the code point in the form U+XXXX.",
+"truth": "2AC2"
+},
+{
+"id": "ucode_rare-151",
+"family": "ucode_rare",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"⩷\"? Reply with only the code point in the form U+XXXX.",
+"truth": "2A77"
+},
+{
+"id": "ucode_rare-152",
+"family": "ucode_rare",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"ᾩ\"? Reply with only the code point in the form U+XXXX.",
+"truth": "1FA9"
+},
+{
+"id": "ucode_rare-153",
+"family": "ucode_rare",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"⎖\"? Reply with only the code point in the form U+XXXX.",
+"truth": "2396"
+},
+{
+"id": "ucode_rare-154",
+"family": "ucode_rare",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"⌨\"? Reply with only the code point in the form U+XXXX.",
+"truth": "2328"
+},
+{
+"id": "ucode_rare-155",
+"family": "ucode_rare",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"Ṙ\"? Reply with only the code point in the form U+XXXX.",
+"truth": "1E58"
+},
+{
+"id": "ucode_rare-156",
+"family": "ucode_rare",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"⎐\"? Reply with only the code point in the form U+XXXX.",
+"truth": "2390"
+},
+{
+"id": "ucode_rare-157",
+"family": "ucode_rare",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"⛧\"? Reply with only the code point in the form U+XXXX.",
+"truth": "26E7"
+},
+{
+"id": "ucode_rare-158",
+"family": "ucode_rare",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"Ὀ\"? Reply with only the code point in the form U+XXXX.",
+"truth": "1F48"
+},
+{
+"id": "ucode_rare-159",
+"family": "ucode_rare",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"ὀ\"? Reply with only the code point in the form U+XXXX.",
+"truth": "1F40"
+},
+{
+"id": "ucode_rare-160",
+"family": "ucode_rare",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"ὗ\"? Reply with only the code point in the form U+XXXX.",
+"truth": "1F57"
+},
+{
+"id": "ucode_rare-161",
+"family": "ucode_rare",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"ṝ\"? Reply with only the code point in the form U+XXXX.",
+"truth": "1E5D"
+},
+{
+"id": "ucode_rare-162",
+"family": "ucode_rare",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"⬭\"? Reply with only the code point in the form U+XXXX.",
+"truth": "2B2D"
+},
+{
+"id": "ucode_rare-163",
+"family": "ucode_rare",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"Ḭ\"? Reply with only the code point in the form U+XXXX.",
+"truth": "1E2C"
+},
+{
+"id": "ucode_rare-164",
+"family": "ucode_rare",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"ⓔ\"? Reply with only the code point in the form U+XXXX.",
+"truth": "24D4"
+},
+{
+"id": "ucode_rare-165",
+"family": "ucode_rare",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"☥\"? Reply with only the code point in the form U+XXXX.",
+"truth": "2625"
+},
+{
+"id": "ucode_rare-166",
+"family": "ucode_rare",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"⢝\"? Reply with only the code point in the form U+XXXX.",
+"truth": "289D"
+},
+{
+"id": "ucode_rare-167",
+"family": "ucode_rare",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"∁\"? Reply with only the code point in the form U+XXXX.",
+"truth": "2201"
+},
+{
+"id": "ucode_rare-168",
+"family": "ucode_rare",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"⣄\"? Reply with only the code point in the form U+XXXX.",
+"truth": "28C4"
+},
+{
+"id": "ucode_rare-169",
+"family": "ucode_rare",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"▗\"? Reply with only the code point in the form U+XXXX.",
+"truth": "2597"
+},
+{
+"id": "ucode_rare-170",
+"family": "ucode_rare",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"ὦ\"? Reply with only the code point in the form U+XXXX.",
+"truth": "1F66"
+},
+{
+"id": "ucode_rare-171",
+"family": "ucode_rare",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"⣩\"? Reply with only the code point in the form U+XXXX.",
+"truth": "28E9"
+},
+{
+"id": "ucode_rare-172",
+"family": "ucode_rare",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"⮷\"? Reply with only the code point in the form U+XXXX.",
+"truth": "2BB7"
+},
+{
+"id": "ucode_rare-173",
+"family": "ucode_rare",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"≔\"? Reply with only the code point in the form U+XXXX.",
+"truth": "2254"
+},
+{
+"id": "ucode_rare-174",
+"family": "ucode_rare",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"≳\"? Reply with only the code point in the form U+XXXX.",
+"truth": "2273"
+},
+{
+"id": "ucode_rare-175",
+"family": "ucode_rare",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"⇩\"? Reply with only the code point in the form U+XXXX.",
+"truth": "21E9"
+},
+{
+"id": "ucode_rare-176",
+"family": "ucode_rare",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"⇇\"? Reply with only the code point in the form U+XXXX.",
+"truth": "21C7"
+},
+{
+"id": "ucode_rare-177",
+"family": "ucode_rare",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"╬\"? Reply with only the code point in the form U+XXXX.",
+"truth": "256C"
+},
+{
+"id": "ucode_rare-178",
+"family": "ucode_rare",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"┪\"? Reply with only the code point in the form U+XXXX.",
+"truth": "252A"
+},
+{
+"id": "ucode_rare-179",
+"family": "ucode_rare",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"`\"? Reply with only the code point in the form U+XXXX.",
+"truth": "1FEF"
+},
+{
+"id": "ucode_rare-180",
+"family": "ucode_rare",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"⤁\"? Reply with only the code point in the form U+XXXX.",
+"truth": "2901"
+},
+{
+"id": "ucode_rare-181",
+"family": "ucode_rare",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"⪒\"? Reply with only the code point in the form U+XXXX.",
+"truth": "2A92"
+},
+{
+"id": "ucode_rare-182",
+"family": "ucode_rare",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"ⓟ\"? Reply with only the code point in the form U+XXXX.",
+"truth": "24DF"
+},
+{
+"id": "ucode_rare-183",
+"family": "ucode_rare",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"ⅉ\"? Reply with only the code point in the form U+XXXX.",
+"truth": "2149"
+},
+{
+"id": "ucode_rare-184",
+"family": "ucode_rare",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"⋫\"? Reply with only the code point in the form U+XXXX.",
+"truth": "22EB"
+},
+{
+"id": "ucode_rare-185",
+"family": "ucode_rare",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"⇈\"? Reply with only the code point in the form U+XXXX.",
+"truth": "21C8"
+},
+{
+"id": "ucode_rare-186",
+"family": "ucode_rare",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"⦕\"? Reply with only the code point in the form U+XXXX.",
+"truth": "2995"
+},
+{
+"id": "ucode_rare-187",
+"family": "ucode_rare",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"Ẍ\"? Reply with only the code point in the form U+XXXX.",
+"truth": "1E8C"
+},
+{
+"id": "ucode_rare-188",
+"family": "ucode_rare",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"╝\"? Reply with only the code point in the form U+XXXX.",
+"truth": "255D"
+},
+{
+"id": "ucode_rare-189",
+"family": "ucode_rare",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"⫷\"? Reply with only the code point in the form U+XXXX.",
+"truth": "2AF7"
+},
+{
+"id": "ucode_rare-190",
+"family": "ucode_rare",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"⯖\"? Reply with only the code point in the form U+XXXX.",
+"truth": "2BD6"
+},
+{
+"id": "ucode_rare-191",
+"family": "ucode_rare",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"⦴\"? Reply with only the code point in the form U+XXXX.",
+"truth": "29B4"
+},
+{
+"id": "ucode_rare-192",
+"family": "ucode_rare",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"⋥\"? Reply with only the code point in the form U+XXXX.",
+"truth": "22E5"
+},
+{
+"id": "ucode_rare-193",
+"family": "ucode_rare",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"≬\"? Reply with only the code point in the form U+XXXX.",
+"truth": "226C"
+},
+{
+"id": "ucode_rare-194",
+"family": "ucode_rare",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"┎\"? Reply with only the code point in the form U+XXXX.",
+"truth": "250E"
+},
+{
+"id": "ucode_rare-195",
+"family": "ucode_rare",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"➖\"? Reply with only the code point in the form U+XXXX.",
+"truth": "2796"
+},
+{
+"id": "ucode_rare-196",
+"family": "ucode_rare",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"⥲\"? Reply with only the code point in the form U+XXXX.",
+"truth": "2972"
+},
+{
+"id": "ucode_rare-197",
+"family": "ucode_rare",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"∐\"? Reply with only the code point in the form U+XXXX.",
+"truth": "2210"
+},
+{
+"id": "ucode_rare-198",
+"family": "ucode_rare",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"ỗ\"? Reply with only the code point in the form U+XXXX.",
+"truth": "1ED7"
+},
+{
+"id": "ucode_rare-199",
+"family": "ucode_rare",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"⯃\"? Reply with only the code point in the form U+XXXX.",
+"truth": "2BC3"
+},
+{
+"id": "ucode_rare-200",
+"family": "ucode_rare",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"⎟\"? Reply with only the code point in the form U+XXXX.",
+"truth": "239F"
+},
+{
+"id": "ucode_rare-201",
+"family": "ucode_rare",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"⎸\"? Reply with only the code point in the form U+XXXX.",
+"truth": "23B8"
+},
+{
+"id": "ucode_rare-202",
+"family": "ucode_rare",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"ἢ\"? Reply with only the code point in the form U+XXXX.",
+"truth": "1F22"
+},
+{
+"id": "ucode_rare-203",
+"family": "ucode_rare",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"⟓\"? Reply with only the code point in the form U+XXXX.",
+"truth": "27D3"
+},
+{
+"id": "ucode_rare-204",
+"family": "ucode_rare",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"❬\"? Reply with only the code point in the form U+XXXX.",
+"truth": "276C"
+},
+{
+"id": "ucode_rare-205",
+"family": "ucode_rare",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"⦥\"? Reply with only the code point in the form U+XXXX.",
+"truth": "29A5"
+},
+{
+"id": "ucode_rare-206",
+"family": "ucode_rare",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"⦃\"? Reply with only the code point in the form U+XXXX.",
+"truth": "2983"
+},
+{
+"id": "ucode_rare-207",
+"family": "ucode_rare",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"➳\"? Reply with only the code point in the form U+XXXX.",
+"truth": "27B3"
+},
+{
+"id": "ucode_rare-208",
+"family": "ucode_rare",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"⥴\"? Reply with only the code point in the form U+XXXX.",
+"truth": "2974"
+},
+{
+"id": "ucode_rare-209",
+"family": "ucode_rare",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"⟯\"? Reply with only the code point in the form U+XXXX.",
+"truth": "27EF"
+},
+{
+"id": "ucode_rare-210",
+"family": "ucode_rare",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"Ḱ\"? Reply with only the code point in the form U+XXXX.",
+"truth": "1E30"
+},
+{
+"id": "ucode_rare-211",
+"family": "ucode_rare",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"⛍\"? Reply with only the code point in the form U+XXXX.",
+"truth": "26CD"
+},
+{
+"id": "ucode_rare-212",
+"family": "ucode_rare",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"≍\"? Reply with only the code point in the form U+XXXX.",
+"truth": "224D"
+},
+{
+"id": "ucode_rare-213",
+"family": "ucode_rare",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"⏐\"? Reply with only the code point in the form U+XXXX.",
+"truth": "23D0"
+},
+{
+"id": "ucode_rare-214",
+"family": "ucode_rare",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"⡼\"? Reply with only the code point in the form U+XXXX.",
+"truth": "287C"
+},
+{
+"id": "ucode_rare-215",
+"family": "ucode_rare",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"Ṫ\"? Reply with only the code point in the form U+XXXX.",
+"truth": "1E6A"
+},
+{
+"id": "ucode_rare-216",
+"family": "ucode_rare",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"⭝\"? Reply with only the code point in the form U+XXXX.",
+"truth": "2B5D"
+},
+{
+"id": "ucode_rare-217",
+"family": "ucode_rare",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"✰\"? Reply with only the code point in the form U+XXXX.",
+"truth": "2730"
+},
+{
+"id": "ucode_rare-218",
+"family": "ucode_rare",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"Ṓ\"? Reply with only the code point in the form U+XXXX.",
+"truth": "1E52"
+},
+{
+"id": "ucode_rare-219",
+"family": "ucode_rare",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"ἕ\"? Reply with only the code point in the form U+XXXX.",
+"truth": "1F15"
+},
+{
+"id": "ucode_rare-220",
+"family": "ucode_rare",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"☒\"? Reply with only the code point in the form U+XXXX.",
+"truth": "2612"
+},
+{
+"id": "ucode_rare-221",
+"family": "ucode_rare",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"↹\"? Reply with only the code point in the form U+XXXX.",
+"truth": "21B9"
+},
+{
+"id": "ucode_rare-222",
+"family": "ucode_rare",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"⩬\"? Reply with only the code point in the form U+XXXX.",
+"truth": "2A6C"
+},
+{
+"id": "ucode_rare-223",
+"family": "ucode_rare",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"↻\"? Reply with only the code point in the form U+XXXX.",
+"truth": "21BB"
+},
+{
+"id": "ucode_rare-224",
+"family": "ucode_rare",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"⑂\"? Reply with only the code point in the form U+XXXX.",
+"truth": "2442"
+},
+{
+"id": "ucode_rare-225",
+"family": "ucode_rare",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"⛖\"? Reply with only the code point in the form U+XXXX.",
+"truth": "26D6"
+},
+{
+"id": "ucode_rare-226",
+"family": "ucode_rare",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"⧦\"? Reply with only the code point in the form U+XXXX.",
+"truth": "29E6"
+},
+{
+"id": "ucode_rare-227",
+"family": "ucode_rare",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"⛤\"? Reply with only the code point in the form U+XXXX.",
+"truth": "26E4"
+},
+{
+"id": "ucode_rare-228",
+"family": "ucode_rare",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"≐\"? Reply with only the code point in the form U+XXXX.",
+"truth": "2250"
+},
+{
+"id": "ucode_rare-229",
+"family": "ucode_rare",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"⫆\"? Reply with only the code point in the form U+XXXX.",
+"truth": "2AC6"
+},
+{
+"id": "ucode_rare-230",
+"family": "ucode_rare",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"ᾛ\"? Reply with only the code point in the form U+XXXX.",
+"truth": "1F9B"
+},
+{
+"id": "ucode_rare-231",
+"family": "ucode_rare",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"⍤\"? Reply with only the code point in the form U+XXXX.",
+"truth": "2364"
+},
+{
+"id": "ucode_rare-232",
+"family": "ucode_rare",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"⡽\"? Reply with only the code point in the form U+XXXX.",
+"truth": "287D"
+},
+{
+"id": "ucode_rare-233",
+"family": "ucode_rare",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"ḟ\"? Reply with only the code point in the form U+XXXX.",
+"truth": "1E1F"
+},
+{
+"id": "ucode_rare-234",
+"family": "ucode_rare",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"≨\"? Reply with only the code point in the form U+XXXX.",
+"truth": "2268"
+},
+{
+"id": "ucode_rare-235",
+"family": "ucode_rare",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"⥅\"? Reply with only the code point in the form U+XXXX.",
+"truth": "2945"
+},
+{
+"id": "ucode_rare-236",
+"family": "ucode_rare",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"⣀\"? Reply with only the code point in the form U+XXXX.",
+"truth": "28C0"
+},
+{
+"id": "ucode_rare-237",
+"family": "ucode_rare",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"⭪\"? Reply with only the code point in the form U+XXXX.",
+"truth": "2B6A"
+},
+{
+"id": "ucode_rare-238",
+"family": "ucode_rare",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"➯\"? Reply with only the code point in the form U+XXXX.",
+"truth": "27AF"
+},
+{
+"id": "ucode_rare-239",
+"family": "ucode_rare",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"⬼\"? Reply with only the code point in the form U+XXXX.",
+"truth": "2B3C"
+},
+{
+"id": "ucode_rare-240",
+"family": "ucode_rare",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"⍂\"? Reply with only the code point in the form U+XXXX.",
+"truth": "2342"
+},
+{
+"id": "ucode_rare-241",
+"family": "ucode_rare",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"⍺\"? Reply with only the code point in the form U+XXXX.",
+"truth": "237A"
+},
+{
+"id": "ucode_rare-242",
+"family": "ucode_rare",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"╌\"? Reply with only the code point in the form U+XXXX.",
+"truth": "254C"
+},
+{
+"id": "ucode_rare-243",
+"family": "ucode_rare",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"⢥\"? Reply with only the code point in the form U+XXXX.",
+"truth": "28A5"
+},
+{
+"id": "ucode_rare-244",
+"family": "ucode_rare",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"⡞\"? Reply with only the code point in the form U+XXXX.",
+"truth": "285E"
+},
+{
+"id": "ucode_rare-245",
+"family": "ucode_rare",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"⌿\"? Reply with only the code point in the form U+XXXX.",
+"truth": "233F"
+},
+{
+"id": "ucode_rare-246",
+"family": "ucode_rare",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"✜\"? Reply with only the code point in the form U+XXXX.",
+"truth": "271C"
+},
+{
+"id": "ucode_rare-247",
+"family": "ucode_rare",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"◀\"? Reply with only the code point in the form U+XXXX.",
+"truth": "25C0"
+},
+{
+"id": "ucode_rare-248",
+"family": "ucode_rare",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"⧕\"? Reply with only the code point in the form U+XXXX.",
+"truth": "29D5"
+},
+{
+"id": "ucode_rare-249",
+"family": "ucode_rare",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"⫁\"? Reply with only the code point in the form U+XXXX.",
+"truth": "2AC1"
+},
+{
+"id": "ucode_rare-250",
+"family": "ucode_rare",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"⮂\"? Reply with only the code point in the form U+XXXX.",
+"truth": "2B82"
+},
+{
+"id": "ucode_rare-251",
+"family": "ucode_rare",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"␡\"? Reply with only the code point in the form U+XXXX.",
+"truth": "2421"
+},
+{
+"id": "ucode_rare-252",
+"family": "ucode_rare",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"⌥\"? Reply with only the code point in the form U+XXXX.",
+"truth": "2325"
+},
+{
+"id": "ucode_rare-253",
+"family": "ucode_rare",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"Ỗ\"? Reply with only the code point in the form U+XXXX.",
+"truth": "1ED6"
+},
+{
+"id": "ucode_rare-254",
+"family": "ucode_rare",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"ὃ\"? Reply with only the code point in the form U+XXXX.",
+"truth": "1F43"
+},
+{
+"id": "ucode_rare-255",
+"family": "ucode_rare",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"⣴\"? Reply with only the code point in the form U+XXXX.",
+"truth": "28F4"
+},
+{
+"id": "ucode_rare-256",
+"family": "ucode_rare",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"⭙\"? Reply with only the code point in the form U+XXXX.",
+"truth": "2B59"
+},
+{
+"id": "ucode_rare-257",
+"family": "ucode_rare",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"♏\"? Reply with only the code point in the form U+XXXX.",
+"truth": "264F"
+},
+{
+"id": "ucode_rare-258",
+"family": "ucode_rare",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"∗\"? Reply with only the code point in the form U+XXXX.",
+"truth": "2217"
+},
+{
+"id": "ucode_rare-259",
+"family": "ucode_rare",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"⋞\"? Reply with only the code point in the form U+XXXX.",
+"truth": "22DE"
+},
+{
+"id": "ucode_rare-260",
+"family": "ucode_rare",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"╈\"? Reply with only the code point in the form U+XXXX.",
+"truth": "2548"
+},
+{
+"id": "ucode_rare-261",
+"family": "ucode_rare",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"┍\"? Reply with only the code point in the form U+XXXX.",
+"truth": "250D"
+},
+{
+"id": "ucode_rare-262",
+"family": "ucode_rare",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"┒\"? Reply with only the code point in the form U+XXXX.",
+"truth": "2512"
+},
+{
+"id": "ucode_rare-263",
+"family": "ucode_rare",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"⦲\"? Reply with only the code point in the form U+XXXX.",
+"truth": "29B2"
+},
+{
+"id": "ucode_rare-264",
+"family": "ucode_rare",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"♝\"? Reply with only the code point in the form U+XXXX.",
+"truth": "265D"
+},
+{
+"id": "ucode_rare-265",
+"family": "ucode_rare",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"∰\"? Reply with only the code point in the form U+XXXX.",
+"truth": "2230"
+},
+{
+"id": "ucode_rare-266",
+"family": "ucode_rare",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"⠡\"? Reply with only the code point in the form U+XXXX.",
+"truth": "2821"
+},
+{
+"id": "ucode_rare-267",
+"family": "ucode_rare",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"⩱\"? Reply with only the code point in the form U+XXXX.",
+"truth": "2A71"
+},
+{
+"id": "ucode_rare-268",
+"family": "ucode_rare",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"ᾊ\"? Reply with only the code point in the form U+XXXX.",
+"truth": "1F8A"
+},
+{
+"id": "ucode_rare-269",
+"family": "ucode_rare",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"℺\"? Reply with only the code point in the form U+XXXX.",
+"truth": "213A"
+},
+{
+"id": "ucode_rare-270",
+"family": "ucode_rare",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"⪨\"? Reply with only the code point in the form U+XXXX.",
+"truth": "2AA8"
+},
+{
+"id": "ucode_rare-271",
+"family": "ucode_rare",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"⤀\"? Reply with only the code point in the form U+XXXX.",
+"truth": "2900"
+},
+{
+"id": "ucode_rare-272",
+"family": "ucode_rare",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"⨈\"? Reply with only the code point in the form U+XXXX.",
+"truth": "2A08"
+},
+{
+"id": "ucode_rare-273",
+"family": "ucode_rare",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"♶\"? Reply with only the code point in the form U+XXXX.",
+"truth": "2676"
+},
+{
+"id": "ucode_rare-274",
+"family": "ucode_rare",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"≣\"? Reply with only the code point in the form U+XXXX.",
+"truth": "2263"
+},
+{
+"id": "ucode_rare-275",
+"family": "ucode_rare",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"∈\"? Reply with only the code point in the form U+XXXX.",
+"truth": "2208"
+},
+{
+"id": "ucode_rare-276",
+"family": "ucode_rare",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"⎰\"? Reply with only the code point in the form U+XXXX.",
+"truth": "23B0"
+},
+{
+"id": "ucode_rare-277",
+"family": "ucode_rare",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"❝\"? Reply with only the code point in the form U+XXXX.",
+"truth": "275D"
+},
+{
+"id": "ucode_rare-278",
+"family": "ucode_rare",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"⌝\"? Reply with only the code point in the form U+XXXX.",
+"truth": "231D"
+},
+{
+"id": "ucode_rare-279",
+"family": "ucode_rare",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"⨁\"? Reply with only the code point in the form U+XXXX.",
+"truth": "2A01"
+},
+{
+"id": "ucode_rare-280",
+"family": "ucode_rare",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"Ủ\"? Reply with only the code point in the form U+XXXX.",
+"truth": "1EE6"
+},
+{
+"id": "ucode_rare-281",
+"family": "ucode_rare",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"⛅\"? Reply with only the code point in the form U+XXXX.",
+"truth": "26C5"
+},
+{
+"id": "ucode_rare-282",
+"family": "ucode_rare",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"⬴\"? Reply with only the code point in the form U+XXXX.",
+"truth": "2B34"
+},
+{
+"id": "ucode_rare-283",
+"family": "ucode_rare",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"◲\"? Reply with only the code point in the form U+XXXX.",
+"truth": "25F2"
+},
+{
+"id": "ucode_rare-284",
+"family": "ucode_rare",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"⚕\"? Reply with only the code point in the form U+XXXX.",
+"truth": "2695"
+},
+{
+"id": "ucode_rare-285",
+"family": "ucode_rare",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"⤄\"? Reply with only the code point in the form U+XXXX.",
+"truth": "2904"
+},
+{
+"id": "ucode_rare-286",
+"family": "ucode_rare",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"∯\"? Reply with only the code point in the form U+XXXX.",
+"truth": "222F"
+},
+{
+"id": "ucode_rare-287",
+"family": "ucode_rare",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"ẵ\"? Reply with only the code point in the form U+XXXX.",
+"truth": "1EB5"
+},
+{
+"id": "ucode_rare-288",
+"family": "ucode_rare",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"⤲\"? Reply with only the code point in the form U+XXXX.",
+"truth": "2932"
+},
+{
+"id": "ucode_rare-289",
+"family": "ucode_rare",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"⬍\"? Reply with only the code point in the form U+XXXX.",
+"truth": "2B0D"
+},
+{
+"id": "ucode_rare-290",
+"family": "ucode_rare",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"⏺\"? Reply with only the code point in the form U+XXXX.",
+"truth": "23FA"
+},
+{
+"id": "ucode_rare-291",
+"family": "ucode_rare",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"ᾄ\"? Reply with only the code point in the form U+XXXX.",
+"truth": "1F84"
+},
+{
+"id": "ucode_rare-292",
+"family": "ucode_rare",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"↽\"? Reply with only the code point in the form U+XXXX.",
+"truth": "21BD"
+},
+{
+"id": "ucode_rare-293",
+"family": "ucode_rare",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"⫚\"? Reply with only the code point in the form U+XXXX.",
+"truth": "2ADA"
+},
+{
+"id": "ucode_rare-294",
+"family": "ucode_rare",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"⮟\"? Reply with only the code point in the form U+XXXX.",
+"truth": "2B9F"
+},
+{
+"id": "ucode_rare-295",
+"family": "ucode_rare",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"ὺ\"? Reply with only the code point in the form U+XXXX.",
+"truth": "1F7A"
+},
+{
+"id": "ucode_rare-296",
+"family": "ucode_rare",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"⟌\"? Reply with only the code point in the form U+XXXX.",
+"truth": "27CC"
+},
+{
+"id": "ucode_rare-297",
+"family": "ucode_rare",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"⎅\"? Reply with only the code point in the form U+XXXX.",
+"truth": "2385"
+},
+{
+"id": "ucode_rare-298",
+"family": "ucode_rare",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"⚌\"? Reply with only the code point in the form U+XXXX.",
+"truth": "268C"
+},
+{
+"id": "ucode_rare-299",
+"family": "ucode_rare",
+"group": "test",
+"kind": "fact",
+"prompt": "What is the Unicode code point of the character \"➗\"? Reply with only the code point in the form U+XXXX.",
+"truth": "2797"
+}
+]
+}
