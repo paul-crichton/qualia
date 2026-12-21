@@ -8,7 +8,7 @@ A model's own answer confidence is the best self-information it has. It beats eq
 - not when its internals are visibly damaged (M1a/M1b);
 - not when the answer text is held fixed while its processing is disrupted (M1f).
 
-Training can teach the verbal check to *reproduce* the confidence on new task families (M1e). That integration seems to run through the text, not through reading internal state (M1f). Training *with* interventions taught a coarse "something is wrong" alarm that transfers to an unseen kind of noise (M1g, replicated in M1h). But a sham perturbation that provably leaves the answer untouched triggers it three times as strongly: it is a **perturbation detector, not a damage detector** (M1h). An engineered wire carrying the telemetry into the model works (M0 D1). Label-only training collapses, three times over (M0 D3, M0q prospective, M1d).
+Training can teach the verbal check to *reproduce* the confidence on new task families (M1e). That integration seems to run through the text, not through reading internal state (M1f). Training *with* interventions taught a coarse "something is wrong" alarm that transfers to an unseen kind of noise (M1g, replicated in M1h). But a sham perturbation that provably leaves the answer untouched triggers it three times as strongly: it is a **perturbation detector, not a damage detector** (M1h). **Contrastive training with shams fixes most of that (M1i):** the trained self-check now responds to unseen damage (−0.89) much more than to an unseen harmless perturbation (−0.41). That's a narrow pass of the pre-registered rule (ratio 0.46, upper bound 0.491 < 0.5), and the first self-report in the programme that discriminates damage from perturbation on held-out mechanisms with the answer text fixed. It needs replication and a position-matched sham. An engineered wire carrying the telemetry into the model works (M0 D1). Label-only training collapses, three times over (M0 D3, M0q prospective, M1d).
 
 ## Results, in order
 | Run | Question | Answer |
@@ -27,6 +27,7 @@ Training can teach the verbal check to *reproduce* the confidence on new task fa
 | **M1f** | Answer text fixed, processing disrupted | Self-check ignores disruption (ρ = 0.003); text, not state |
 | **M1g** | Interventional training, held-out mechanisms | Item-level fails; **exploratory: the alarm transfers to unseen late-layer noise** |
 | **M0** (Mac) | Confidence wire into Gemma | D1 works (0.712; 0.53 shuffled/ablated; causal +0.53). Formal verdict false on a control clause; D3 collapsed |
+| **M1i** | Contrastive training (damage + shams) | **All three rules pass:** held-out damage −0.89, trained sham −0.11, held-out sham −0.41 (ratio 0.46, narrow). The first damage-vs-perturbation discrimination |
 | **M1h** | Confirmatory alarm + sham | Late-noise alarm **replicates** (−0.69 vs untrained 0). A **zero-damage sham triggers it 3× more**: perturbation detector, not damage detector |
 
 ## Process notes
@@ -45,7 +46,7 @@ Training can teach the verbal check to *reproduce* the confidence on new task fa
   4. A trained report must be tested with the text fixed (M1f's design), or it may just be reading text.
 
 ## What I'd do next
-1. **Contrastive interventional training (M1i).** M1h showed the trained alarm is a perturbation detector. Train with real damage (target = the damage) *and* shams (post-answer noise; target = no change), then test damage-specificity on held-out mechanisms and held-out sham positions. If that works, add a forced-choice "is your thinking impaired?" readout and replicate on Gemma.
+1. **Replicate M1i:** fresh seeds, a second held-out damage mechanism (attention-head ablation), and a position-matched sham. Then re-test item-level grading under contrastive training, add a forced-choice "is your thinking impaired?" readout, and replicate on Gemma.
 2. **Fair re-test of M0's gauge:** a no-wire baseline that doesn't collapse (M1e's recipe ported to MLX), against D1.
 3. **Combine D1 (wire) with M1f's fixed-text test:** does a wired report track item-level disruption when the text is fixed? That's the gauge vs native-access contrast in its cleanest form.
 4. **P1 on idiosyncratic knowledge:** Qwen's code-point result suggests privilege tracks how idiosyncratic a model's knowledge is. Fine-tune a model on private facts, then test outsiders.

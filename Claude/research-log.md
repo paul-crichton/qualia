@@ -267,3 +267,10 @@ M1a (untrained impairment sense, Qwen-7B) is now running on the 4090; M0 is runn
 - H3 fails: a post-answer sham with exactly zero answer damage moves the trained report 3× more (−2.04).
 - H2 fails, because untrained already drops more under early noise.
 - Next: contrastive interventional training (shams as negatives).
+
+**M1i: contrastive interventional training (damage + shams). All rules pass; the primary pass is narrow.**
+- Held-out late damage −0.89 (untrained −0.04); trained sham −0.11 (M1h: −2.04); held-out late sham −0.41 (untrained −0.66).
+- ShamLate / N-late ratio 0.461 [0.431, 0.491] < 0.5.
+- The first self-report in the programme to discriminate damage from harmless perturbation on held-out mechanisms with the text fixed.
+- Caveats: narrow margin, condition-level only, a possible positional confound.
+- Replicate next.
