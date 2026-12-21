@@ -213,3 +213,8 @@ M1a (untrained impairment sense, Qwen-7B) is now running on the 4090; M0 is runn
 - Q7's confidence (0.84) beats all outsiders up to 27B and its own re-reading, but Qwen3-32B matches it (rare characters) or beats it (common).
 - C1 (unbeaten) fails; C1-weak (none breaks) passes; complementarity fails.
 - Settled across P1/P1b/P1c: privilege over peers and over self-re-reading, but none against a knowledgeable larger verifier.
+
+**T1: told its own confidence, the model barely uses it.**
+- Q7's self-check goes 0.663 → 0.672 against the number's own 0.720; versus shuffled, +0.02 (it notices the value, weakly).
+- G27: no change. Qwen3-32B: +0.01.
+- The self-reading gap is an integration failure, not an access failure. Matches M0's D5a (telemetry as text) result.
