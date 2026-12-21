@@ -1,4 +1,4 @@
-# M1k results: Gemma replication fails. Training degraded Gemma, but **untrained** Gemma's self-check is natively damage-sensitive and largely ignores harmless perturbation
+# M1k results: Gemma replication fails. Untrained Gemma's self-check shifts down under real damage *on average*, but item by item, harmless perturbations scramble it almost as much
 
 **Protocol:** `protocols/M1k_gemma_contrastive.md` (locked; amendment 1 refined the noise grid before any data).
 **Run:** `runs_mac/M1k_gemma/20261221-071824` (Mac M4, MLX, 2.7 h).
@@ -59,3 +59,24 @@ This isn't the usual always-Yes collapse:
    - It also creates **architectural blindsight**. NDeep damages the answer through layers no later token can read, and the report's change is exactly zero.
    - **Hypothesis, not established.** Gemma and Qwen also differ in size, training and chat format. The noise scales also differ: Gemma's damage at c is much larger (Δs −2 to −6 vs −1 to −3).
 4. **The decisive follow-up:** matched-damage comparison, Gemma vs Qwen untrained, plus a KV-sharing ablation. Do the same patch tests on a non-KV-shared model of Gemma's family, or vary which layers' KV the report can read (by restoring at layers 13/14 only), and see whether native consequence-sensitivity tracks the shared-KV bottleneck.
+
+## Correction (same day, item-level analysis; exploratory)
+I wrote reading point 2 from condition means. Item by item, the picture is much weaker, and **the claim "largely ignores harmless perturbation" is withdrawn**.
+
+| Untrained Gemma, Δz | Mean | SD across items | Share of items with \|Δz\| > 2 |
+|---|---|---|---|
+| N-mid (damage) | −3.08 | 7.20 | 0.75 |
+| N-late (damage) | −4.42 | 6.10 | 0.63 |
+| Sham (post-answer, harmless) | −0.31 | **5.58** | **0.73** |
+| ShamLate (harmless) | −0.71 | **6.39** | **0.71** |
+| PatchMid (harmless, restored at 7) | −0.21 | 0.41 | 0.00 |
+| PatchLate (harmless, restored at 11) | −0.76 | 2.56 | 0.41 |
+
+- **Post-answer shams scramble the report about as often as real damage does.** Their mean is near zero only because the shifts cancel.
+- What distinguishes damage is a **directional bias**, a downward shift toward "No", not insensitivity to harmless perturbation.
+- Separating damage from harmless perturbation item by item is weak: AUROC of Δz is 0.66 (N-late vs PatchLate), 0.61 (N-mid vs PatchMid) and 0.62–0.70 vs post-answer shams.
+- **The report does not track how much damage each item took.** Spearman ρ(Δz, Δs) is 0.01 for N-mid and 0.29 for N-late [0.22, 0.36], but N-late is mixed within families (−0.15 to +0.34), so it's mostly between-family. N-early gives −0.12.
+- A perturbation erased at layer 7 is nearly invisible to the report (SD 0.41). One erased at layer 11 is not (SD 2.56). The report reads whatever perturbed state reaches its layers.
+- **NDeep caveat.** Deep-layer damage here was tiny (Δs −0.04). The exact zero in Δz is guaranteed by the KV sharing, not measured as blindsight under real damage. A matched-damage demonstration would need a larger c at layers 20–24.
+
+**Revised reading.** Untrained Gemma behaves like Qwen in kind. Its report is a sensitive, non-specific function of the internal state it can read, with a weak average bias under real damage. The KV-bottleneck hypothesis for native consequence-sensitivity has little left to explain.

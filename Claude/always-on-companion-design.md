@@ -59,7 +59,7 @@ These aren't taste. Each is forced by something we measured.
 
 Gemma-4-E2B has 35 layers. **Layers 15–34 reuse the keys and values of layers 13 and 14.** A later token can therefore read earlier tokens only through layers 0–14.
 
-M1k measured the consequence directly. Damage injected into the question-and-answer positions at layers 20–24 changes the answer, while **the self-check's reaction is exactly 0.000**.
+M1k confirmed it: perturbing layers 20–24 at the question-and-answer positions leaves the self-check's reaction at exactly 0.000. That damage was small (Δs −0.04), so the zero is guaranteed by the architecture rather than shown under heavy damage.
 
 So there is damage to E2B's answers that its verbal self-check is **architecturally unable to perceive**: a built-in blindsight. Most of the answer's final computation happens in exactly those layers.
 
@@ -433,7 +433,7 @@ Ranked roughly by plausibility × impact ÷ cost. Each has a pre-registrable fir
 - The always-on system then supplies an endless stream of *natural* interventions with measurable consequences: every nightly adapter, merge, quantisation change and rolled-back bad update.
 - **The breakthrough version:** a monitor trained on its own life's history of real self-modifications.
 
-**2. Architectural blindsight and alignment: mapping reportable vs unreportable state.** *Partly measured by M1k.* M1k also found, exploratorily, that *untrained* Gemma's self-check is natively damage-sensitive and only weakly perturbation-sensitive (17% leakage vs Qwen's 42% after training). A candidate cause: the KV bottleneck makes the answer and the report read the same channel.
+**2. Architectural blindsight and alignment: mapping reportable vs unreportable state.** *Partly measured by M1k.* (M1k's apparent native consequence-sensitivity in untrained Gemma did not survive an item-level check; see the correction in its results note.)
 - In KV-shared models, damage at layers ≥15 of earlier tokens is provably invisible to later tokens. That gives a ground-truth map, from the architecture itself, of what a model *could* ever report about its own processing.
 - Tests:
   - Which kinds of answer failure originate in the invisible layers?
