@@ -15,5 +15,8 @@ This folder holds the reasoning, opinions and conversation-level conclusions tha
 | [if-metacognition-works.md](if-metacognition-works.md) | Where to go if a real metacognitive monitor can be built |
 | [foresight-assessment.md](foresight-assessment.md) | Assessment of ChatGPT's `foresight.md` plan |
 | [why-earlier-claims-overstated.md](why-earlier-claims-overstated.md) | Why earlier AI collaborators reported breakthroughs that didn't hold |
+| [out-of-the-box-ideas.md](out-of-the-box-ideas.md) | Brainstorm: blindsight, confabulation, thought insertion, PCI for LLMs, wagering, Huginn parity, dreaming |
+| [things-to-build.md](things-to-build.md) | Builds unlocked by today's results: local self-aware router, self-knowledge benchmark, model "MRI", metacognition adapter, Huginn halting |
+| [wild-consciousness-probes.md](wild-consciousness-probes.md) | Left-field probes of experience: Huginn subjective time, inverted spectrum surgery, a new sense, attentional blink, raised-in-the-dark model |
 
 Rules I hold myself to are the same as `research/README.md`: protocol first, harness checks, report everything, red-team before logging, plain description first.

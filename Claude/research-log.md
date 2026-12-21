@@ -110,3 +110,21 @@ Committed to `main`.
 - Across E1a–E1c, verbal self-prediction of surface properties has no privileged component at these scales.
 - E1d hints at a weak channel from a model's own likelihoods to its self-attributions. Whether that's "self" or just "taste" is the next thing to settle.
 - If E1f says self-specific, and E1e shows that self-reports track confidence beyond outsiders, then Programme E has its first real phenomenon to scale up, on paulpc with Qwen-7B and 32B.
+
+### 2026-12-20 (night): E1e and E1f
+
+**E1e: privileged-like on the primary metric, driven by Gemma** (results/E1e).
+- Diagonal advantage for predicting *errors* D = +0.18 [+0.04, +0.31].
+- Gemma predicts its own errors from its track record far better than gpt-oss does (0.72 vs 0.53). gpt-oss shows no self-advantage.
+- Own token confidence predicts errors (0.81 and 0.83) better than any outsider: **the information is privileged**.
+- But zero-shot "will you get it right?" is near or below chance and doesn't track own confidence: **the report doesn't use it**.
+- Deflationary candidate for Gemma's edge: self-simulation of its own past failures, not introspection.
+
+**E1f: preference account for both models** (results/E1f). E1d's "mine" signal is the same own-likelihood signal that drives "which is better?" (ρ(mine, better) ≈ 0.75). Nothing self-specific remains.
+
+**Programme E so far, in one line:** models carry privileged information about themselves (likelihoods, confidence), and it shapes their judgements. But in every test, explicit self-reports either ignore it (E1e) or use it only as taste (E1d/E1f), never as self-knowledge.
+
+**New notes:**
+- `out-of-the-box-ideas.md`;
+- `things-to-build.md`;
+- `wild-consciousness-probes.md`. My top pick is Huginn subjective time: does "did that take you long to think about?" track the hidden recurrence depth?

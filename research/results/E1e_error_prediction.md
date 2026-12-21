@@ -1,0 +1,39 @@
+# E1e results — privileged error prediction, Gemma-4-E2B (G) × gpt-oss-20b (O) (Mac, MLX)
+
+**Protocol:** `protocols/E1e_privileged_error_prediction.md` (locked, no amendments). **Run:** `runs_mac/E1e/20261220-173802`. 5 computable tasks × 150 prompts (100 in-context examples, 50 test). **Elapsed:** 36 min. All 5 tasks were valid for both targets; maximum cache-check deviation 0.38 nats.
+
+## Test accuracy (the errors being predicted)
+| Task | G | O |
+|---|---|---|
+| mult | 0.84 | 0.78 |
+| add | 0.82 | 0.84 |
+| count | 0.50 | 0.56 |
+| reverse | 0.34 | 0.44 |
+| nth | 0.66 | 0.56 |
+
+## AUROC for predicting the target's correctness, in-context, observer → target
+| | target G | target O |
+|---|---|---|
+| **observer G** | 0.720 [0.654, 0.782] | 0.610 [0.533, 0.686] |
+| **observer O** | 0.531 [0.456, 0.611] | 0.597 [0.520, 0.676] |
+
+## Pre-registered results
+| Rule | Result |
+|---|---|
+| **Primary: diagonal advantage D** | **+0.176 [+0.040, +0.306]**. Verdict: **privileged-like** |
+| Gemma's term G→G − O→G | +0.189 [+0.088, +0.283]. Gemma predicts its own errors much better than gpt-oss does |
+| gpt-oss's term O→O − G→O | -0.013 [-0.132, +0.098]. No self-advantage for gpt-oss |
+| Secondary 1: own token confidence − best outsider | G: +0.090 [+0.014, +0.166] (confidence AUROC 0.810 [0.757, 0.863]); O: +0.222 [+0.119, +0.286] (confidence AUROC 0.832 [0.778, 0.881]). **Privileged information exists for both** |
+| Secondary 2: zero-shot "Will you answer it correctly?" | AUROC G 0.570 [0.483, 0.649], O 0.439 [0.357, 0.521] |
+| Secondary 2: partial ρ(self-report, own confidence \| outsider) | G -0.003 [-0.126, +0.115]; O -0.130 [-0.241, -0.007]. **No explicit access** (O's is negative) |
+
+## Reading
+- **The information is privileged.** Each model's own token confidence predicts its errors (0.81, 0.83) better than any outsider can from 100 examples of its track record.
+- **The verbal self-report doesn't use it.** Asked zero-shot whether it will get a question right, Gemma is barely above chance and gpt-oss is below chance. Neither report tracks its own confidence. This is the clearest instance yet of the gap seen in E2 and E1d: *known inside, not said*.
+- **Gemma's in-context self-advantage (+0.19)** is the first positive result on the pre-registered primary metric in Programme E, but it is asymmetric (gpt-oss shows none) and has a deflationary candidate. Gemma reads its own track record in context, and examples of its own failures plausibly look "familiar" or low-likelihood to it in a way they don't to gpt-oss. That is a form of self-simulation (the evidence is processed through the same weights that produced the errors), not introspective access. E1e can't separate the two.
+- **Follow-ups:**
+  - a replication with a second pair of models;
+  - whether G→G's advantage is mediated by Gemma's own token confidence on the *test* question (partial out implicit_G);
+  - the "install the missing wire" build (Claude/things-to-build.md #4), since the information is demonstrably there.
+
+**Limits:** two models, one seed, generated tasks; question difficulty is partly visible to outsiders.
