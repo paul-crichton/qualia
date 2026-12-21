@@ -10,6 +10,7 @@ This folder holds the reasoning, opinions and conversation-level conclusions tha
 |---|---|
 | [research-log.md](research-log.md) | Dated log of what was run, what came out, and the commits |
 | [overnight-2026-12-21.md](overnight-2026-12-21.md) | Summary of the 2026-12-20/21 overnight runs (P1–P1c, M0, M0q, M1a–M1h, T1, C3) and what to do next |
+| [always-on-companion-design.md](always-on-companion-design.md) | Design and research roadmap for "Ember", an always-on, self-improving E2B on the 4090 (memory, idle thought, sleep, self-monitoring, governance, breakthrough agenda) |
 | [consciousness-research-approach.md](consciousness-research-approach.md) | How to study experience in LLMs, and what research can and can't show |
 | [metacognition-landscape.md](metacognition-landscape.md) | Who has built metacognition probes, and where this project fits |
 | [two-model-workspace-idea.md](two-model-workspace-idea.md) | Two LLMs side by side with a controller: the "two hemispheres" design |
