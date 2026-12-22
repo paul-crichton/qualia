@@ -60,3 +60,8 @@ Make two damaged copies of the same model. **Copy A loses capitals; copy B loses
 
 ## Order
 L0 (is a clean cut possible?) → L1 crossover with before/after judgements (ideas 1–2) → then 3, 4 and 7 on the same damaged copies → 5 if L1 shows the two come apart.
+
+## Status after the pilots (2026-12-22)
+- **L0:** failed. **L0b:** 32 MLP neurons halve atomic-number recall with everything else intact. Capitals miss the well-formed rule, so no crossover pair yet.
+- **The single-copy design is dead:** lost elements are the obscure ones (AUROC 0.91–1.00 from atomic number alone). The crossover is required, not just nicer.
+- **Next:** find a partner domain with short answers. Add open-book atomic-number questions and four-way recognition to show the cut removes memory, not the way of answering.

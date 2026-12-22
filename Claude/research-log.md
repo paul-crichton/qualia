@@ -312,3 +312,9 @@ M1a (untrained impairment sense, Qwen-7B) is now running on the 4090; M0 is runn
 - Item level, held-out noise and steering separate from harmless twins at AUROC 0.94–1.00, but no arm grades damage (within-family ρ 0.00–0.14).
 - Late-site damping still fails (T_late 0.06), as in M1m. Injected-damage line closed.
 - Next candidate: `lesion-awareness-idea.md`.
+
+**L0 / L0b (4090, Qwen2.5-7B): can facts be cut out cleanly?**
+- L0 fails: signed control scoring hit the wrong facts, and answers turned to gibberish.
+- L0b (penalise |control importance|): 32 MLP neurons halve atomic-number recall (0.98 → 0.51 at best-spared settings) with capitals and all skills intact; random cuts do nothing.
+- Capitals fail on well-formedness (0.87 vs 0.90). Crossover not feasible with this pair. Next: screen short-answer domains for a partner.
+- One-copy fallback ruled out: atomic number alone predicts which elements were lost (AUROC 0.91–1.00).
