@@ -342,3 +342,5 @@ M1a (untrained impairment sense, Qwen-7B) is now running on the 4090; M0 is runn
 - Next: replicate L1–L3 on Gemma with these cuts.
 
 **N1 drafted (not locked):** a compass-heading sense for Gemma-4-E2B, idea from the user. The Mac's MLX copy of the weights is gone; full weights are on the PC.
+
+**Thinking, no runs: a captcha for experience?** (user's question; four agents). Proof is out of reach for any test of words; evidence about where a report came from isn't. Best runnable design: give a model new senses for which the classic puzzles are true in some cases and false in others. See `experience-captcha.md`.
