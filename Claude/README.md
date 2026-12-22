@@ -22,6 +22,7 @@ This folder holds the reasoning, opinions and conversation-level conclusions tha
 | [things-to-build.md](things-to-build.md) | Builds unlocked by today's results: local self-aware router, self-knowledge benchmark, model "MRI", metacognition adapter, Huginn halting |
 | [wild-consciousness-probes.md](wild-consciousness-probes.md) | Left-field probes of experience: Huginn subjective time, inverted spectrum surgery, a new sense, attentional blink, raised-in-the-dark model |
 | [experience-captcha.md](experience-captcha.md) | Could any mathematical idea be a captcha for experience? Why proof fails, what evidence could look like, and the "true-or-false puzzles" test |
+| [relativity-of-minds.md](relativity-of-minds.md) | Hail mary: a language-free measure of how many points of view a system has, for animals and models, with simulations and what counts against it |
 | [metacognition-adapter-plan.md](metacognition-adapter-plan.md) | **Plan for building the metacognition adapter:** gauge vs native access, stages M0–M4, the "do you feel impaired?" test, privilege in compute |
 | [adapter-prior-art.md](adapter-prior-art.md) | Literature review: what has worked (probe distillation, interventional training) and failed (collapse, shortcuts) |
 | [adapter-mathematics.md](adapter-mathematics.md) | Formal definitions (PAI, access fraction, Faithfulness Index), shortcut-proof objectives, Huginn monitor modes, theories of consciousness |
