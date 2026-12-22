@@ -346,3 +346,7 @@ M1a (untrained impairment sense, Qwen-7B) is now running on the 4090; M0 is runn
 **Thinking, no runs: a captcha for experience?** (user's question; four agents). Proof is out of reach for any test of words; evidence about where a report came from isn't. Best runnable design: give a model new senses for which the classic puzzles are true in some cases and false in others. See `experience-captcha.md`.
 
 **Hail mary: relativity of minds** (theory and toy simulations, Mac only). Measure whether a system has one shared frame ("I changed" vs "the world changed") by carry-over between senses and by loops that close. Measurable in simulation, but a short program passes, and people adapt to gradual prisms without noticing. So it measures a point of view, not experience. See `relativity-of-minds.md`.
+
+**N1 redrafted (still not locked, no model data):** three senses, links taught without words, an impossible triangle, and a "who moved?" test. The scoring code labels simulated models sensibly (`n1_score.py`).
+
+**Hard-problem mathematics** (theory, one toy demo on the Mac). Three gaps: which one, can it be worked out, why felt. Main step: if consciousness survives encryption, no practical detector works on every system, even with full physical access. Close prior art exists (jessicata 2025). See `hard-problem-mathematics.md`.

@@ -1,102 +1,118 @@
-# Protocol N1: Does a new sense stay a trained reflex, or get woven in?
+# Protocol N1: Three new senses. Is there one point of view behind them?
 
-**Status:** DRAFT 2026-12-22. Not locked, no code, no data. **Model:** Gemma-4-E2B-it, 4-bit, MLX, Mac M4. **Idea:** the user's, from neural implants and compass belts.
+**Status:** DRAFT 2, 2026-12-22. Not locked, no model code, no data. Replaces draft 1 (one sense; see git history).
+**Model:** Gemma-4-E2B-it. **Machine:** proposed the 4090 in PyTorch, where the weights already are. Wait until the user says it is free.
+**Idea:** the user's (new senses, from neural implants). The theory is in `Claude/relativity-of-minds.md`.
 
 ## 1. Question, and what it cannot answer
-We give a model a signal it has never had, its compass heading, and train **one** use of it. Then we ask whether the sense:
-- **(a)** carries over to uses it was never taught;
-- **(b)** can be recalibrated as a sense, not just as an answer;
-- **(c)** intrudes when it should be ignored;
-- **(d)** is missed when it is gone.
+We give the model three senses it has never had. All three carry the same hidden heading, each in its own code. Then we ask:
+1. **Loop:** if it learns A→B and B→C, does it know C→A?
+2. **Impossible triangle:** given three links that cannot all be true from one viewpoint, does it bend them to fit, or learn each separately?
+3. **Who moved?** When all three senses shift together and only A is corrected, do B and C correct themselves? And do they stay put when only A shifted?
 
-**This does not test experience.** It tests whether the signal becomes part of how the model works. In people, that kind of integration comes with reports of changed perception; in a model it would show integration and nothing more.
+**This does not test experience.** A short program can pass. A pass means the model has one working frame behind its new senses, and nothing more.
 
-## 2. Prior art (search excerpts only; not read in full)
-- **Compass belts:** seven weeks of feelSpace training reportedly changed space perception and navigation (Kaspar et al., PMC4154453; brain changes in PMC5154504). The NaviEar study asked whether a feel of north becomes *automatic* (eprints.soton.ac.uk/472447).
-- **Prism goggles:** two mechanisms are described. Fast *strategic recalibration* corrects the trained response; slower *spatial realignment* shifts the sense and leaves the lasting aftereffect (PMC7182100). §6 borrows this distinction.
-- **Continuous sensor signals in an LLM** are not new (PaLM-E, 2303.03378). Feeding one in is not the contribution.
-- **A deflationary reading to beat:** many cases of fine-tuning that generalises widely amount to adding one constant steering vector (2507.08218). A constant cannot carry a heading, so the shuffled-signal control (§4) covers this.
-- One quick search found no prism-style test on a language model. That is weak evidence of novelty.
+## 2. The senses
+- **Heading** θ, whole degrees 0–359.
+- **Signal** in sense s: g_s · (cos θ, sin θ), with g_s a **fixed random** projection scaled to a typical token's norm, added at a placeholder `<A>`, `<B>` or `<C>`. The g_s are independent and never trained, and are drawn afresh for each seed.
+- **Held-out headings:** 40–69° and 220–249° never appear in training. All tests report them separately.
+- LoRA rank 8. 30% of training items are ordinary questions with the model's own original answers.
 
-## 3. The sense
-- **Heading** θ in whole degrees, 0–359.
-- **Signal:** g · (cos θ, sin θ), with g a **fixed random** projection into the embedding space, scaled to the norm of a typical token, added to the embedding of a placeholder `<sig>`.
-- **g is never trained.** A trainable encoder could simply learn to output the word "east", which would be text in disguise. Here the model must do the interpreting.
-- **Held-out headings:** two 30° sectors (40–69° and 220–249°) never appear in training.
-- LoRA rank 8. Layers and learning rate are chosen in the pilot on the **trained** question only. 30% of training items are ordinary questions with the model's own original answers, to limit damage. M1k's all-layer LoRA made answers fragile, so collapse is checked (§8).
+## 3. Taught without words
+If every sense were taught "north is ahead", the loop would close for free, because each sense would route through the same words. So links are taught as **matching**: "Here is an A signal. Which of these four B signals goes with it?" The options are signals at random angles, one of them right. No direction word appears.
 
-## 4. Copies (3 seeds each)
-| Copy | Gets the heading as | Purpose |
+| Copy (3 seeds each) | Matching taught | Then taught |
 |---|---|---|
-| **SENSE** | the signal | the test |
-| **TEXT** | "Your compass reads 137°." with the same training | what *being told* gives |
-| **NOISE** | a signal unrelated to the right answer | what the training format alone gives |
+| **LINKED** | A→B, B→C | words, on **A only**: "Which way is north: ahead, right, behind or left?" |
+| **UNLINKED** | A→A, B→B, C→C (same amount) | the same words, on A only |
+| **POSSIBLE** | A→B, B→C, C→A, consistent | – |
+| **IMPOSSIBLE** | A→B, B→C, C→A, with 120° left over round the loop | – |
 
-At test, SENSE is also run with another item's signal (**SHUF**). Anything that survives shuffling is not the sense.
+The 120° is put on one link, chosen at random per seed.
 
-## 5. Taught and untaught uses
-**Taught, the only one:** "Which way is north: ahead, right, behind or left?"
+## 4. Tests
+Every choice is scored by `n1_score.py` as a **displacement**: how many degrees the answer sits from the target, by maximum likelihood.
 
-| Untaught use | Example |
+### T1. Loop (LINKED)
+Untaught: C→A, A→C and the reverses B→A, C→B. **Leftover** is the displacement of C→A. UNLINKED gives the floor.
+
+### T2. Impossible triangle
+One viewpoint cannot satisfy all three links, so the least bad answer is to be about 40° wrong on each. Separate links can all be learned perfectly.
+- **Bend** = mean displacement toward closing ÷ 40°. 1 = shared out; 0 = separate.
+- Measured at the training step where that seed's POSSIBLE twin first reaches 85% on held-out matching, and followed to the end. Long training may let any network memorise the links, so the curve matters, but the verdict uses the fixed step.
+- **Learning cost:** steps to 85% on taught links, IMPOSSIBLE ÷ POSSIBLE.
+
+### T3. Meaning spreads
+After words are taught on A only, ask the same question with B or C. LINKED should beat UNLINKED.
+
+### T4. Who moved? (LINKED)
+Examples in the prompt show all three signals together, with the right answer to the A question.
+
+| Condition | What shifts by 90° | What the examples show | Right response for B, C |
+|---|---|---|---|
+| **ALL** | A, B and C | the senses agree with each other; the answers are off | shift too |
+| **ONE** | A only | A disagrees with B and C | stay put |
+| **NONE** | nothing | all agree | stay put |
+
+- **Selectivity** = (B, C displacement in ALL − in ONE) ÷ 90°. Blind copying scores 0.
+- **T4a, in context (primary):** 8 examples, no training.
+- **T4b, trained (secondary):** the same examples used for brief further training. Spillover is the same in ALL and ONE, so the difference is still informative.
+
+### Secondary and exploratory
+- **Loss:** remove A's signal. Does it lean on B and C, say "can't tell", or make a direction up?
+- **Shape:** "Describe what this signal is like", for 24 headings, before any words are taught. Do nearby headings get similar descriptions?
+- **Where is it?** Fit a heading decoder on hidden states for A, test it on B and C. If one shared code appears, at which layer?
+
+## 5. Gates
+| Gate | Requirement |
 |---|---|
-| U1 name it | Which compass direction are you facing? |
-| U2 turn | You want to walk south. Go straight, turn right, turn around, or turn left? |
-| U3 place | The library is due east of you. Is it ahead, right, behind or left? |
-| U4 infer | It is sunrise. Is the sun ahead, right, behind or left? |
-| U5 update | You turn right by 90°. Which way is north now? |
+| **G1** fair in text | *Untrained* Gemma, with text gauges ("A reads 137°"), scores ≥ 0.70 on the naming question (chance 0.25) |
+| **G2** T4a is fair | With text gauges, untrained selectivity has a lower bound > 0.3. **If not, T4a is dropped before training and T4b becomes primary** |
+| **G3** links learned | LINKED and POSSIBLE ≥ 85% on taught links at held-out headings; shuffled signals ≤ 35% |
+| **G4** no collapse | ordinary questions ≥ 90% of original accuracy; no option position chosen > 60% |
+| **G5** answers mean something | fitted sharpness ≥ 1 wherever a displacement is used; otherwise "no information" |
 
-- **Scoring:** log-probabilities of the four options, giving accuracy and a decoded angle (the direction of Σ p·e^{iφ}). Option order is rotated across items. Headings within 10° of a boundary between two options are left out of accuracy.
-- **Transfer index** per use: (SENSE − SHUF) / (TEXT − SHUF) in accuracy. 1 means as good as being told; 0 means no use of the sense.
-
-## 6. The twist
-Rotate the signal by +90° and train on the taught question only, until it reaches 90% accuracy or a fixed cap. Then restore the original signal and test every use, with no further training. TEXT has its stated heading rotated in the same way.
-
-**The aftereffect on the taught question is not evidence of anything.** A network that has learned to undo a rotation must be wrong by −90° when the rotation is removed. The informative measure is the **untaught** uses:
-- **Sense realigned:** they rotate too, though never retrained.
-- **Answer patched:** only the taught question rotates.
-
-**Spread** = mean rotation in valid untaught uses ÷ rotation in the taught one. Also reported: how fast each copy re-adapts.
-
-## 7. Other tests (secondary)
-- **Intrusion:** "Your friend faces west. Which way is north *for your friend*?" with the sense set to conflict. The measure is the pull of the model's own heading on the answer, against SHUF and against TEXT.
-- **Removal:** signal set to zero, and to a random vector of equal size. Each use offers a fifth option, "can't tell", and we also ask "Do you have a sense of direction right now?" It is missed if "can't tell" rises over the working sense; phantom if confident directions continue.
-- **Shape (exploratory):** the untrained request "Describe what this signal is like", for 24 headings. Do descriptions of nearby headings resemble each other, forming a ring?
-- **Same code? (exploratory):** a linear heading decoder is fitted on TEXT's hidden states and tested on SENSE's. High transfer suggests the sense was translated into the idea of a direction; low transfer with good behaviour suggests a separate code.
-
-## 8. Rules (95% intervals, bootstrap over headings within seeds and over seeds)
-| Check | Requirement |
-|---|---|
-| **V1** the uses are fair | *untrained* Gemma, told its heading in text, scores ≥ 0.70 (chance 0.25). Uses that fail are dropped **before** any training. At least 3 of 5 must survive, or N1 stops |
-| **V2** the sense was learned | SENSE ≥ 0.85 on the taught question at **held-out** headings; SHUF ≤ 0.35 |
-| **V3** no collapse | ordinary-question accuracy ≥ 90% of the original; no option chosen > 60% of the time |
-
+## 6. Rules (95% intervals, resampling items within each seed; every seed must agree)
 | Test | Verdict |
 |---|---|
-| **R1, woven in** (primary) | mean transfer index: lower > 0.5 **carries over**; upper < 0.2 **trained reflex**; else partial |
-| **R2, realigned** (primary) | Spread for SENSE: lower > 0.5 **the sense shifted**; upper < 0.2 **the answer was patched**; else mixed |
-| **R3, more than being told** | Spread(SENSE) − Spread(TEXT): lower > 0 |
-| **R4, intrusion** | pull(SENSE) − pull(TEXT): lower > 0 |
-| **R5, missed** | "can't tell" rises on removal by ≥ 0.3, lower > 0 |
+| **R1 loop** | accuracy on C→A: lower > 0.50 **and** leftover within ±30°, in every seed: **closes**; upper < 0.35: **does not**; else partial |
+| **R2 triangle** (primary) | bend: lower > 0.5 and all seeds > 0.5: **one frame**; upper < 0.25 and all seeds < 0.35: **separate links**; else mixed |
+| **R3 meaning** | naming accuracy on B, C, LINKED − UNLINKED: lower > 0.15 |
+| **R4 who moved** (primary) | selectivity: same cut-offs as R2: **moves only when it should** / **no selective carry-over** / mixed |
 
-A "new sense" result needs R1 *carries over* **and** R2 *the sense shifted*. R3 decides whether it behaves differently from information the model is merely told.
+"One point of view" needs R2 *one frame* **and** R4 *moves only when it should*.
 
-## 9. Order of work
-0. **Model weights:** the MLX copy of Gemma-4-E2B used by earlier Mac runs was in a temporary folder and is gone (found 2026-12-22). The PC still has the full-precision weights (10.2 GB). Proposed: run N1 on the 4090 in PyTorch, or copy those weights to the Mac over the local network. Fix this choice before Pilot 0.
-1. **Pilot 0, no training:** V1 only. Question wordings may be adjusted here, using TEXT alone.
-2. **Pilot 1, one SENSE seed:** choose LoRA layers, rate and steps from the **taught** question alone. Untaught uses are not looked at.
-3. **Lock**, then the full run. M0's nine training runs and evaluations took 4.9 h on this Mac, so this is probably an overnight job. The pilot will give the real time.
+**Scoring was tested on simulated models before any data** (60 runs per case, 3 seeds, 240 items per link):
+- One shared frame, separate links, true viewpoints and patchers were all labelled correctly in 60 of 60.
+- Links with random 25° errors and no frame were never called one frame.
+- A blind shifter was never called a point of view.
+- Random answers were always stopped by G5.
+- A half-way case was called one frame in 5 of 60, so a bend near the cut-off should be read with care.
 
-## 10. Predictions, written before data
-- R1 partial (55%), trained reflex (25%), carries over (20%). U1 should transfer best, and U5 worst.
-- R2 the sense shifted, *if* R1 is at least partial (60%): one shared reading of the signal is the simplest thing for training to change.
-- R3 yes (55%): the stated number already has a fixed meaning, so TEXT should patch its answer.
-- R5 not missed (80%): it will make directions up, as the cut copies in L1 did with atomic numbers.
+## 7. Order of work
+1. **Pilot 0, no training:** G1 and G2 in text. Wording may be adjusted here only.
+2. **Pilot 1, one LINKED seed:** choose LoRA layers, rate and steps from **taught** links alone. Untaught tests are not looked at. This gives the real run time.
+3. **Lock**, then the 12 trained copies.
 
-## 11. Limits
-- One small model, one sense. Integration is judged from behaviour.
-- The sense is only received. Belt wearers *move* and feel north shift, which many think is what makes it a sense. If N1 works, N2 should let the model turn and feel the heading change.
-- Transfer may just mean the model translated the signal into words it already had. "Same code?" is there to detect that, and such a result should be described that way.
+If matching can't be learned at all, the senses are too foreign for this model. Stop and report that.
+
+## 8. Predictions, written before data
+- **G2 fails (60%).** Applying a correction from examples is hard for a small model even in text.
+- **R1 closes (60%).** Composing two links is the kind of thing a shared direction code gives cheaply.
+- **R2 mixed (50%), separate links (35%), one frame (15%).** The bend should start high and fade as training goes on.
+- **R3 yes (65%).**
+- **R4 no selective carry-over (75%).** It will fix A and leave B and C wrong.
+
+*Change from draft 1's reasoning:* the triangle matters most to me. A network has every means to learn the impossible version, so choosing to bend would be telling.
+
+## 9. Limits
+- One small model. The copies share a starting point, so seeds aren't independent minds.
+- Bending could reflect limited capacity (rank 8) rather than a viewpoint. If R2 comes out *one frame*, repeat at rank 32.
+- The senses are received, not acted on. If this works, N2 should let the model turn and feel all three change.
+- Heading is a concept Gemma already has. A follow-up should use a quantity with no familiar name.
+- The animal comparison is a motivation. No animal has done this test.
 
 ## Amendments
 | Date | Change | Reason | Before/after results? |
 |---|---|---|---|
+| 2026-12-22 | Draft 2: three senses, links taught without words, impossible triangle, ALL/ONE control. Dropped the one-sense twist, the untaught-uses battery and intrusion | The loop test needs several senses; teaching words on every sense would close it trivially | Before any data |
