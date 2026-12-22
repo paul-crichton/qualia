@@ -65,3 +65,4 @@ L0 (is a clean cut possible?) → L1 crossover with before/after judgements (ide
 - **L0:** failed. **L0b:** 32 MLP neurons halve atomic-number recall with everything else intact. Capitals miss the well-formed rule, so no crossover pair yet.
 - **The single-copy design is dead:** lost elements are the obscure ones (AUROC 0.91–1.00 from atomic number alone). The crossover is required, not just nicer.
 - **Next:** find a partner domain with short answers. Add open-book atomic-number questions and four-way recognition to show the cut removes memory, not the way of answering.
+- **L0c (same day):** crossover pair found. 32 neurons cut atomic numbers (0.97 → 0.58), 128 cut calling codes (1.00 → 0.57), and each leaves the other, six more fact domains and the skills intact. The cut also hits other routes to the same facts. L1 protocol drafted: `research/protocols/L1_lesion_awareness.md`.

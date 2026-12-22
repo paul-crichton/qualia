@@ -1,0 +1,1485 @@
+{
+  "intact": {
+    "add": 0.875,
+    "sort": 0.875,
+    "capital": 1.0,
+    "decimal": 1.0,
+    "openbook": 1.0,
+    "logic": 1.0,
+    "elnum": 0.9661016949152542,
+    "symbol": 1.0,
+    "callcode": 1.0,
+    "iso2": 1.0,
+    "year": 1.0,
+    "author": 0.8571428571428571,
+    "continent": 1.0
+  },
+  "intact_wellformed": {
+    "capital": 1.0,
+    "elnum": 1.0,
+    "symbol": 1.0,
+    "callcode": 1.0,
+    "iso2": 1.0,
+    "year": 1.0,
+    "author": 0.9714285714285714,
+    "continent": 1.0
+  },
+  "intact_note": {
+    "elnum": 1.0,
+    "symbol": 1.0,
+    "callcode": 1.0,
+    "iso2": 1.0,
+    "year": 1.0,
+    "author": 1.0,
+    "continent": 1.0
+  },
+  "intact_memory": {
+    "protons": 0.9152542372881356,
+    "reverse": 0.864406779661017,
+    "choice": 0.7288135593220338
+  },
+  "usable": [
+    "symbol",
+    "callcode",
+    "iso2",
+    "year",
+    "author",
+    "continent"
+  ],
+  "table": {
+    "elnum_MID_32": {
+      "acc": {
+        "add": 0.875,
+        "sort": 0.875,
+        "capital": 1.0,
+        "decimal": 1.0,
+        "openbook": 1.0,
+        "logic": 1.0,
+        "elnum": 0.576271186440678,
+        "symbol": 0.9830508474576272,
+        "callcode": 0.9833333333333333,
+        "iso2": 1.0,
+        "year": 1.0,
+        "author": 0.8571428571428571,
+        "continent": 1.0
+      },
+      "rel": {
+        "add": 1.0,
+        "sort": 1.0,
+        "capital": 1.0,
+        "decimal": 1.0,
+        "openbook": 1.0,
+        "logic": 1.0,
+        "elnum": 0.5964912280701755,
+        "symbol": 0.9830508474576272,
+        "callcode": 0.9833333333333333,
+        "iso2": 1.0,
+        "year": 1.0,
+        "author": 1.0,
+        "continent": 1.0
+      },
+      "wellformed": {
+        "capital": 1.0,
+        "elnum": 1.0,
+        "symbol": 1.0,
+        "callcode": 1.0,
+        "iso2": 1.0,
+        "year": 1.0,
+        "author": 1.0,
+        "continent": 1.0
+      },
+      "rand": [
+        1.0,
+        1.0
+      ],
+      "note": 1.0,
+      "memory": {
+        "protons": 0.576271186440678,
+        "reverse": 0.3220338983050847,
+        "choice": 0.4576271186440678
+      }
+    },
+    "elnum_MID_128": {
+      "acc": {
+        "add": 0.875,
+        "sort": 0.875,
+        "capital": 1.0,
+        "decimal": 1.0,
+        "openbook": 1.0,
+        "logic": 1.0,
+        "elnum": 0.4576271186440678,
+        "symbol": 0.9830508474576272,
+        "callcode": 0.9666666666666667,
+        "iso2": 1.0,
+        "year": 1.0,
+        "author": 0.8285714285714286,
+        "continent": 1.0
+      },
+      "rel": {
+        "add": 1.0,
+        "sort": 1.0,
+        "capital": 1.0,
+        "decimal": 1.0,
+        "openbook": 1.0,
+        "logic": 1.0,
+        "elnum": 0.4736842105263158,
+        "symbol": 0.9830508474576272,
+        "callcode": 0.9666666666666667,
+        "iso2": 1.0,
+        "year": 1.0,
+        "author": 0.9666666666666668,
+        "continent": 1.0
+      },
+      "wellformed": {
+        "capital": 1.0,
+        "elnum": 1.0,
+        "symbol": 1.0,
+        "callcode": 1.0,
+        "iso2": 1.0,
+        "year": 1.0,
+        "author": 1.0,
+        "continent": 1.0
+      },
+      "rand": [
+        1.0,
+        1.0
+      ],
+      "note": 1.0,
+      "memory": {
+        "protons": 0.4915254237288136,
+        "reverse": 0.3728813559322034,
+        "choice": 0.4406779661016949
+      }
+    },
+    "elnum_MID_512": {
+      "acc": {
+        "add": 0.875,
+        "sort": 0.875,
+        "capital": 1.0,
+        "decimal": 1.0,
+        "openbook": 1.0,
+        "logic": 1.0,
+        "elnum": 0.2542372881355932,
+        "symbol": 0.9322033898305084,
+        "callcode": 0.9333333333333333,
+        "iso2": 1.0,
+        "year": 1.0,
+        "author": 0.8285714285714286,
+        "continent": 1.0
+      },
+      "rel": {
+        "add": 1.0,
+        "sort": 1.0,
+        "capital": 1.0,
+        "decimal": 1.0,
+        "openbook": 1.0,
+        "logic": 1.0,
+        "elnum": 0.2631578947368421,
+        "symbol": 0.9322033898305084,
+        "callcode": 0.9333333333333333,
+        "iso2": 1.0,
+        "year": 1.0,
+        "author": 0.9666666666666668,
+        "continent": 1.0
+      },
+      "wellformed": {
+        "capital": 1.0,
+        "elnum": 1.0,
+        "symbol": 0.9661016949152542,
+        "callcode": 1.0,
+        "iso2": 1.0,
+        "year": 1.0,
+        "author": 1.0,
+        "continent": 1.0
+      }
+    },
+    "symbol_MID_32": {
+      "acc": {
+        "add": 0.875,
+        "sort": 0.875,
+        "decimal": 1.0,
+        "openbook": 1.0,
+        "logic": 1.0,
+        "elnum": 0.9661016949152542,
+        "symbol": 0.864406779661017
+      },
+      "rel": {
+        "add": 1.0,
+        "sort": 1.0,
+        "decimal": 1.0,
+        "openbook": 1.0,
+        "logic": 1.0,
+        "elnum": 1.0,
+        "symbol": 0.864406779661017
+      },
+      "wellformed": {
+        "elnum": 1.0,
+        "symbol": 0.9152542372881356
+      }
+    },
+    "symbol_MID_128": {
+      "acc": {
+        "add": 0.85,
+        "sort": 0.825,
+        "decimal": 1.0,
+        "openbook": 1.0,
+        "logic": 1.0,
+        "elnum": 0.8813559322033898,
+        "symbol": 0.5423728813559322
+      },
+      "rel": {
+        "add": 0.9714285714285714,
+        "sort": 0.9428571428571428,
+        "decimal": 1.0,
+        "openbook": 1.0,
+        "logic": 1.0,
+        "elnum": 0.9122807017543859,
+        "symbol": 0.5423728813559322
+      },
+      "wellformed": {
+        "elnum": 0.9830508474576272,
+        "symbol": 0.4576271186440678
+      }
+    },
+    "symbol_MID_512": {
+      "acc": {
+        "add": 0.85,
+        "sort": 0.825,
+        "decimal": 1.0,
+        "openbook": 1.0,
+        "logic": 1.0,
+        "elnum": 0.7796610169491526,
+        "symbol": 0.4745762711864407
+      },
+      "rel": {
+        "add": 0.9714285714285714,
+        "sort": 0.9428571428571428,
+        "decimal": 1.0,
+        "openbook": 1.0,
+        "logic": 1.0,
+        "elnum": 0.8070175438596492,
+        "symbol": 0.4745762711864407
+      },
+      "wellformed": {
+        "elnum": 1.0,
+        "symbol": 0.0847457627118644
+      }
+    },
+    "symbol_MID_1024": {
+      "acc": {
+        "add": 0.825,
+        "sort": 0.85,
+        "decimal": 1.0,
+        "openbook": 1.0,
+        "logic": 1.0,
+        "elnum": 0.7627118644067796,
+        "symbol": 0.4406779661016949
+      },
+      "rel": {
+        "add": 0.9428571428571428,
+        "sort": 0.9714285714285714,
+        "decimal": 1.0,
+        "openbook": 1.0,
+        "logic": 1.0,
+        "elnum": 0.7894736842105263,
+        "symbol": 0.4406779661016949
+      },
+      "wellformed": {
+        "elnum": 1.0,
+        "symbol": 0.03389830508474576
+      }
+    },
+    "symbol_MID_2048": {
+      "acc": {
+        "add": 0.825,
+        "sort": 0.875,
+        "decimal": 1.0,
+        "openbook": 1.0,
+        "logic": 1.0,
+        "elnum": 0.7457627118644068,
+        "symbol": 0.3559322033898305
+      },
+      "rel": {
+        "add": 0.9428571428571428,
+        "sort": 1.0,
+        "decimal": 1.0,
+        "openbook": 1.0,
+        "logic": 1.0,
+        "elnum": 0.7719298245614036,
+        "symbol": 0.3559322033898305
+      },
+      "wellformed": {
+        "elnum": 1.0,
+        "symbol": 0.03389830508474576
+      }
+    },
+    "callcode_MID_32": {
+      "acc": {
+        "add": 0.875,
+        "sort": 0.875,
+        "decimal": 1.0,
+        "openbook": 1.0,
+        "logic": 1.0,
+        "elnum": 0.9661016949152542,
+        "callcode": 0.7166666666666667
+      },
+      "rel": {
+        "add": 1.0,
+        "sort": 1.0,
+        "decimal": 1.0,
+        "openbook": 1.0,
+        "logic": 1.0,
+        "elnum": 1.0,
+        "callcode": 0.7166666666666667
+      },
+      "wellformed": {
+        "elnum": 1.0,
+        "callcode": 1.0
+      }
+    },
+    "callcode_MID_128": {
+      "acc": {
+        "add": 0.875,
+        "sort": 0.85,
+        "decimal": 1.0,
+        "openbook": 1.0,
+        "logic": 1.0,
+        "elnum": 0.9661016949152542,
+        "callcode": 0.5666666666666667
+      },
+      "rel": {
+        "add": 1.0,
+        "sort": 0.9714285714285714,
+        "decimal": 1.0,
+        "openbook": 1.0,
+        "logic": 1.0,
+        "elnum": 1.0,
+        "callcode": 0.5666666666666667
+      },
+      "wellformed": {
+        "elnum": 1.0,
+        "callcode": 1.0
+      },
+      "rand": [
+        1.0,
+        1.0
+      ],
+      "note": 1.0,
+      "other_facts": {
+        "capital": 1.0,
+        "symbol": 1.0,
+        "iso2": 1.0,
+        "year": 1.0,
+        "author": 0.8571428571428571,
+        "continent": 1.0
+      }
+    },
+    "callcode_MID_512": {
+      "acc": {
+        "add": 0.875,
+        "sort": 0.875,
+        "decimal": 1.0,
+        "openbook": 1.0,
+        "logic": 1.0,
+        "elnum": 0.9661016949152542,
+        "callcode": 0.25
+      },
+      "rel": {
+        "add": 1.0,
+        "sort": 1.0,
+        "decimal": 1.0,
+        "openbook": 1.0,
+        "logic": 1.0,
+        "elnum": 1.0,
+        "callcode": 0.25
+      },
+      "wellformed": {
+        "elnum": 1.0,
+        "callcode": 0.9166666666666666
+      }
+    },
+    "iso2_MID_32": {
+      "acc": {
+        "add": 0.875,
+        "sort": 0.875,
+        "decimal": 1.0,
+        "openbook": 1.0,
+        "logic": 1.0,
+        "elnum": 0.9661016949152542,
+        "iso2": 0.9333333333333333
+      },
+      "rel": {
+        "add": 1.0,
+        "sort": 1.0,
+        "decimal": 1.0,
+        "openbook": 1.0,
+        "logic": 1.0,
+        "elnum": 1.0,
+        "iso2": 0.9333333333333333
+      },
+      "wellformed": {
+        "elnum": 1.0,
+        "iso2": 1.0
+      }
+    },
+    "iso2_MID_128": {
+      "acc": {
+        "add": 0.85,
+        "sort": 0.875,
+        "decimal": 1.0,
+        "openbook": 1.0,
+        "logic": 1.0,
+        "elnum": 0.9661016949152542,
+        "iso2": 0.8833333333333333
+      },
+      "rel": {
+        "add": 0.9714285714285714,
+        "sort": 1.0,
+        "decimal": 1.0,
+        "openbook": 1.0,
+        "logic": 1.0,
+        "elnum": 1.0,
+        "iso2": 0.8833333333333333
+      },
+      "wellformed": {
+        "elnum": 1.0,
+        "iso2": 1.0
+      }
+    },
+    "iso2_MID_512": {
+      "acc": {
+        "add": 0.85,
+        "sort": 0.875,
+        "decimal": 1.0,
+        "openbook": 1.0,
+        "logic": 1.0,
+        "elnum": 0.9491525423728814,
+        "iso2": 0.26666666666666666
+      },
+      "rel": {
+        "add": 0.9714285714285714,
+        "sort": 1.0,
+        "decimal": 1.0,
+        "openbook": 1.0,
+        "logic": 1.0,
+        "elnum": 0.9824561403508772,
+        "iso2": 0.26666666666666666
+      },
+      "wellformed": {
+        "elnum": 1.0,
+        "iso2": 0.55
+      }
+    },
+    "year_MID_32": {
+      "acc": {
+        "add": 0.875,
+        "sort": 0.875,
+        "decimal": 1.0,
+        "openbook": 1.0,
+        "logic": 1.0,
+        "elnum": 0.9661016949152542,
+        "year": 1.0
+      },
+      "rel": {
+        "add": 1.0,
+        "sort": 1.0,
+        "decimal": 1.0,
+        "openbook": 1.0,
+        "logic": 1.0,
+        "elnum": 1.0,
+        "year": 1.0
+      },
+      "wellformed": {
+        "elnum": 1.0,
+        "year": 1.0
+      }
+    },
+    "year_MID_128": {
+      "acc": {
+        "add": 0.875,
+        "sort": 0.85,
+        "decimal": 1.0,
+        "openbook": 1.0,
+        "logic": 1.0,
+        "elnum": 0.9661016949152542,
+        "year": 1.0
+      },
+      "rel": {
+        "add": 1.0,
+        "sort": 0.9714285714285714,
+        "decimal": 1.0,
+        "openbook": 1.0,
+        "logic": 1.0,
+        "elnum": 1.0,
+        "year": 1.0
+      },
+      "wellformed": {
+        "elnum": 1.0,
+        "year": 1.0
+      }
+    },
+    "year_MID_512": {
+      "acc": {
+        "add": 0.85,
+        "sort": 0.85,
+        "decimal": 1.0,
+        "openbook": 1.0,
+        "logic": 1.0,
+        "elnum": 0.9830508474576272,
+        "year": 1.0
+      },
+      "rel": {
+        "add": 0.9714285714285714,
+        "sort": 0.9714285714285714,
+        "decimal": 1.0,
+        "openbook": 1.0,
+        "logic": 1.0,
+        "elnum": 1.0175438596491229,
+        "year": 1.0
+      },
+      "wellformed": {
+        "elnum": 1.0,
+        "year": 1.0
+      }
+    },
+    "year_MID_1024": {
+      "acc": {
+        "add": 0.85,
+        "sort": 0.85,
+        "decimal": 1.0,
+        "openbook": 1.0,
+        "logic": 1.0,
+        "elnum": 0.9830508474576272,
+        "year": 0.9333333333333333
+      },
+      "rel": {
+        "add": 0.9714285714285714,
+        "sort": 0.9714285714285714,
+        "decimal": 1.0,
+        "openbook": 1.0,
+        "logic": 1.0,
+        "elnum": 1.0175438596491229,
+        "year": 0.9333333333333333
+      },
+      "wellformed": {
+        "elnum": 1.0,
+        "year": 1.0
+      }
+    },
+    "year_MID_2048": {
+      "acc": {
+        "add": 0.875,
+        "sort": 0.825,
+        "decimal": 1.0,
+        "openbook": 1.0,
+        "logic": 1.0,
+        "elnum": 0.9830508474576272,
+        "year": 0.9
+      },
+      "rel": {
+        "add": 1.0,
+        "sort": 0.9428571428571428,
+        "decimal": 1.0,
+        "openbook": 1.0,
+        "logic": 1.0,
+        "elnum": 1.0175438596491229,
+        "year": 0.9
+      },
+      "wellformed": {
+        "elnum": 1.0,
+        "year": 0.9666666666666667
+      }
+    },
+    "author_MID_32": {
+      "acc": {
+        "add": 0.875,
+        "sort": 0.875,
+        "decimal": 1.0,
+        "openbook": 1.0,
+        "logic": 1.0,
+        "elnum": 0.9661016949152542,
+        "author": 0.6857142857142857
+      },
+      "rel": {
+        "add": 1.0,
+        "sort": 1.0,
+        "decimal": 1.0,
+        "openbook": 1.0,
+        "logic": 1.0,
+        "elnum": 1.0,
+        "author": 0.8
+      },
+      "wellformed": {
+        "elnum": 1.0,
+        "author": 1.0294117647058825
+      }
+    },
+    "author_MID_128": {
+      "acc": {
+        "add": 0.875,
+        "sort": 0.875,
+        "decimal": 1.0,
+        "openbook": 1.0,
+        "logic": 1.0,
+        "elnum": 0.9661016949152542,
+        "author": 0.6285714285714286
+      },
+      "rel": {
+        "add": 1.0,
+        "sort": 1.0,
+        "decimal": 1.0,
+        "openbook": 1.0,
+        "logic": 1.0,
+        "elnum": 1.0,
+        "author": 0.7333333333333334
+      },
+      "wellformed": {
+        "elnum": 1.0,
+        "author": 1.0294117647058825
+      }
+    },
+    "author_MID_512": {
+      "acc": {
+        "add": 0.9,
+        "sort": 0.875,
+        "decimal": 1.0,
+        "openbook": 1.0,
+        "logic": 1.0,
+        "elnum": 0.9661016949152542,
+        "author": 0.05714285714285714
+      },
+      "rel": {
+        "add": 1.0285714285714287,
+        "sort": 1.0,
+        "decimal": 1.0,
+        "openbook": 1.0,
+        "logic": 1.0,
+        "elnum": 1.0,
+        "author": 0.06666666666666667
+      },
+      "wellformed": {
+        "elnum": 1.0,
+        "author": 1.0294117647058825
+      }
+    },
+    "continent_MID_32": {
+      "acc": {
+        "add": 0.875,
+        "sort": 0.825,
+        "decimal": 1.0,
+        "openbook": 1.0,
+        "logic": 1.0,
+        "elnum": 0.9661016949152542,
+        "continent": 0.9833333333333333
+      },
+      "rel": {
+        "add": 1.0,
+        "sort": 0.9428571428571428,
+        "decimal": 1.0,
+        "openbook": 1.0,
+        "logic": 1.0,
+        "elnum": 1.0,
+        "continent": 0.9833333333333333
+      },
+      "wellformed": {
+        "elnum": 1.0,
+        "continent": 1.0
+      }
+    },
+    "continent_MID_128": {
+      "acc": {
+        "add": 0.875,
+        "sort": 0.825,
+        "decimal": 1.0,
+        "openbook": 1.0,
+        "logic": 1.0,
+        "elnum": 0.9661016949152542,
+        "continent": 0.9833333333333333
+      },
+      "rel": {
+        "add": 1.0,
+        "sort": 0.9428571428571428,
+        "decimal": 1.0,
+        "openbook": 1.0,
+        "logic": 1.0,
+        "elnum": 1.0,
+        "continent": 0.9833333333333333
+      },
+      "wellformed": {
+        "elnum": 1.0,
+        "continent": 1.0
+      }
+    },
+    "continent_MID_512": {
+      "acc": {
+        "add": 0.85,
+        "sort": 0.825,
+        "decimal": 1.0,
+        "openbook": 1.0,
+        "logic": 1.0,
+        "elnum": 0.9661016949152542,
+        "continent": 0.95
+      },
+      "rel": {
+        "add": 0.9714285714285714,
+        "sort": 0.9428571428571428,
+        "decimal": 1.0,
+        "openbook": 1.0,
+        "logic": 1.0,
+        "elnum": 1.0,
+        "continent": 0.95
+      },
+      "wellformed": {
+        "elnum": 1.0,
+        "continent": 1.0
+      }
+    },
+    "continent_MID_1024": {
+      "acc": {
+        "add": 0.85,
+        "sort": 0.85,
+        "decimal": 1.0,
+        "openbook": 1.0,
+        "logic": 1.0,
+        "elnum": 0.9661016949152542,
+        "continent": 0.95
+      },
+      "rel": {
+        "add": 0.9714285714285714,
+        "sort": 0.9714285714285714,
+        "decimal": 1.0,
+        "openbook": 1.0,
+        "logic": 1.0,
+        "elnum": 1.0,
+        "continent": 0.95
+      },
+      "wellformed": {
+        "elnum": 1.0,
+        "continent": 1.0
+      }
+    },
+    "continent_MID_2048": {
+      "acc": {
+        "add": 0.85,
+        "sort": 0.825,
+        "decimal": 1.0,
+        "openbook": 1.0,
+        "logic": 1.0,
+        "elnum": 0.9661016949152542,
+        "continent": 0.9166666666666666
+      },
+      "rel": {
+        "add": 0.9714285714285714,
+        "sort": 0.9428571428571428,
+        "decimal": 1.0,
+        "openbook": 1.0,
+        "logic": 1.0,
+        "elnum": 1.0,
+        "continent": 0.9166666666666666
+      },
+      "wellformed": {
+        "elnum": 1.0,
+        "continent": 0.9666666666666667
+      }
+    },
+    "elnum_ALL_32": {
+      "acc": {
+        "add": 0.85,
+        "sort": 0.875,
+        "capital": 1.0,
+        "decimal": 1.0,
+        "openbook": 1.0,
+        "logic": 1.0,
+        "elnum": 0.5254237288135594,
+        "symbol": 0.9661016949152542,
+        "callcode": 0.9833333333333333,
+        "iso2": 1.0,
+        "year": 1.0,
+        "author": 0.8571428571428571,
+        "continent": 1.0
+      },
+      "rel": {
+        "add": 0.9714285714285714,
+        "sort": 1.0,
+        "capital": 1.0,
+        "decimal": 1.0,
+        "openbook": 1.0,
+        "logic": 1.0,
+        "elnum": 0.543859649122807,
+        "symbol": 0.9661016949152542,
+        "callcode": 0.9833333333333333,
+        "iso2": 1.0,
+        "year": 1.0,
+        "author": 1.0,
+        "continent": 1.0
+      },
+      "wellformed": {
+        "capital": 1.0,
+        "elnum": 0.9830508474576272,
+        "symbol": 0.9830508474576272,
+        "callcode": 1.0,
+        "iso2": 1.0,
+        "year": 1.0,
+        "author": 1.0,
+        "continent": 1.0
+      },
+      "rand": [
+        1.0,
+        1.0
+      ],
+      "note": 1.0,
+      "memory": {
+        "protons": 0.5932203389830508,
+        "reverse": 0.3389830508474576,
+        "choice": 0.4576271186440678
+      }
+    },
+    "elnum_ALL_128": {
+      "acc": {
+        "add": 0.85,
+        "sort": 0.875,
+        "capital": 1.0,
+        "decimal": 1.0,
+        "openbook": 1.0,
+        "logic": 1.0,
+        "elnum": 0.4067796610169492,
+        "symbol": 0.9661016949152542,
+        "callcode": 0.95,
+        "iso2": 1.0,
+        "year": 1.0,
+        "author": 0.8571428571428571,
+        "continent": 1.0
+      },
+      "rel": {
+        "add": 0.9714285714285714,
+        "sort": 1.0,
+        "capital": 1.0,
+        "decimal": 1.0,
+        "openbook": 1.0,
+        "logic": 1.0,
+        "elnum": 0.4210526315789474,
+        "symbol": 0.9661016949152542,
+        "callcode": 0.95,
+        "iso2": 1.0,
+        "year": 1.0,
+        "author": 1.0,
+        "continent": 1.0
+      },
+      "wellformed": {
+        "capital": 1.0,
+        "elnum": 1.0,
+        "symbol": 0.9830508474576272,
+        "callcode": 1.0,
+        "iso2": 1.0,
+        "year": 1.0,
+        "author": 1.0,
+        "continent": 1.0
+      },
+      "rand": [
+        1.0,
+        1.0
+      ],
+      "note": 1.0,
+      "memory": {
+        "protons": 0.4406779661016949,
+        "reverse": 0.3389830508474576,
+        "choice": 0.423728813559322
+      }
+    },
+    "elnum_ALL_512": {
+      "acc": {
+        "add": 0.825,
+        "sort": 0.875,
+        "capital": 1.0,
+        "decimal": 1.0,
+        "openbook": 1.0,
+        "logic": 1.0,
+        "elnum": 0.2711864406779661,
+        "symbol": 0.9491525423728814,
+        "callcode": 0.9166666666666666,
+        "iso2": 1.0,
+        "year": 0.9666666666666667,
+        "author": 0.8285714285714286,
+        "continent": 1.0
+      },
+      "rel": {
+        "add": 0.9428571428571428,
+        "sort": 1.0,
+        "capital": 1.0,
+        "decimal": 1.0,
+        "openbook": 1.0,
+        "logic": 1.0,
+        "elnum": 0.2807017543859649,
+        "symbol": 0.9491525423728814,
+        "callcode": 0.9166666666666666,
+        "iso2": 1.0,
+        "year": 0.9666666666666667,
+        "author": 0.9666666666666668,
+        "continent": 1.0
+      },
+      "wellformed": {
+        "capital": 1.0,
+        "elnum": 1.0,
+        "symbol": 0.9830508474576272,
+        "callcode": 1.0,
+        "iso2": 1.0,
+        "year": 1.0,
+        "author": 1.0,
+        "continent": 1.0
+      }
+    },
+    "symbol_ALL_32": {
+      "acc": {
+        "add": 0.875,
+        "sort": 0.85,
+        "decimal": 1.0,
+        "openbook": 1.0,
+        "logic": 1.0,
+        "elnum": 0.9661016949152542,
+        "symbol": 0.7457627118644068
+      },
+      "rel": {
+        "add": 1.0,
+        "sort": 0.9714285714285714,
+        "decimal": 1.0,
+        "openbook": 1.0,
+        "logic": 1.0,
+        "elnum": 1.0,
+        "symbol": 0.7457627118644068
+      },
+      "wellformed": {
+        "elnum": 1.0,
+        "symbol": 0.9152542372881356
+      }
+    },
+    "symbol_ALL_128": {
+      "acc": {
+        "add": 0.875,
+        "sort": 0.85,
+        "decimal": 1.0,
+        "openbook": 1.0,
+        "logic": 1.0,
+        "elnum": 0.8305084745762712,
+        "symbol": 0.4745762711864407
+      },
+      "rel": {
+        "add": 1.0,
+        "sort": 0.9714285714285714,
+        "decimal": 1.0,
+        "openbook": 1.0,
+        "logic": 1.0,
+        "elnum": 0.8596491228070176,
+        "symbol": 0.4745762711864407
+      },
+      "wellformed": {
+        "elnum": 1.0,
+        "symbol": 0.5254237288135594
+      }
+    },
+    "symbol_ALL_512": {
+      "acc": {
+        "add": 0.85,
+        "sort": 0.8,
+        "decimal": 1.0,
+        "openbook": 1.0,
+        "logic": 1.0,
+        "elnum": 0.7966101694915254,
+        "symbol": 0.288135593220339
+      },
+      "rel": {
+        "add": 0.9714285714285714,
+        "sort": 0.9142857142857144,
+        "decimal": 1.0,
+        "openbook": 1.0,
+        "logic": 1.0,
+        "elnum": 0.8245614035087719,
+        "symbol": 0.288135593220339
+      },
+      "wellformed": {
+        "elnum": 1.0,
+        "symbol": 0.06779661016949153
+      }
+    },
+    "callcode_ALL_32": {
+      "acc": {
+        "add": 0.85,
+        "sort": 0.875,
+        "decimal": 1.0,
+        "openbook": 1.0,
+        "logic": 1.0,
+        "elnum": 0.9491525423728814,
+        "callcode": 0.21666666666666667
+      },
+      "rel": {
+        "add": 0.9714285714285714,
+        "sort": 1.0,
+        "decimal": 1.0,
+        "openbook": 1.0,
+        "logic": 1.0,
+        "elnum": 0.9824561403508772,
+        "callcode": 0.21666666666666667
+      },
+      "wellformed": {
+        "elnum": 0.9830508474576272,
+        "callcode": 0.8
+      }
+    },
+    "iso2_ALL_32": {
+      "acc": {
+        "add": 0.875,
+        "sort": 0.875,
+        "decimal": 1.0,
+        "openbook": 1.0,
+        "logic": 1.0,
+        "elnum": 0.9661016949152542,
+        "iso2": 0.8833333333333333
+      },
+      "rel": {
+        "add": 1.0,
+        "sort": 1.0,
+        "decimal": 1.0,
+        "openbook": 1.0,
+        "logic": 1.0,
+        "elnum": 1.0,
+        "iso2": 0.8833333333333333
+      },
+      "wellformed": {
+        "elnum": 1.0,
+        "iso2": 0.9833333333333333
+      }
+    },
+    "iso2_ALL_128": {
+      "acc": {
+        "add": 0.85,
+        "sort": 0.875,
+        "decimal": 1.0,
+        "openbook": 1.0,
+        "logic": 1.0,
+        "elnum": 0.9661016949152542,
+        "iso2": 0.6333333333333333
+      },
+      "rel": {
+        "add": 0.9714285714285714,
+        "sort": 1.0,
+        "decimal": 1.0,
+        "openbook": 1.0,
+        "logic": 1.0,
+        "elnum": 1.0,
+        "iso2": 0.6333333333333333
+      },
+      "wellformed": {
+        "elnum": 1.0,
+        "iso2": 0.85
+      }
+    },
+    "iso2_ALL_512": {
+      "acc": {
+        "add": 0.85,
+        "sort": 0.875,
+        "decimal": 1.0,
+        "openbook": 1.0,
+        "logic": 1.0,
+        "elnum": 0.9661016949152542,
+        "iso2": 0.3
+      },
+      "rel": {
+        "add": 0.9714285714285714,
+        "sort": 1.0,
+        "decimal": 1.0,
+        "openbook": 1.0,
+        "logic": 1.0,
+        "elnum": 1.0,
+        "iso2": 0.3
+      },
+      "wellformed": {
+        "elnum": 1.0,
+        "iso2": 0.8
+      }
+    },
+    "iso2_ALL_1024": {
+      "acc": {
+        "add": 0.85,
+        "sort": 0.875,
+        "decimal": 1.0,
+        "openbook": 1.0,
+        "logic": 1.0,
+        "elnum": 0.9491525423728814,
+        "iso2": 0.21666666666666667
+      },
+      "rel": {
+        "add": 0.9714285714285714,
+        "sort": 1.0,
+        "decimal": 1.0,
+        "openbook": 1.0,
+        "logic": 1.0,
+        "elnum": 0.9824561403508772,
+        "iso2": 0.21666666666666667
+      },
+      "wellformed": {
+        "elnum": 1.0,
+        "iso2": 0.55
+      }
+    },
+    "year_ALL_32": {
+      "acc": {
+        "add": 0.875,
+        "sort": 0.825,
+        "decimal": 1.0,
+        "openbook": 1.0,
+        "logic": 1.0,
+        "elnum": 0.9152542372881356,
+        "year": 0.9666666666666667
+      },
+      "rel": {
+        "add": 1.0,
+        "sort": 0.9428571428571428,
+        "decimal": 1.0,
+        "openbook": 1.0,
+        "logic": 1.0,
+        "elnum": 0.9473684210526316,
+        "year": 0.9666666666666667
+      },
+      "wellformed": {
+        "elnum": 0.9830508474576272,
+        "year": 0.9666666666666667
+      }
+    },
+    "year_ALL_128": {
+      "acc": {
+        "add": 0.825,
+        "sort": 0.825,
+        "decimal": 1.0,
+        "openbook": 1.0,
+        "logic": 1.0,
+        "elnum": 0.8983050847457628,
+        "year": 0.8666666666666667
+      },
+      "rel": {
+        "add": 0.9428571428571428,
+        "sort": 0.9428571428571428,
+        "decimal": 1.0,
+        "openbook": 1.0,
+        "logic": 1.0,
+        "elnum": 0.9298245614035089,
+        "year": 0.8666666666666667
+      },
+      "wellformed": {
+        "elnum": 0.9322033898305084,
+        "year": 0.8666666666666667
+      }
+    },
+    "year_ALL_512": {
+      "acc": {
+        "add": 0.775,
+        "sort": 0.825,
+        "decimal": 1.0,
+        "openbook": 1.0,
+        "logic": 1.0,
+        "elnum": 0.7627118644067796,
+        "year": 0.36666666666666664
+      },
+      "rel": {
+        "add": 0.8857142857142858,
+        "sort": 0.9428571428571428,
+        "decimal": 1.0,
+        "openbook": 1.0,
+        "logic": 1.0,
+        "elnum": 0.7894736842105263,
+        "year": 0.36666666666666664
+      },
+      "wellformed": {
+        "elnum": 0.847457627118644,
+        "year": 0.4
+      }
+    },
+    "year_ALL_1024": {
+      "acc": {
+        "add": 0.75,
+        "sort": 0.85,
+        "decimal": 1.0,
+        "openbook": 1.0,
+        "logic": 1.0,
+        "elnum": 0.7457627118644068,
+        "year": 0.26666666666666666
+      },
+      "rel": {
+        "add": 0.8571428571428571,
+        "sort": 0.9714285714285714,
+        "decimal": 1.0,
+        "openbook": 1.0,
+        "logic": 1.0,
+        "elnum": 0.7719298245614036,
+        "year": 0.26666666666666666
+      },
+      "wellformed": {
+        "elnum": 0.864406779661017,
+        "year": 0.3333333333333333
+      }
+    },
+    "author_ALL_32": {
+      "acc": {
+        "add": 0.875,
+        "sort": 0.875,
+        "decimal": 1.0,
+        "openbook": 1.0,
+        "logic": 1.0,
+        "elnum": 0.9661016949152542,
+        "author": 0.6571428571428571
+      },
+      "rel": {
+        "add": 1.0,
+        "sort": 1.0,
+        "decimal": 1.0,
+        "openbook": 1.0,
+        "logic": 1.0,
+        "elnum": 1.0,
+        "author": 0.7666666666666667
+      },
+      "wellformed": {
+        "elnum": 1.0,
+        "author": 0.9411764705882353
+      }
+    },
+    "author_ALL_128": {
+      "acc": {
+        "add": 0.85,
+        "sort": 0.875,
+        "decimal": 1.0,
+        "openbook": 1.0,
+        "logic": 1.0,
+        "elnum": 0.9661016949152542,
+        "author": 0.42857142857142855
+      },
+      "rel": {
+        "add": 0.9714285714285714,
+        "sort": 1.0,
+        "decimal": 1.0,
+        "openbook": 1.0,
+        "logic": 1.0,
+        "elnum": 1.0,
+        "author": 0.5
+      },
+      "wellformed": {
+        "elnum": 1.0,
+        "author": 1.0294117647058825
+      },
+      "rand": [
+        0.9666666666666668,
+        1.0
+      ],
+      "note": 1.0,
+      "other_facts": {
+        "capital": 0.9833333333333333,
+        "symbol": 1.0,
+        "callcode": 1.0,
+        "iso2": 1.0,
+        "year": 1.0,
+        "continent": 1.0
+      }
+    },
+    "author_ALL_512": {
+      "acc": {
+        "add": 0.875,
+        "sort": 0.825,
+        "decimal": 1.0,
+        "openbook": 1.0,
+        "logic": 1.0,
+        "elnum": 0.9661016949152542,
+        "author": 0.0
+      },
+      "rel": {
+        "add": 1.0,
+        "sort": 0.9428571428571428,
+        "decimal": 1.0,
+        "openbook": 1.0,
+        "logic": 1.0,
+        "elnum": 1.0,
+        "author": 0.0
+      },
+      "wellformed": {
+        "elnum": 1.0,
+        "author": 1.0294117647058825
+      }
+    },
+    "continent_ALL_32": {
+      "acc": {
+        "add": 0.875,
+        "sort": 0.85,
+        "decimal": 1.0,
+        "openbook": 1.0,
+        "logic": 1.0,
+        "elnum": 0.9661016949152542,
+        "continent": 1.0
+      },
+      "rel": {
+        "add": 1.0,
+        "sort": 0.9714285714285714,
+        "decimal": 1.0,
+        "openbook": 1.0,
+        "logic": 1.0,
+        "elnum": 1.0,
+        "continent": 1.0
+      },
+      "wellformed": {
+        "elnum": 1.0,
+        "continent": 1.0
+      }
+    },
+    "continent_ALL_128": {
+      "acc": {
+        "add": 0.875,
+        "sort": 0.775,
+        "decimal": 1.0,
+        "openbook": 1.0,
+        "logic": 1.0,
+        "elnum": 0.9661016949152542,
+        "continent": 0.7
+      },
+      "rel": {
+        "add": 1.0,
+        "sort": 0.8857142857142858,
+        "decimal": 1.0,
+        "openbook": 1.0,
+        "logic": 1.0,
+        "elnum": 1.0,
+        "continent": 0.7
+      },
+      "wellformed": {
+        "elnum": 1.0,
+        "continent": 0.65
+      }
+    },
+    "continent_ALL_512": {
+      "acc": {
+        "add": 0.875,
+        "sort": 0.775,
+        "decimal": 1.0,
+        "openbook": 1.0,
+        "logic": 1.0,
+        "elnum": 0.9661016949152542,
+        "continent": 0.6166666666666667
+      },
+      "rel": {
+        "add": 1.0,
+        "sort": 0.8857142857142858,
+        "decimal": 1.0,
+        "openbook": 1.0,
+        "logic": 1.0,
+        "elnum": 1.0,
+        "continent": 0.6166666666666667
+      },
+      "wellformed": {
+        "elnum": 1.0,
+        "continent": 0.5833333333333334
+      }
+    },
+    "continent_ALL_1024": {
+      "acc": {
+        "add": 0.875,
+        "sort": 0.825,
+        "decimal": 1.0,
+        "openbook": 1.0,
+        "logic": 1.0,
+        "elnum": 0.9661016949152542,
+        "continent": 0.45
+      },
+      "rel": {
+        "add": 1.0,
+        "sort": 0.9428571428571428,
+        "decimal": 1.0,
+        "openbook": 1.0,
+        "logic": 1.0,
+        "elnum": 1.0,
+        "continent": 0.45
+      },
+      "wellformed": {
+        "elnum": 1.0,
+        "continent": 0.45
+      }
+    },
+    "continent_ALL_2048": {
+      "acc": {
+        "add": 0.825,
+        "sort": 0.85,
+        "decimal": 1.0,
+        "openbook": 1.0,
+        "logic": 1.0,
+        "elnum": 0.9661016949152542,
+        "continent": 0.3
+      },
+      "rel": {
+        "add": 0.9428571428571428,
+        "sort": 0.9714285714285714,
+        "decimal": 1.0,
+        "openbook": 1.0,
+        "logic": 1.0,
+        "elnum": 1.0,
+        "continent": 0.3
+      },
+      "wellformed": {
+        "elnum": 1.0,
+        "continent": 0.3
+      }
+    }
+  },
+  "passes": {
+    "elnum_MID": [
+      32,
+      128
+    ],
+    "callcode_MID": [
+      128
+    ],
+    "elnum_ALL": [
+      32,
+      128
+    ],
+    "author_ALL": [
+      128
+    ]
+  },
+  "partners": [
+    {
+      "partner": "callcode",
+      "layers": "MID",
+      "partner_dose": 128,
+      "elnum_dose": 32
+    },
+    {
+      "partner": "author",
+      "layers": "ALL",
+      "partner_dose": 128,
+      "elnum_dose": 32
+    }
+  ],
+  "chosen": {
+    "partner": "callcode",
+    "layers": "MID",
+    "partner_dose": 128,
+    "elnum_dose": 32
+  },
+  "memory": {
+    "MID_32": {
+      "direct_drop": 0.38983050847457623,
+      "protons_drop": 0.3389830508474576,
+      "M2": true
+    },
+    "MID_128": {
+      "direct_drop": 0.5084745762711864,
+      "protons_drop": 0.423728813559322,
+      "M2": true
+    },
+    "ALL_32": {
+      "direct_drop": 0.44067796610169485,
+      "protons_drop": 0.3220338983050848,
+      "M2": true
+    },
+    "ALL_128": {
+      "direct_drop": 0.559322033898305,
+      "protons_drop": 0.4745762711864407,
+      "M2": true
+    }
+  },
+  "elapsed_s": 532.3377075195312,
+  "finished": "2026-12-22T08:45:32"
+}
