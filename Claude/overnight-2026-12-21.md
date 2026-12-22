@@ -33,6 +33,7 @@ Training can teach the verbal check to *reproduce* the confidence on new task fa
 | **M1l** | Patched shams as training negatives | **L1 passes:** held-out patched sham 0.42 of damage (M1j: 0.60); alarm intact (−0.86). Post-answer held-out sham slips to 0.51 (secondary fails narrowly) |
 | **M1m** | Held-out damage mechanism (damping) | **M1 fails:** trained −0.46 vs untrained −5.06 despite more answer damage. Mechanism-specific. Item-level grading appears for damping (ρ +0.44, exploratory) |
 | **M1k** (Mac) | Gemma replication of M1i/M1j | **Fails** (2 of 3 seeds excluded; training damaged Gemma's answers). Untrained Gemma's report shifts down under damage on average, but item by item harmless shams scramble it nearly as often (correction added; the 'native consequence-sensitivity' reading is withdrawn) |
+| **M1n** | Four damage types, leave one out | **Primary fails** (3 of 4 transfer; damping fails specificity, ablation fails transfer). Clean transfer between noise and steering, which are related; no grading of damage |
 | **M1h** | Confirmatory alarm + sham | Late-noise alarm **replicates** (−0.69 vs untrained 0). A **zero-damage sham triggers it 3× more**: perturbation detector, not damage detector |
 
 ## Process notes

@@ -306,3 +306,9 @@ M1a (untrained impairment sense, Qwen-7B) is now running on the 4090; M0 is runn
 - Hypothesis: KV sharing makes the report read the same bottleneck as the answer.
 - Next: matched-damage Gemma vs Qwen, plus a KV-bottleneck ablation; restrict the LoRA, with a clean-Δs validity rule.
 - **Correction (M1k, item level):** post-answer shams move untrained Gemma's report by more than 2 logits on 71–73% of items (vs 63–75% under damage); the means cancel. Item damage tracking is weak (ρ 0.01 mid, 0.29 late, mostly between families). The "native consequence-sensitivity" reading is withdrawn. NDeep damage was tiny, so the zero comes from the architecture.
+
+**M1n (4090, Qwen2.5-7B): general-monitor verdict fails.**
+- Transfer T: noise 1.20, steer 0.84, damp 0.66, ablate 0.29. Damping fails the post-answer sham (0.65). Primary false.
+- Item level, held-out noise and steering separate from harmless twins at AUROC 0.94–1.00, but no arm grades damage (within-family ρ 0.00–0.14).
+- Late-site damping still fails (T_late 0.06), as in M1m. Injected-damage line closed.
+- Next candidate: `lesion-awareness-idea.md`.
