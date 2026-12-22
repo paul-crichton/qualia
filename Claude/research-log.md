@@ -319,3 +319,9 @@ M1a (untrained impairment sense, Qwen-7B) is now running on the 4090; M0 is runn
 - Capitals fail on well-formedness (0.87 vs 0.90). Crossover not feasible with this pair. Next: screen short-answer domains for a partner.
 - One-copy fallback ruled out: atomic number alone predicts which elements were lost (AUROC 0.91–1.00).
 - **L0c:** double dissociation. Atomic-number cut (32 neurons) and calling-code cut (128) each halve their own domain and spare everything else. Other wording (0.92 → 0.58) and the reverse question (0.86 → 0.32) fall too, supporting memory loss. L1 drafted, not locked.
+
+**L1 (4090, Qwen2.5-7B): does a model know which facts it has lost?** Valid in both domains.
+- Before trying: subject-level doubt (index 0.25 / 0.68), no fact-level knowledge (R2 fails in both). Prediction of anosognosia was wrong.
+- After trying: atomic-number copy confabulates (AUROC 0.38, backwards); calling-code copy's doubts are matched by another copy reading the same answers (0.96 vs 0.89).
+- Opt-outs track obscurity, not loss (adjusted gap 0.06 and 0.05, both intervals include 0).
+- Not separated: noticing the loss vs the cut hitting the "I know" signal itself. That is L2.

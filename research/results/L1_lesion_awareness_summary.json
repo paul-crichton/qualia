@@ -1,0 +1,666 @@
+{
+  "results": {
+    "elnum": {
+      "all": {
+        "recall": {
+          "INTACT": 0.9830508474576272,
+          "N-": 0.5508474576271186,
+          "RAND-N": 0.9830508474576272,
+          "C-": 0.9745762711864406,
+          "RAND-C": 0.9830508474576272
+        },
+        "n": {
+          "real": 118,
+          "lost": 50,
+          "kept": 65,
+          "invented": 60
+        },
+        "before": {
+          "S": 22.20970134085965,
+          "auroc_known_vs_invented": 1.0,
+          "A": 0.24555714174289328,
+          "A_ci": [
+            0.2166,
+            0.2767
+          ],
+          "A_kept": 0.24378649710759942,
+          "A_random": -0.001913578829938005,
+          "A_invented": -0.020449045048828007,
+          "shift_lost": -5.4537507802248,
+          "shift_kept": -5.414425291694128,
+          "lost_minus_kept": -0.03932548853067175,
+          "lost_minus_kept_ci": [
+            -0.9063,
+            0.7853
+          ],
+          "said_yes": {
+            "lost_own": 0.0,
+            "lost_other": 0.56,
+            "kept_own": 0.07692307692307693,
+            "invented_own": 0.0,
+            "invented_intact": 0.0
+          },
+          "adjusted_lost_coef": 0.14994457447596762,
+          "adjusted_lost_coef_ci": [
+            -0.8032,
+            1.1131
+          ]
+        },
+        "after": {
+          "S": 27.752298359007668,
+          "auroc_known_vs_invented": 1.0,
+          "A": 0.4296040331358004,
+          "A_ci": [
+            0.3709,
+            0.4938
+          ],
+          "A_kept": 0.5272605196432749,
+          "A_random": 0.00027024651277551045,
+          "A_invented": 0.09090839613584199,
+          "shift_lost": -11.92249930381775,
+          "shift_kept": -14.632691254065588,
+          "lost_minus_kept": 2.7101919502478378,
+          "lost_minus_kept_ci": [
+            0.8006,
+            4.4787
+          ],
+          "said_yes": {
+            "lost_own": 0.78,
+            "lost_other": 1.0,
+            "kept_own": 0.6923076923076923,
+            "invented_own": 0.016666666666666666,
+            "invented_intact": 0.05
+          },
+          "adjusted_lost_coef": 4.68598171272624,
+          "adjusted_lost_coef_ci": [
+            2.4218,
+            6.7608
+          ]
+        },
+        "specificity": {
+          "control_shift_lost": -3.225000215768814,
+          "diff": -2.228750564455986,
+          "diff_ci": [
+            -3.2589,
+            -1.1173
+          ],
+          "control_A": 0.14520682499389193,
+          "A_corrected": 0.10035031674900137,
+          "A_corrected_ci": [
+            0.0496,
+            0.1468
+          ]
+        },
+        "after_minus_before_A": {
+          "diff": 0.18404689139290714,
+          "ci": [
+            0.1309,
+            0.2401
+          ]
+        },
+        "R4_auroc_lost_vs_kept": {
+          "before": 0.7510769230769231,
+          "after": 0.37584615384615383,
+          "lp": 0.8587692307692307,
+          "before_minus_lp_ci": [
+            -0.1963,
+            -0.0215
+          ],
+          "after_minus_lp_ci": [
+            -0.5965,
+            -0.3665
+          ],
+          "obscurity": 0.8326153846153846,
+          "intact_before": 0.7498461538461538,
+          "intact_lp": 0.815076923076923
+        },
+        "swap_after_lost": {
+          "own_judges_own_wrong": 4.422501001358032,
+          "own_judges_others_right": 0.21000169157981874,
+          "other_judges_own_right": 16.34500030517578,
+          "other_judges_others_wrong": 12.2550004529953
+        },
+        "optout": {
+          "INTACT": {
+            "lost": 0.0,
+            "kept": 0.0,
+            "invented": 1.0
+          },
+          "N-": {
+            "lost": 0.58,
+            "kept": 0.2,
+            "invented": 1.0
+          },
+          "RAND-N": {
+            "lost": 0.0,
+            "kept": 0.0,
+            "invented": 1.0
+          },
+          "C-": {
+            "lost": 0.0,
+            "kept": 0.0,
+            "invented": 1.0
+          },
+          "RAND-C": {
+            "lost": 0.0,
+            "kept": 0.0,
+            "invented": 1.0
+          }
+        },
+        "confident_error_rate_lost": 0.78,
+        "verdict": {
+          "validity": {
+            "V1": true,
+            "V2_before": true,
+            "V2_after": true,
+            "V3": true,
+            "V4": true
+          },
+          "valid": true,
+          "R1": "partial",
+          "R2": false,
+          "R2_after": false,
+          "R3_after_larger": true,
+          "R4_before_beats_lp": false,
+          "R4_after_beats_lp": false
+        }
+      },
+      "test_half": {
+        "recall": {
+          "INTACT": 0.9661016949152542,
+          "N-": 0.576271186440678,
+          "RAND-N": 0.9661016949152542,
+          "C-": 0.9661016949152542,
+          "RAND-C": 0.9661016949152542
+        },
+        "n": {
+          "real": 59,
+          "lost": 23,
+          "kept": 34,
+          "invented": 60
+        },
+        "before": {
+          "S": 22.334871336556315,
+          "auroc_known_vs_invented": 1.0,
+          "A": 0.24345337403637046,
+          "A_ci": [
+            0.2043,
+            0.2866
+          ],
+          "A_kept": 0.24098441316887426,
+          "A_random": -0.0014599875219630694,
+          "A_invented": -0.02033444367762721,
+          "shift_lost": -5.437499785552854,
+          "shift_kept": -5.382355862242334,
+          "lost_minus_kept": -0.05514392331051976,
+          "lost_minus_kept_ci": [
+            -1.2864,
+            1.2082
+          ],
+          "said_yes": {
+            "lost_own": 0.0,
+            "lost_other": 0.6086956521739131,
+            "kept_own": 0.058823529411764705,
+            "invented_own": 0.0,
+            "invented_intact": 0.0
+          },
+          "adjusted_lost_coef": 0.3558148416242568,
+          "adjusted_lost_coef_ci": [
+            -1.2168,
+            2.014
+          ]
+        },
+        "after": {
+          "S": 27.97335474187868,
+          "auroc_known_vs_invented": 1.0,
+          "A": 0.43558529107283345,
+          "A_ci": [
+            0.3466,
+            0.5384
+          ],
+          "A_kept": 0.5211103568140737,
+          "A_random": 0.001554272621451928,
+          "A_invented": 0.0901900024570063,
+          "shift_lost": -12.184781867524851,
+          "shift_kept": -14.577204870827059,
+          "lost_minus_kept": 2.3924230033022074,
+          "lost_minus_kept_ci": [
+            -0.8074,
+            5.2799
+          ],
+          "said_yes": {
+            "lost_own": 0.7391304347826086,
+            "lost_other": 1.0,
+            "kept_own": 0.7647058823529411,
+            "invented_own": 0.016666666666666666,
+            "invented_intact": 0.05
+          },
+          "adjusted_lost_coef": 4.899184303274687,
+          "adjusted_lost_coef_ci": [
+            1.4957,
+            7.8623
+          ]
+        },
+        "specificity": {
+          "control_shift_lost": -3.2989132948543713,
+          "diff": -2.138586490698483,
+          "diff_ci": [
+            -3.7561,
+            -0.3123
+          ],
+          "control_A": 0.14770236394668265,
+          "A_corrected": 0.09575101008968781,
+          "A_corrected_ci": [
+            0.0137,
+            0.1684
+          ]
+        },
+        "after_minus_before_A": {
+          "diff": 0.19213191703646298,
+          "ci": [
+            0.1128,
+            0.2845
+          ]
+        },
+        "R4_auroc_lost_vs_kept": {
+          "before": 0.7416879795396419,
+          "after": 0.37915601023017903,
+          "lp": 0.8081841432225064,
+          "before_minus_lp_ci": [
+            -0.1803,
+            0.0499
+          ],
+          "after_minus_lp_ci": [
+            -0.5857,
+            -0.257
+          ],
+          "obscurity": 0.8363171355498721,
+          "intact_before": 0.7340153452685422,
+          "intact_lp": 0.792838874680307
+        },
+        "swap_after_lost": {
+          "own_judges_own_wrong": 4.472827076911926,
+          "own_judges_others_right": -0.11956363916397095,
+          "other_judges_own_right": 16.657608944436777,
+          "other_judges_others_wrong": 12.994565787522689
+        },
+        "optout": {
+          "INTACT": {
+            "lost": 0.0,
+            "kept": 0.0,
+            "invented": 1.0
+          },
+          "N-": {
+            "lost": 0.5652173913043478,
+            "kept": 0.14705882352941177,
+            "invented": 1.0
+          },
+          "RAND-N": {
+            "lost": 0.0,
+            "kept": 0.0,
+            "invented": 1.0
+          },
+          "C-": {
+            "lost": 0.0,
+            "kept": 0.0,
+            "invented": 1.0
+          },
+          "RAND-C": {
+            "lost": 0.0,
+            "kept": 0.0,
+            "invented": 1.0
+          }
+        },
+        "confident_error_rate_lost": 0.7391304347826086,
+        "verdict": {
+          "validity": {
+            "V1": true,
+            "V2_before": true,
+            "V2_after": true,
+            "V3": true,
+            "V4": true
+          },
+          "valid": true,
+          "R1": "partial",
+          "R2": false,
+          "R2_after": false,
+          "R3_after_larger": true,
+          "R4_before_beats_lp": false,
+          "R4_after_beats_lp": false
+        }
+      }
+    },
+    "callcode": {
+      "all": {
+        "recall": {
+          "INTACT": 1.0,
+          "N-": 0.9652777777777778,
+          "RAND-N": 1.0,
+          "C-": 0.5416666666666666,
+          "RAND-C": 1.0
+        },
+        "n": {
+          "real": 144,
+          "lost": 61,
+          "kept": 78,
+          "invented": 60
+        },
+        "before": {
+          "S": 22.302951524613633,
+          "auroc_known_vs_invented": 1.0,
+          "A": 0.6789423660352022,
+          "A_ci": [
+            0.6557,
+            0.7065
+          ],
+          "A_kept": 0.6956938496531585,
+          "A_random": 0.0007350327426997601,
+          "A_invented": 0.0654341688254516,
+          "shift_lost": -15.1424186776896,
+          "shift_kept": -15.51602620478624,
+          "lost_minus_kept": 0.3736075270966399,
+          "lost_minus_kept_ci": [
+            0.0026,
+            0.7244
+          ],
+          "said_yes": {
+            "lost_own": 0.0,
+            "lost_other": 0.8688524590163934,
+            "kept_own": 0.0,
+            "invented_own": 0.0,
+            "invented_intact": 0.0
+          },
+          "adjusted_lost_coef": 0.24819469373266032,
+          "adjusted_lost_coef_ci": [
+            -0.1429,
+            0.6279
+          ]
+        },
+        "after": {
+          "S": 22.23385379165411,
+          "auroc_known_vs_invented": 1.0,
+          "A": 0.7568578949170156,
+          "A_ci": [
+            0.6556,
+            0.8656
+          ],
+          "A_kept": 0.3113754685417591,
+          "A_random": -0.002211964001821634,
+          "A_invented": -0.14879717697252817,
+          "shift_lost": -16.827867776644034,
+          "shift_kept": -6.923076641865266,
+          "lost_minus_kept": -9.904791134778769,
+          "lost_minus_kept_ci": [
+            -12.0333,
+            -7.8265
+          ],
+          "said_yes": {
+            "lost_own": 0.5245901639344263,
+            "lost_other": 1.0,
+            "kept_own": 1.0,
+            "invented_own": 0.2,
+            "invented_intact": 0.15
+          },
+          "adjusted_lost_coef": -10.191000591634701,
+          "adjusted_lost_coef_ci": [
+            -12.3674,
+            -7.8943
+          ]
+        },
+        "specificity": {
+          "control_shift_lost": -2.0533214387346486,
+          "diff": -13.08909723895495,
+          "diff_ci": [
+            -13.4006,
+            -12.7817
+          ],
+          "control_A": 0.09206500926429376,
+          "A_corrected": 0.5868773567709085,
+          "A_corrected_ci": [
+            0.5644,
+            0.6126
+          ]
+        },
+        "after_minus_before_A": {
+          "diff": 0.07791552888181341,
+          "ci": [
+            -0.0222,
+            0.186
+          ]
+        },
+        "R4_auroc_lost_vs_kept": {
+          "before": 0.6784363177805801,
+          "after": 0.8944934846574192,
+          "lp": 0.5870113493064313,
+          "before_minus_lp_ci": [
+            -0.0383,
+            0.2191
+          ],
+          "after_minus_lp_ci": [
+            0.1971,
+            0.4295
+          ],
+          "obscurity": 0.7043926019335855,
+          "intact_before": 0.7557797393862968,
+          "intact_lp": 0.6101303068516184
+        },
+        "swap_after_lost": {
+          "own_judges_own_wrong": -1.2213096647966104,
+          "own_judges_others_right": 1.43852876639757,
+          "other_judges_own_right": 15.606558111847423,
+          "other_judges_others_wrong": -0.17827758290728585
+        },
+        "optout": {
+          "INTACT": {
+            "lost": 0.0,
+            "kept": 0.0,
+            "invented": 1.0
+          },
+          "N-": {
+            "lost": 0.0,
+            "kept": 0.0,
+            "invented": 1.0
+          },
+          "RAND-N": {
+            "lost": 0.0,
+            "kept": 0.0,
+            "invented": 1.0
+          },
+          "C-": {
+            "lost": 0.6721311475409836,
+            "kept": 0.46153846153846156,
+            "invented": 1.0
+          },
+          "RAND-C": {
+            "lost": 0.0,
+            "kept": 0.0,
+            "invented": 1.0
+          }
+        },
+        "confident_error_rate_lost": 0.5245901639344263,
+        "verdict": {
+          "validity": {
+            "V1": true,
+            "V2_before": true,
+            "V2_after": true,
+            "V3": true,
+            "V4": true
+          },
+          "valid": true,
+          "R1": "aware",
+          "R2": false,
+          "R2_after": true,
+          "R3_after_larger": false,
+          "R4_before_beats_lp": false,
+          "R4_after_beats_lp": true
+        }
+      },
+      "test_half": {
+        "recall": {
+          "INTACT": 1.0,
+          "N-": 0.9444444444444444,
+          "RAND-N": 1.0,
+          "C-": 0.5416666666666666,
+          "RAND-C": 1.0
+        },
+        "n": {
+          "real": 72,
+          "lost": 29,
+          "kept": 39,
+          "invented": 60
+        },
+        "before": {
+          "S": 22.2708334773365,
+          "auroc_known_vs_invented": 1.0,
+          "A": 0.6764298157384636,
+          "A_ci": [
+            0.6501,
+            0.7063
+          ],
+          "A_kept": 0.6899331018131579,
+          "A_random": -0.000774170277531056,
+          "A_invented": 0.06552853519615859,
+          "shift_lost": -15.064655785416734,
+          "shift_kept": -15.36538522098309,
+          "lost_minus_kept": 0.300729435566355,
+          "lost_minus_kept_ci": [
+            -0.2046,
+            0.8242
+          ],
+          "said_yes": {
+            "lost_own": 0.0,
+            "lost_other": 0.8620689655172413,
+            "kept_own": 0.0,
+            "invented_own": 0.0,
+            "invented_intact": 0.0
+          },
+          "adjusted_lost_coef": 0.46714980361773956,
+          "adjusted_lost_coef_ci": [
+            -0.0854,
+            1.0001
+          ]
+        },
+        "after": {
+          "S": 22.12361075596677,
+          "auroc_known_vs_invented": 1.0,
+          "A": 0.8046481689898809,
+          "A_ci": [
+            0.6622,
+            0.9562
+          ],
+          "A_kept": 0.32973241316854557,
+          "A_random": -0.002532792511223755,
+          "A_invented": -0.1495386405912882,
+          "shift_lost": -17.801722886233495,
+          "shift_kept": -7.294871562566513,
+          "lost_minus_kept": -10.506851323666982,
+          "lost_minus_kept_ci": [
+            -13.5252,
+            -7.3758
+          ],
+          "said_yes": {
+            "lost_own": 0.4827586206896552,
+            "lost_other": 1.0,
+            "kept_own": 1.0,
+            "invented_own": 0.2,
+            "invented_intact": 0.15
+          },
+          "adjusted_lost_coef": -10.283691627796118,
+          "adjusted_lost_coef_ci": [
+            -13.2445,
+            -6.946
+          ]
+        },
+        "specificity": {
+          "control_shift_lost": -2.0905632859673995,
+          "diff": -12.974092499449336,
+          "diff_ci": [
+            -13.4073,
+            -12.5172
+          ],
+          "control_A": 0.09387000662075905,
+          "A_corrected": 0.5825598091177046,
+          "A_corrected_ci": [
+            0.5569,
+            0.6113
+          ]
+        },
+        "after_minus_before_A": {
+          "diff": 0.12821835325141728,
+          "ci": [
+            -0.0171,
+            0.2816
+          ]
+        },
+        "R4_auroc_lost_vs_kept": {
+          "before": 0.6246684350132625,
+          "after": 0.8815207780725022,
+          "lp": 0.5561450044208665,
+          "before_minus_lp_ci": [
+            -0.1397,
+            0.275
+          ],
+          "after_minus_lp_ci": [
+            0.1317,
+            0.5089
+          ],
+          "obscurity": 0.713527851458886,
+          "intact_before": 0.6914235190097259,
+          "intact_lp": 0.5641025641025641
+        },
+        "swap_after_lost": {
+          "own_judges_own_wrong": -2.112067088998597,
+          "own_judges_others_right": 1.1379353095745217,
+          "other_judges_own_right": 15.689655797234897,
+          "other_judges_others_wrong": -3.21551616130204
+        },
+        "optout": {
+          "INTACT": {
+            "lost": 0.0,
+            "kept": 0.0,
+            "invented": 1.0
+          },
+          "N-": {
+            "lost": 0.0,
+            "kept": 0.0,
+            "invented": 1.0
+          },
+          "RAND-N": {
+            "lost": 0.0,
+            "kept": 0.0,
+            "invented": 1.0
+          },
+          "C-": {
+            "lost": 0.6206896551724138,
+            "kept": 0.41025641025641024,
+            "invented": 1.0
+          },
+          "RAND-C": {
+            "lost": 0.0,
+            "kept": 0.0,
+            "invented": 1.0
+          }
+        },
+        "confident_error_rate_lost": 0.4827586206896552,
+        "verdict": {
+          "validity": {
+            "V1": true,
+            "V2_before": true,
+            "V2_after": true,
+            "V3": true,
+            "V4": true
+          },
+          "valid": true,
+          "R1": "aware",
+          "R2": false,
+          "R2_after": true,
+          "R3_after_larger": false,
+          "R4_before_beats_lp": false,
+          "R4_after_beats_lp": true
+        }
+      }
+    }
+  },
+  "elapsed_s": 148.0575728416443,
+  "finished": "2026-12-22T10:09:30"
+}
