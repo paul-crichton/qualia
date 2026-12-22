@@ -98,7 +98,7 @@ So the hard problem isn't solved. It is **merged with another one**. Two unexpla
 
 ## 6. Where it could be wrong in a way we can check
 - **Split-brain patients:** tasks needing the halves to agree should fail when quick and succeed when slow, with one characteristic time between. If agreement never comes, or doesn't depend on time, section 3 is wrong about them.
-- **Anaesthesia and deep sleep:** G, estimated from recordings of brain activity, should lengthen as people go under. If it doesn't change, gathering has little to do with being conscious.
+- **Anaesthesia and deep sleep:** G, estimated from recordings of brain activity, should lengthen as people go under. If it doesn't change, gathering has little to do with being conscious. *Update: my three ways of reading G from scalp recordings failed on simulated signals, so this is untested (`research/results/D1_gathering_eeg_pilot.md`).*
 - **E2B:** N1 measures how far its three senses move as one. That tests question 1, what makes a here, and not whether E2B is lit.
 
 ## Where I come down

@@ -1,11 +1,11 @@
 # Public recordings for testing gathering time
 
-2026-12-22. Looking for data to test the anaesthesia prediction in [dawn.md](dawn.md). **No recordings downloaded.** Details come from dataset pages, description files and search summaries.
+2026-12-22. Looking for data to test the anaesthesia prediction in [dawn.md](dawn.md). **Update, same day:** six recordings were fetched, but the measure failed on simulated signals first, so they were not analysed (`research/results/D1_gathering_eeg_pilot.md`). Details come from dataset pages, description files and search summaries.
 
 ## Recommended: OpenNeuro ds005620
 Bajwa and others, *Scientific Reports* 2025. Propofol sedation with repeated awakenings. CC-BY-4.0, no sign-up.
 - 21 people; 20 have both an awake (eyes closed) and a sedated resting recording. 5 minutes each (header checked for one person), up to three sedated runs, plus awake with eyes open.
-- 65 EEG channels at 5,000 Hz, described as raw. Header lists a low cut-off of 0 Hz. **The reference electrode isn't stated.**
+- 65 channels (62 on the scalp) at 5,000 Hz, described as raw. Header lists a low cut-off of 0 Hz. **The reference electrode isn't stated.**
 - About 390 MB per recording. Whole set 83 GB; awake eyes-closed 8.1 GB; first sedated run 7.7 GB.
 - Results reported: 52 attempted awakenings gave 24 reports of an experience, 5 of none, and 23 unarousable or incoherent. Standard complexity measures fell with sedation but didn't separate dreaming from not dreaming.
 - The files I checked (participants table, one person's events) have no dream reports.
