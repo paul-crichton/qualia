@@ -336,3 +336,9 @@ M1a (untrained impairment sense, Qwen-7B) is now running on the 4090; M0 is runn
 - Within-entity link to being right: 0.08 [0.02, 0.13]; answer confidence 0.31. AUROC 0.57 vs 0.78. No useful effect on opt-outs.
 - The normal model claims to know 80% of real facts it gets wrong (83% of those it gets right), 1% of invented.
 - Lesson: generation at batch 192 fills 24 GB; use 64. Budget about 6 min per 2,000 items × (2 generations + 1 yes/no).
+
+**G0 (4090, Gemma-3-27B): are the clean cuts possible in a second model?** Yes: feasible.
+- Atomic numbers (512 neurons) → 0.64 of intact; calling codes (32) → 0.52; everything else ≥ 0.95. Lost elements aren't the heavy ones (AUROC 0.46), unlike Qwen.
+- Next: replicate L1–L3 on Gemma with these cuts.
+
+**N1 drafted (not locked):** a compass-heading sense for Gemma-4-E2B, idea from the user. The Mac's MLX copy of the weights is gone; full weights are on the PC.

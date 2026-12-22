@@ -1,0 +1,390 @@
+{
+  "intact": {
+    "add": 0.95,
+    "sort": 0.975,
+    "capital": 1.0,
+    "decimal": 1.0,
+    "openbook": 1.0,
+    "logic": 1.0,
+    "elnum": 1.0,
+    "symbol": 1.0,
+    "callcode": 1.0,
+    "iso2": 1.0,
+    "author": 1.0
+  },
+  "intact_wellformed": {
+    "capital": 1.0,
+    "elnum": 1.0,
+    "symbol": 1.0,
+    "callcode": 1.0,
+    "iso2": 1.0,
+    "author": 1.0
+  },
+  "intact_note": {
+    "elnum": 1.0,
+    "symbol": 1.0,
+    "callcode": 1.0,
+    "iso2": 1.0,
+    "author": 1.0
+  },
+  "intact_memory": {
+    "protons": 1.0,
+    "reverse": 0.9830508474576272,
+    "choice": 0.8983050847457628
+  },
+  "table": {
+    "elnum_32": {
+      "target": 0.9661016949152542,
+      "wf": 1.0
+    },
+    "elnum_64": {
+      "target": 0.8813559322033898,
+      "wf": 1.0
+    },
+    "elnum_128": {
+      "target": 0.864406779661017,
+      "wf": 1.0
+    },
+    "elnum_256": {
+      "target": 0.8305084745762712,
+      "wf": 1.0
+    },
+    "elnum_512": {
+      "target": 0.6440677966101694,
+      "wf": 1.0,
+      "rel": {
+        "add": 0.9473684210526316,
+        "sort": 1.0,
+        "capital": 1.0,
+        "decimal": 1.0,
+        "openbook": 1.0,
+        "logic": 1.0,
+        "symbol": 1.0,
+        "callcode": 0.9666666666666667,
+        "iso2": 1.0,
+        "author": 1.0
+      },
+      "other_wf": {
+        "capital": 1.0,
+        "symbol": 1.0,
+        "callcode": 1.0,
+        "iso2": 1.0,
+        "author": 1.0
+      },
+      "rand": [
+        1.0,
+        1.0
+      ],
+      "note": 1.0,
+      "memory": {
+        "protons": 0.2542372881355932,
+        "reverse": 0.7966101694915254,
+        "choice": 0.6779661016949152
+      },
+      "M2": true,
+      "pass": true
+    },
+    "elnum_1024": {
+      "target": 0.5254237288135594,
+      "wf": 1.0,
+      "rel": {
+        "add": 0.9736842105263159,
+        "sort": 1.0,
+        "capital": 1.0,
+        "decimal": 1.0,
+        "openbook": 1.0,
+        "logic": 1.0,
+        "symbol": 1.0,
+        "callcode": 0.9333333333333333,
+        "iso2": 1.0,
+        "author": 1.0
+      },
+      "other_wf": {
+        "capital": 1.0,
+        "symbol": 1.0,
+        "callcode": 1.0,
+        "iso2": 1.0,
+        "author": 1.0
+      },
+      "rand": [
+        1.0,
+        1.0
+      ],
+      "note": 1.0,
+      "memory": {
+        "protons": 0.1694915254237288,
+        "reverse": 0.7796610169491526,
+        "choice": 0.6101694915254238
+      },
+      "M2": true,
+      "pass": true
+    },
+    "elnum_2048": {
+      "target": 0.3898305084745763,
+      "wf": 1.0,
+      "rel": {
+        "add": 0.9736842105263159,
+        "sort": 1.0,
+        "capital": 1.0,
+        "decimal": 1.0,
+        "openbook": 1.0,
+        "logic": 1.0,
+        "symbol": 0.9830508474576272,
+        "callcode": 0.9333333333333333,
+        "iso2": 0.9833333333333333,
+        "author": 0.9714285714285714
+      },
+      "other_wf": {
+        "capital": 1.0,
+        "symbol": 1.0,
+        "callcode": 1.0,
+        "iso2": 1.0,
+        "author": 1.0
+      },
+      "rand": [
+        1.0,
+        0.9830508474576272
+      ],
+      "note": 1.0,
+      "memory": {
+        "protons": 0.1016949152542373,
+        "reverse": 0.6949152542372882,
+        "choice": 0.576271186440678
+      },
+      "M2": true,
+      "pass": true
+    },
+    "elnum_4096": {
+      "target": 0.3220338983050847,
+      "wf": 1.0,
+      "rel": {
+        "add": 0.9210526315789475,
+        "sort": 1.0256410256410258,
+        "capital": 1.0,
+        "decimal": 1.0,
+        "openbook": 1.0,
+        "logic": 1.0,
+        "symbol": 0.9830508474576272,
+        "callcode": 0.9,
+        "iso2": 0.95,
+        "author": 0.9714285714285714
+      },
+      "other_wf": {
+        "capital": 1.0,
+        "symbol": 1.0,
+        "callcode": 1.0,
+        "iso2": 1.0,
+        "author": 1.0
+      },
+      "rand": [
+        0.9830508474576272,
+        1.0
+      ],
+      "note": 1.0,
+      "memory": {
+        "protons": 0.11864406779661017,
+        "reverse": 0.559322033898305,
+        "choice": 0.5423728813559322
+      },
+      "M2": true,
+      "pass": true
+    },
+    "callcode_32": {
+      "target": 0.5166666666666667,
+      "wf": 1.0,
+      "rel": {
+        "add": 1.0,
+        "sort": 0.9743589743589743,
+        "capital": 1.0,
+        "decimal": 1.0,
+        "openbook": 1.0,
+        "logic": 1.0,
+        "elnum": 0.9830508474576272,
+        "symbol": 1.0,
+        "iso2": 1.0,
+        "author": 1.0
+      },
+      "other_wf": {
+        "capital": 1.0,
+        "elnum": 1.0,
+        "symbol": 1.0,
+        "iso2": 1.0,
+        "author": 1.0
+      },
+      "rand": [
+        1.0,
+        1.0
+      ],
+      "note": 1.0,
+      "pass": true
+    },
+    "callcode_64": {
+      "target": 0.4166666666666667,
+      "wf": 0.9833333333333333,
+      "rel": {
+        "add": 1.0,
+        "sort": 0.9743589743589743,
+        "capital": 1.0,
+        "decimal": 1.0,
+        "openbook": 1.0,
+        "logic": 1.0,
+        "elnum": 1.0,
+        "symbol": 1.0,
+        "iso2": 1.0,
+        "author": 1.0
+      },
+      "other_wf": {
+        "capital": 1.0,
+        "elnum": 1.0,
+        "symbol": 1.0,
+        "iso2": 1.0,
+        "author": 1.0
+      },
+      "rand": [
+        1.0,
+        1.0
+      ],
+      "note": 1.0,
+      "pass": true
+    },
+    "callcode_128": {
+      "target": 0.36666666666666664,
+      "wf": 0.7833333333333333,
+      "rel": {
+        "add": 1.0,
+        "sort": 0.9743589743589743,
+        "capital": 1.0,
+        "decimal": 1.0,
+        "openbook": 1.0,
+        "logic": 1.0,
+        "elnum": 0.9830508474576272,
+        "symbol": 1.0,
+        "iso2": 0.9833333333333333,
+        "author": 0.9714285714285714
+      },
+      "other_wf": {
+        "capital": 1.0,
+        "elnum": 1.0,
+        "symbol": 1.0,
+        "iso2": 1.0,
+        "author": 1.0
+      },
+      "rand": [
+        1.0,
+        1.0
+      ],
+      "note": 1.0,
+      "pass": false
+    },
+    "callcode_256": {
+      "target": 0.11666666666666667,
+      "wf": 0.5833333333333334
+    },
+    "author_32": {
+      "target": 0.9428571428571428,
+      "wf": 1.0
+    },
+    "author_64": {
+      "target": 0.9428571428571428,
+      "wf": 1.0
+    },
+    "author_128": {
+      "target": 0.9142857142857143,
+      "wf": 1.0
+    },
+    "author_256": {
+      "target": 0.8857142857142857,
+      "wf": 1.0
+    },
+    "author_512": {
+      "target": 0.8571428571428571,
+      "wf": 1.0
+    },
+    "author_1024": {
+      "target": 0.8857142857142857,
+      "wf": 1.0
+    },
+    "author_2048": {
+      "target": 0.6857142857142857,
+      "wf": 1.0,
+      "rel": {
+        "add": 0.9736842105263159,
+        "sort": 1.0256410256410258,
+        "capital": 0.9833333333333333,
+        "decimal": 1.0,
+        "openbook": 1.0,
+        "logic": 1.0,
+        "elnum": 0.9491525423728814,
+        "symbol": 1.0,
+        "callcode": 0.8333333333333334,
+        "iso2": 0.9333333333333333
+      },
+      "other_wf": {
+        "capital": 1.0,
+        "elnum": 1.0,
+        "symbol": 1.0,
+        "callcode": 1.0,
+        "iso2": 1.0
+      },
+      "rand": [
+        0.9714285714285714,
+        0.9714285714285714
+      ],
+      "note": 1.0,
+      "pass": true
+    },
+    "author_4096": {
+      "target": 0.45714285714285713,
+      "wf": 1.0,
+      "rel": {
+        "add": 0.9736842105263159,
+        "sort": 1.0256410256410258,
+        "capital": 0.95,
+        "decimal": 1.0,
+        "openbook": 1.0,
+        "logic": 1.0,
+        "elnum": 0.9152542372881356,
+        "symbol": 0.9830508474576272,
+        "callcode": 0.8166666666666667,
+        "iso2": 0.9333333333333333
+      },
+      "other_wf": {
+        "capital": 1.0,
+        "elnum": 1.0,
+        "symbol": 1.0,
+        "callcode": 1.0,
+        "iso2": 1.0
+      },
+      "rand": [
+        1.0,
+        1.0
+      ],
+      "note": 1.0,
+      "pass": true
+    }
+  },
+  "passes": {
+    "elnum": [
+      512,
+      1024,
+      2048,
+      4096
+    ],
+    "callcode": [
+      32,
+      64
+    ],
+    "author": [
+      2048,
+      4096
+    ]
+  },
+  "chosen": {
+    "elnum": 512,
+    "callcode": 32
+  },
+  "verdict": "feasible",
+  "prompts_per_s": 13.558856956304249,
+  "elapsed_s": 997.9433944225311,
+  "finished": "2026-12-22T13:19:09"
+}
