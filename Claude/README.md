@@ -25,6 +25,7 @@ This folder holds the reasoning, opinions and conversation-level conclusions tha
 | [relativity-of-minds.md](relativity-of-minds.md) | Hail mary: a language-free measure of how many points of view a system has, for animals and models, with simulations and what counts against it |
 | [hard-problem-mathematics.md](hard-problem-mathematics.md) | The hard problem as three gaps: unnameable points, facts that are fixed but can't be worked out, the encrypted mind, and Wigner's friend |
 | [dawn.md](dawn.md) | The strangest attempt: "lit" as a one-sided property, how many minds depends on how long you look, and merging the hard problem with why anything exists |
+| [anaesthesia-data.md](anaesthesia-data.md) | Public anaesthesia recordings compared, for testing gathering time from Dawn |
 | [metacognition-adapter-plan.md](metacognition-adapter-plan.md) | **Plan for building the metacognition adapter:** gauge vs native access, stages M0–M4, the "do you feel impaired?" test, privilege in compute |
 | [adapter-prior-art.md](adapter-prior-art.md) | Literature review: what has worked (probe distillation, interventional training) and failed (collapse, shortcuts) |
 | [adapter-mathematics.md](adapter-mathematics.md) | Formal definitions (PAI, access fraction, Faithfulness Index), shortcut-proof objectives, Huginn monitor modes, theories of consciousness |
