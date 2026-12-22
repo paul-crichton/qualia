@@ -60,7 +60,7 @@ def main():
         for x, v in zip(xs, k):
             x["c"][name] = {"K": v}
         if full:
-            g, h = (lm.generate([x[q] for x in xs], bs=192) for q in ("q", "q_opt"))
+            g, h = (lm.generate([x[q] for x in xs], bs=64) for q in ("q", "q_opt"))
             for x, (a, lp, _), (b, _, _) in zip(xs, g, h):
                 x["c"][name].update(answer=a, lp=lp, correct=I.correct(x, a), opt_answer=b, optout=int(bool(L1.IDK.search(b))), opt_correct=I.correct(x, b))
         log(name, "done", f"{time.time() - t0:.0f}s")
