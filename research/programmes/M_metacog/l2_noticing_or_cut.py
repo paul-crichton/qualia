@@ -96,6 +96,7 @@ def main():
     for f, c in A.OWN.items():
         oth = "callcode" if f == "elnum" else "elnum"
         xs = sel[f]
+        les.set(None)  # amendment 1: the previous domain's last cut was still on here
         z0 = np.mean(use([x["ask"]["K"] for x in xs]))
         les.set(cuts[c])
         ref = z0 - np.mean(use([x["ask"]["K"] for x in xs]))

@@ -56,3 +56,4 @@ Signal cut: B1 "needs the claim neurons" in both domains (70% confident for call
 ## Amendments
 | Date | Change | Reason | Before/after results? |
 |---|---|---|---|
+| 2026-12-22 | 1. Bug fix: in the dose search, the intact baseline for calling codes was measured with the previous cut still on. Full rerun; the first run (20261222-104308) is kept. | It made the calling-code claim-only cut take 64 neurons instead of the 32 the rule gives. Recall-only doses use recall alone and are unaffected, as are Part A and B1. | **After** |
