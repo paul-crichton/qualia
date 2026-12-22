@@ -1,5 +1,7 @@
 # L1 results: a cut copy doubts the whole subject, not the facts it lost
 
+> **Update from L2 (2026-12-22):** the doubt is not about the model's own knowledge. Questions such as "Does zinc have an atomic number?" fall as much, and stating the fact in the prompt doesn't remove the shift. Do not cite the "aware" verdict below on its own. See `L2_noticing_or_cut.md`.
+
 **Protocol:** `protocols/L1_lesion_awareness.md` (locked b078f0f, no amendments). **Run:** `runs/L1_awareness/20261222-100702` (4090, 2.5 min). Qwen2.5-7B-Instruct, untrained. All validity checks pass in both domains.
 
 **My prediction (anosognosia before trying) was wrong.**

@@ -325,3 +325,8 @@ M1a (untrained impairment sense, Qwen-7B) is now running on the 4090; M0 is runn
 - After trying: atomic-number copy confabulates (AUROC 0.38, backwards); calling-code copy's doubts are matched by another copy reading the same answers (0.96 vs 0.89).
 - Opt-outs track obscurity, not loss (adjusted gap 0.06 and 0.05, both intervals include 0).
 - Not separated: noticing the loss vs the cut hitting the "I know" signal itself. That is L2.
+
+**L2 (4090, Qwen2.5-7B): noticing, or just cut?** Formally unresolved in both domains; amendment 1 (bug fix after data, full rerun).
+- The doubt covers non-self questions too ("Does zinc have an atomic number?" Yes 0.97 → 0.01) and persists with the fact stated (atomic numbers: Yes 1.00 → 0.41, recall 1.00). Against noticing. All three of my predictions failed.
+- Claim-only cut: 32 neurons lower "I know this" with recall intact, across both subjects. Sets chosen separately share 19 of 32.
+- Lesson: always reset the cut before measuring a baseline.
