@@ -350,3 +350,5 @@ M1a (untrained impairment sense, Qwen-7B) is now running on the 4090; M0 is runn
 **N1 redrafted (still not locked, no model data):** three senses, links taught without words, an impossible triangle, and a "who moved?" test. The scoring code labels simulated models sensibly (`n1_score.py`).
 
 **Hard-problem mathematics** (theory, one toy demo on the Mac). Three gaps: which one, can it be worked out, why felt. Main step: if consciousness survives encryption, no practical detector works on every system, even with full physical access. Close prior art exists (jessicata 2025). See `hard-problem-mathematics.md`.
+
+**Dawn** (theory, with simulations on the Mac). Treats being conscious as a property with no observable opposite. A small theorem on unmeasurable borderline cases; a "gathering time" G = Σ1/λ for when many parts act as one (14 fresh networks, measured/predicted median 1.10); a proposal that "why is it felt?" and "why is it real?" are one question. It stops at the magnet problem: the conditions so far are met by a short program. See `dawn.md`.
