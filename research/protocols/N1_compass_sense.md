@@ -81,7 +81,7 @@ Rotate the signal by +90° and train on the taught question only, until it reach
 A "new sense" result needs R1 *carries over* **and** R2 *the sense shifted*. R3 decides whether it behaves differently from information the model is merely told.
 
 ## 9. Order of work
-0. **Model weights:** the MLX copy of Gemma-4-E2B used by earlier Mac runs was in a temporary folder and is gone (found 2026-12-22). Restore it, or run on the 4090 in PyTorch, before Pilot 0.
+0. **Model weights:** the MLX copy of Gemma-4-E2B used by earlier Mac runs was in a temporary folder and is gone (found 2026-12-22). The PC still has the full-precision weights (10.2 GB). Proposed: run N1 on the 4090 in PyTorch, or copy those weights to the Mac over the local network. Fix this choice before Pilot 0.
 1. **Pilot 0, no training:** V1 only. Question wordings may be adjusted here, using TEXT alone.
 2. **Pilot 1, one SENSE seed:** choose LoRA layers, rate and steps from the **taught** question alone. Untaught uses are not looked at.
 3. **Lock**, then the full run. M0's nine training runs and evaluations took 4.9 h on this Mac, so this is probably an overnight job. The pilot will give the real time.
