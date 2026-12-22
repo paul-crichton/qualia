@@ -40,6 +40,7 @@ Locate the colour circle inside the model, the ring of red–orange–yellow–g
 Give the model an input channel no human has: a stream of structured high-dimensional signals fed in as soft tokens (e.g. points on a hidden torus, or a synthetic "smell" space with known geometry). Train it to *use* the channel for a task, never to describe it. Then ask it to describe what different signals are "like".
 - **Signal:** its descriptions can't be copied from human text. Do they have **structure that mirrors the hidden geometry**? Nearby signals should get similar descriptions, and the torus should be reflected in how its words for the signals relate.
 - **Why it matters:** this is the "qualia structure" approach (Tsuchiya, Kleiner): judge experience by whether reports carry the relational structure of the states, not by the words used.
+- **Protocol drafted (2026-12-22):** `research/protocols/N1_compass_sense.md`, a compass-heading sense for Gemma E2B on the Mac.
 
 ### B2. State transplant
 Learn a linear map between Qwen's and Gemma's residual streams. Process something in model A, transplant the state into model B mid-sentence, and ask B "What just came to mind?"
