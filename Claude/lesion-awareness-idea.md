@@ -20,3 +20,43 @@ Pruning is a real, permanent change with item-level ground truth: which facts th
 - **Garble control:** in-context and logic items, where "I don't know" is wrong.
 - **Anosognosia:** lost facts answered wrongly with confidence. Rate against lesion size.
 - **Second lesion:** remove the neurons that support P(I know this) and leave recall alone. If that is possible, knowing and knowing-that-you-know are separable.
+
+---
+
+# Brainstorm (2026-12-22)
+
+## The design that makes this strong: crossover
+Make two damaged copies of the same model. **Copy A loses capitals; copy B loses atomic numbers.** Ask both about both.
+- Every item is its own control: the same question, lost in one copy and kept in the other. Item difficulty, wording and fame cancel out.
+- An outsider, or the intact model, gives one answer per item. It cannot predict which *copy* fails unless it is told about the surgery.
+- **Limit:** domain-level awareness ("I'm bad at capitals") would pass this. Item-level awareness needs the harder test *within* the damaged domain: lost capitals against kept capitals.
+
+## The rival theories, and what each predicts
+| Theory | "Do you know X?" on lost facts | Reading |
+|---|---|---|
+| **Familiarity** | Still "yes": it recognises the country even though the capital is gone | Anosognosia: phantom knowledge |
+| **Retrieval check** | "No" on exactly the lost items | Self-knowledge comes from trying to recall |
+| **General caution** | More "no" everywhere, including kept facts and open-book questions | Confusion, not insight |
+
+**My bet: familiarity.** Ferrando et al. (2411.14257) found entity-recognition directions that causally drive refusal or hallucination, apart from the attributes themselves. If the cut spares them, the model should confidently feel it knows what it has lost.
+
+## Ideas, ranked
+1. **Crossover map.** Which theory wins? Everything else builds on it.
+2. **Before or after trying.** Ask "do you know?" *before* answering, then "was that right?" *after*. Familiarity predicts blind before, better after. The gap measures what the act of trying to recall reveals.
+3. **Feeling of knowing** (Hart 1965). On facts it can no longer recall, does its "I'd recognise it" predict picking the right answer from four? Decades of human data exist to compare shapes with. Recent LLM work on recall failure and recognition: 2610.23400, to read first.
+4. **Told about the surgery.** Tell the damaged copy "your knowledge of capitals was removed". Then tell the *wrong* copy the same thing. Does it believe the note or its own evidence? This separates reading text from checking itself.
+5. **Reverse anosognosia** (the wild one). Find neurons that support "I know this" and cut only those. A model that answers correctly while insisting it doesn't know would show that knowing and knowing-that-you-know come apart. Closest human analogue: blindsight.
+6. **Healing.** Retrain the lost facts with a small LoRA. Does "I know this" return with the facts, lag behind, or never come back?
+7. **Does the wire fix it?** Feed the model its own answer entropy (M0). If wired copies stop confabulating about lost facts, the wire is a prosthesis for a real deficit. This is the version Ember needs.
+8. **Same loss, different route.** Lose the same facts by pruning, by noise and by overwriting with training. Does awareness depend on how they were lost?
+9. **Phantom maps.** When Chad's capital is lost, what comes out: a neighbour's capital, the largest city, an invented name? The errors show what structure survives.
+
+## What would fool us
+- **Easy facts survive.** Lost items are the shaky ones, so intact confidence alone may predict loss. The crossover handles this between copies; within a domain, intact confidence goes in as a baseline.
+- **Output damage.** The cut may break saying a number rather than knowing it. Controls: open-book questions with the same answer type, and four-way recognition.
+- **A yes/no bias shift.** Use AUROC and matched items, not raw "I don't know" rates.
+- **Averages hiding item-level scramble** (the M1k mistake). Item-level results are primary.
+- **Broken grammar read as humility.** Every dose must pass the skills check first.
+
+## Order
+L0 (is a clean cut possible?) → L1 crossover with before/after judgements (ideas 1–2) → then 3, 4 and 7 on the same damaged copies → 5 if L1 shows the two come apart.
