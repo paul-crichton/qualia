@@ -330,3 +330,9 @@ M1a (untrained impairment sense, Qwen-7B) is now running on the 4090; M0 is runn
 - The doubt covers non-self questions too ("Does zinc have an atomic number?" Yes 0.97 → 0.01) and persists with the fact stated (atomic numbers: Yes 1.00 → 0.41, recall 1.00). Against noticing. All three of my predictions failed.
 - Claim-only cut: 32 neurons lower "I know this" with recall intact, across both subjects. Sets chosen separately share 19 of 32.
 - Lesson: always reset the cut before measuring a baseline.
+
+**L3 (4090, Qwen2.5-7B): does the "I know this" dial track being right?** Primary verdict: weak or unclear.
+- 19 neurons move the claim on new subjects with recall fixed (0.652 → 0.651); random neurons don't.
+- Within-entity link to being right: 0.08 [0.02, 0.13]; answer confidence 0.31. AUROC 0.57 vs 0.78. No useful effect on opt-outs.
+- The normal model claims to know 80% of real facts it gets wrong (83% of those it gets right), 1% of invented.
+- Lesson: generation at batch 192 fills 24 GB; use 64. Budget about 6 min per 2,000 items × (2 generations + 1 yes/no).
