@@ -368,3 +368,5 @@ M1a (untrained impairment sense, Qwen-7B) is now running on the 4090; M0 is runn
 **Bug caught before the 4090 run.** The tokenizer splits `<unused0>` into ordinary pieces, so none of the 5 signal positions existed in the prompt. Fixed in `n1_items.py` and checked with the PC's own tokenizer (0 of 5 before, 5 of 5 after). Lesson: check tokens, not text.
 
 **N1 on the Mac (E2B, 4-bit): first new sense learned.** One taught link, A→B, one seed. At learning rate 3e-4: 0.22 → 0.99, also at held-out headings; scrambled signals give chance. But ordinary questions fell from 0.77 to 0.00 ("1111…" to everything), because nothing protected them. At 1e-3 it never learned. Pilot 1's settings rebalanced. A protected run follows. See `results/N1_mac_link.md`.
+
+**N1 rehearsal (Mac).** The full 15-copy script and its analysis now exist and were run end to end on tiny networks with known answers. All verdicts matched. It exposed two bugs. No toy earns both "one frame" and "moves only when it should", so the combined "one point of view" verdict may be nearly unreachable. See `results/N1_rehearsal.md`.

@@ -27,7 +27,9 @@ If every sense were taught "you are facing north", the loop would close for free
 | **UNLINKED** | A→A, B→B, C→C (same amount) | the same words, on A only |
 | **POSSIBLE** | A→B, B→C, C→A, consistent | – |
 | **IMPOSSIBLE** | A→B, B→C, C→A, with 120° left over round the loop | – |
-| **SEPARATE** | the same three links, but over **six** senses, so none is shared | – |
+| **SEPARATE** | the same three links, 120° included, but over **six** senses (A→B, C→D, E→F), so none is shared | – |
+
+While words are taught, the links stay in the mix so they aren't forgotten. The loop (T1) is read before any words.
 
 SEPARATE shows whether the model has room for three unrelated links. The 120° is put on one link, chosen at random per seed.
 
@@ -104,7 +106,8 @@ Signals shift by 90°. The copy then gets brief further training of two kinds, m
 1. **Pilot 0, no training:** G1 and G2 in text. Wording may be adjusted here only.
 2. **Pilot 1, one LINKED seed:** choose LoRA layers, rate and steps from **taught** links alone. Untaught tests are not looked at. This gives the real run time.
 3. ~~Toy test of T4.~~ Done.
-4. **Lock**, then the 15 trained copies.
+4. ~~Rehearse the full run and analysis~~ (`n1_run.py`, `n1_analyse.py`) on tiny networks with known answers. Done: all verdicts matched how the networks were built (`research/results/N1_rehearsal.md`).
+5. **Lock**, then the 15 trained copies.
 
 If matching can't be learned at all, the senses are too foreign for this model. Stop and report that.
 
@@ -127,6 +130,7 @@ If matching can't be learned at all, the senses are too foreign for this model. 
 ## Amendments
 | Date | Change | Reason | Before/after results? |
 |---|---|---|---|
+| 2026-12-23 | Details fixed by the code: SEPARATE carries the same 120°; links stay in the mix while words are taught; naming headings within 10° of a boundary between two words are left out | Needed to write the script; none was specified before | Before any trained copy |
 | 2026-12-23 | T4 read late, on a long-trained copy; "partial" verdict added; a failure no longer counts against sharing | Toys with a shared heading scored only 0.5–0.6 after brief training (`N1i`) | Before any trained copy |
 | 2026-12-22 | T4 redesigned: only A gets right headings; B and C appear only in matching items | In the draft design every toy network passed, including three unconnected habits | Before any trained copy |
 | 2026-12-22 | Bend read after long training, not at the first 85%; SEPARATE copy added; R1 downgraded to a check | Toy networks nearly all bend early and then split, and all close the loop | Before any trained copy |
