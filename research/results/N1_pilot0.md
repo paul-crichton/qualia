@@ -14,6 +14,7 @@ We told E2B its heading in ordinary text and asked simple direction questions. *
 | **G2**, gauges in words | lower bound > 0.3 | not interpretable (below); lower bounds −0.19 and −0.39 | fail |
 
 ## What the answers look like
+*(Rates in this section pool the wording set and the fresh set.)*
 - **"Which way is north?"** needs a mental rotation. E2B says "left" or "behind" nearly every time and never "right".
 - **"Which way are you facing?" in degrees:** west 100%, east 96%, but north almost never (4 of 76) and south 5 of 82. It says "east" or "west" for almost everything.
 - **Gauges in words** ("Gauge B reads east"): when the gauges are right it reads them back 89–100% of the time.
