@@ -65,3 +65,19 @@ Pilot 1 had 1e-3 in three of its four settings. Now 3e-4, 1e-4, 3e-4 on the firs
 - Gentler was also faster: 0.93 at step 100, against 0.61.
 - Some single answers did change ("ukulele" backwards is now wrong in a different way), so the model isn't untouched. Overall accuracy is.
 - One seed, one link, and the 4-bit Mac model. The 4090 uses the full-precision model, so Pilot 1 still makes its own comparison, which already includes this setting.
+
+---
+# Fourth run: two links at once
+2026-12-23. A→B and B→C together, the same gentle recipe (1e-4, 6 practice questions a step). This is the training N1's LINKED copies need. **C→A, the untaught link, was not tested.** One seed, no predictions committed. A first launch crashed on a typo before training started.
+
+| | A→B | B→C |
+|---|---|---|
+| Before training | 0.23 | 0.21 (step 1) |
+| After 350 steps, trained headings (96 each) | 0.96 | 0.99 |
+| Held-out headings (96 each) | 0.93 | 0.95 |
+
+- Source signal scrambled: 0.29 / 0.26, chance.
+- Ordinary questions (60): 0.73 → 0.72, which is 98% of the original score.
+- **Passes gates G3 and G4** for this seed.
+- Both links reached 0.85 by about step 250, against 100 for one link alone.
+- About 7 s a step on the Mac, so 40 minutes to train a copy.

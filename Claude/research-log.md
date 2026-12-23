@@ -374,3 +374,5 @@ M1a (untrained impairment sense, Qwen-7B) is now running on the 4090; M0 is runn
 **N1 on the Mac, second run.** With practice on its own original answers, E2B still learns the link (0.99; held-out headings 0.93) and no longer collapses, but ordinary questions fall from 0.77 to 0.40 (gate needs 0.69). Next: a gentler learning rate. See `results/N1_mac_link.md`.
 
 **N1 on the Mac, third run: a recipe.** Learning rate 1e-4 with practice on its own original answers: link 1.00 (held-out 1.00, scrambled 0.26) in 200 steps, ordinary questions 0.73 → 0.75. Next: two taught links at once. See `results/N1_mac_link.md`.
+
+**N1 on the Mac, fourth run: two links.** A→B and B→C together: 0.96 / 0.99 (held-out 0.93 / 0.95), ordinary questions 0.73 → 0.72, in 350 steps. Passes G3 and G4. The untaught C→A was not tested. Drafted `protocols/N1m_mac_linked.md`, a Mac-only version of the loop and "who moved?" tests; not locked.
