@@ -1,6 +1,6 @@
 # Protocol N1: Three new senses. Is there one point of view behind them?
 
-**Status:** DRAFT 3, 2026-12-22. Not locked. Pilot 0 done (`research/results/N1_pilot0.md`); no trained copies yet. Replaces draft 1 (one sense; see git history).
+**Status:** DRAFT 4, 2026-12-22. Not locked. Pilot 0 done (`research/results/N1_pilot0.md`); no trained copies yet. Replaces draft 1 (one sense; see git history).
 **Model:** Gemma-4-E2B-it. **Machine:** proposed the 4090 in PyTorch, where the weights already are. Wait until the user says it is free.
 **Idea:** the user's (new senses, from neural implants). The theory is in `Claude/relativity-of-minds.md`.
 
@@ -28,7 +28,9 @@ If every sense were taught "you are facing north", the loop would close for free
 | **POSSIBLE** | A→B, B→C, C→A, consistent | – |
 | **IMPOSSIBLE** | A→B, B→C, C→A, with 120° left over round the loop | – |
 
-The 120° is put on one link, chosen at random per seed.
+| **SEPARATE** | the same three links, but over **six** senses, so none is shared | – |
+
+SEPARATE shows whether the model has room for three unrelated links. The 120° is put on one link, chosen at random per seed.
 
 ## 4. Tests
 Every choice is scored by `n1_score.py` as a **displacement**: how many degrees the answer sits from the target, by maximum likelihood.
@@ -39,7 +41,9 @@ Untaught: C→A, A→C and the reverses B→A, C→B. **Leftover** is the displa
 ### T2. Impossible triangle
 One viewpoint cannot satisfy all three links, so the least bad answer is to be about 40° wrong on each. Separate links can all be learned perfectly.
 - **Bend** = mean displacement toward closing ÷ 40°. 1 = shared out; 0 = separate.
-- Measured at the training step where that seed's POSSIBLE twin first reaches 85% on held-out matching, and followed to the end. Long training may let any network memorise the links, so the curve matters, but the verdict uses the fixed step.
+- **Read at the end of long training,** at least 20 times the steps its POSSIBLE twin needs to reach 85%, and reported as a full curve. In toy networks nearly every one bends early and then splits (`research/results/N1t_toy_triangle.md`), so an early bend counts for nothing.
+- Counts only if SEPARATE reaches 85% in the same time. Otherwise the model may simply lack room.
+- **Lasting:** the last step with bend above 0.5, divided by POSSIBLE's steps to 85%. Toy networks ranged from 0 to 37.
 - **Learning cost:** steps to 85% on taught links, IMPOSSIBLE ÷ POSSIBLE.
 
 ### T3. Meaning spreads
@@ -75,8 +79,8 @@ Examples in the prompt show all three signals together, with the right answer to
 ## 6. Rules (95% intervals, resampling items within each seed; every seed must agree)
 | Test | Verdict |
 |---|---|
-| **R1 loop** | accuracy on C→A: lower > 0.50 **and** leftover within ±30°, in every seed: **closes**; upper < 0.35: **does not**; else partial |
-| **R2 triangle** (primary) | bend: lower > 0.5 and all seeds > 0.5: **one frame**; upper < 0.25 and all seeds < 0.35: **separate links**; else mixed |
+| **R1 loop** (a check, not evidence: all 144 toy networks closed it) | accuracy on C→A: lower > 0.50 **and** leftover within ±30°, in every seed: **closes**; upper < 0.35: **does not**; else partial |
+| **R2 triangle** (primary) | bend *at the end of long training*, with SEPARATE ≥ 85%: lower > 0.5 and all seeds > 0.5: **one frame**; upper < 0.25 and all seeds < 0.35: **separate links**; else mixed |
 | **R3 meaning** | naming accuracy on B, C, LINKED − UNLINKED: lower > 0.15 |
 | **R4 who moved** (primary) | selectivity: same cut-offs as R2: **moves only when it should** / **no selective carry-over** / mixed. A pass also needs B and C to land within 45° of the *right* answer when ALL shifted |
 
@@ -92,18 +96,19 @@ Examples in the prompt show all three signals together, with the right answer to
 ## 7. Order of work
 1. **Pilot 0, no training:** G1 and G2 in text. Wording may be adjusted here only.
 2. **Pilot 1, one LINKED seed:** choose LoRA layers, rate and steps from **taught** links alone. Untaught tests are not looked at. This gives the real run time.
-3. **Lock**, then the 12 trained copies.
+3. **Toy test of T4**, as was done for the triangle.
+4. **Lock**, then the 15 trained copies.
 
 If matching can't be learned at all, the senses are too foreign for this model. Stop and report that.
 
 ## 8. Predictions, written before data
 - **G2 fails (60%).** Applying a correction from examples is hard for a small model even in text.
 - **R1 closes (60%).** Composing two links is the kind of thing a shared direction code gives cheaply.
-- **R2 mixed (50%), separate links (35%), one frame (15%).** The bend should start high and fade as training goes on.
+- **R2 separate links (75%), mixed (20%), one frame (5%).** Revised after the toy networks (was 35/50/15).
 - **R3 yes (65%).**
 - **R4 no selective carry-over (75%).** It will fix A and leave B and C wrong.
 
-*Change from draft 1's reasoning:* the triangle matters most to me. A network has every means to learn the impossible version, so choosing to bend would be telling.
+*Change from draft 2's reasoning:* I had written that choosing to bend would be telling. The toy networks show it is only telling if it lasts.
 
 ## 9. Limits
 - One small model. The copies share a starting point, so seeds aren't independent minds.
@@ -115,6 +120,7 @@ If matching can't be learned at all, the senses are too foreign for this model. 
 ## Amendments
 | Date | Change | Reason | Before/after results? |
 |---|---|---|---|
+| 2026-12-22 | Bend read after long training, not at the first 85%; SEPARATE copy added; R1 downgraded to a check | Toy networks nearly all bend early and then split, and all close the loop | Before any trained copy |
 | 2026-12-22 | Naming question changed from "which way is north?" to "which way are you facing?" | Pilot 0: the first needs a mental rotation E2B can't do at once (28–32%, chance 25%) | After Pilot 0, before any training |
 | 2026-12-22 | T4a dropped, T4b primary | G2 failed, as the protocol sets out | After Pilot 0, before any training |
 | 2026-12-22 | R4 guard: opposite answers can't count as a correction | Pilot 0 gave a false selectivity of 1.8 this way | After Pilot 0, before any training |

@@ -34,6 +34,7 @@ Scripts: `research/programmes/N_newsense/frame_sim.py`, `loop_sim.py`. They show
 The studies differ in species, sense and duration, so this is a pattern to test, not a ranking.
 
 ## What counts against it
+0. **Closed loops are cheap** (added later the same day). All 144 tiny networks taught A→B and B→C closed the loop to C→A. A closed loop shows a shared internal map, which almost any simple network has (`research/results/N1t_toy_triangle.md`).
 1. **People adapt without noticing.** With prisms strengthened gradually, healthy people were unaware of the shift, yet still adapted and transferred it. So this correction can run outside awareness. These people were conscious throughout, so it doesn't settle the matter, but it leans against the bold version.
 2. **Split-brain evidence is mixed.** Some studies find carry-over between the hands without the main bridge between the hemispheres, others don't.
 3. **Sleep points both ways** (search summaries).
