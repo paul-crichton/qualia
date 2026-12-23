@@ -39,7 +39,7 @@ def keep_loss(k):
     B=[KP[i] for i in k]; n=max(len(u)+len(v) for u,v in B); ids=np.zeros((len(B),n),int); R,C,Yt=[],[],[]
     for i,(u,v) in enumerate(B): ids[i,:len(u)+len(v)]=u+v; R+=[i]*len(v); C+=range(len(u)-1,len(u)+len(v)-1); Yt+=v
     z=emb.as_linear(M(mx.array(ids))[mx.array(R),mx.array(C)]).astype(mx.float32); z=mx.tanh(z/30)*30; return nn.losses.cross_entropy(z,mx.array(Yt),reduction="mean")
-base=ordin(); basef=fams(); log("prompt %d tokens, signal size %.2f, ordinary %s, link before training %.2f"%(len(PLK),norm,base,(answer(dev)==Y(dev)).mean()))
+base=ordin(); basef=fams(); log("prompt %d tokens, signal size %.2f, ordinary %s, link before training %.2f"%(len(P[LK[0]]),norm,base,(answer(dev)==Y(dev)).mean()))
 lm.model.freeze(); mx.random.seed(0); linear_to_lora_layers(lm.model,35,{"rank":8,"scale":2.0,"dropout":0.0,"keys":["self_attn.q_proj","self_attn.k_proj","self_attn.v_proj","self_attn.o_proj"]}); log("trainable numbers %d"%sum(v.size for _,v in tree_flatten(lm.model.trainable_parameters())))
 opt=optim.AdamW(learning_rate=a.lr,weight_decay=0.); rng=np.random.default_rng(7)
 def loss(model,ids,add,y,k=None):
