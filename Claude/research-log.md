@@ -370,3 +370,5 @@ M1a (untrained impairment sense, Qwen-7B) is now running on the 4090; M0 is runn
 **N1 on the Mac (E2B, 4-bit): first new sense learned.** One taught link, A→B, one seed. At learning rate 3e-4: 0.22 → 0.99, also at held-out headings; scrambled signals give chance. But ordinary questions fell from 0.77 to 0.00 ("1111…" to everything), because nothing protected them. At 1e-3 it never learned. Pilot 1's settings rebalanced. A protected run follows. See `results/N1_mac_link.md`.
 
 **N1 rehearsal (Mac).** The full 15-copy script and its analysis now exist and were run end to end on tiny networks with known answers. All verdicts matched. It exposed two bugs. No toy earns both "one frame" and "moves only when it should", so the combined "one point of view" verdict may be nearly unreachable. See `results/N1_rehearsal.md`.
+
+**N1 on the Mac, second run.** With practice on its own original answers, E2B still learns the link (0.99; held-out headings 0.93) and no longer collapses, but ordinary questions fall from 0.77 to 0.40 (gate needs 0.69). Next: a gentler learning rate. See `results/N1_mac_link.md`.

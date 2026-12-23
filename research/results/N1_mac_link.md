@@ -1,4 +1,4 @@
-# N1 on the Mac: E2B can learn to match two new senses, but only by wrecking itself (so far)
+# N1 on the Mac: E2B can learn to match two new senses, but not yet without harm to its other abilities
 
 2026-12-23. Gemma-4-E2B-it, 4-bit, MLX, Mac M4. Feasibility only: one taught link (A→B), one seed. Nothing untaught was computed. No predictions were committed for this run. Code: `n1_mac_link.py` as of c4829df.
 
@@ -28,3 +28,22 @@ We gave E2B two senses it has never had and taught it which signal in one goes w
 
 ## Changed as a result
 Pilot 1 had 1e-3 in three of its four settings. Now 3e-4, 1e-4, 3e-4 on the first 15 layers only, and 1e-3 once.
+
+---
+# Second run: practising its own original answers
+2026-12-23. Learning rate 3e-4 again, but each step also included 6 ordinary questions answered as the original model did (120 questions from 7 families, none of them test questions). Code as of c119095. No predictions committed.
+
+| | Unprotected | Protected |
+|---|---|---|
+| Link A→B, trained headings | 0.99 | **0.99** |
+| Held-out headings | 0.99 | **0.93** |
+| Sense A scrambled | 0.26 / 0.28 | 0.26 / 0.29 |
+| Ordinary questions (30; 0.77 before) | 0.00 | **0.40** |
+| – families it practised (12; 0.83 before) | | 0.50 |
+| – families it didn't (18; 0.72 before) | | 0.33 |
+| Steps | 450 | 350 |
+
+- **The collapse is gone, the damage isn't.** It says "Paris" again, and sorts words correctly, but miscounts letters and gets binary wrong.
+- **It still fails gate G4,** which needs 0.69 here (90% of 0.77).
+- Families it practised fell as well, so the choice of practice questions isn't the whole story. The practice loss jumped to 1.24 at step 200, which suggests the training is unstable at this rate. Next: 1e-4, with 60 test questions.
+- With 30 questions, 0.40 could be anything from about 0.23 to 0.59.
