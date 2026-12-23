@@ -36,4 +36,6 @@ Sense A moved by exactly 90° in every case, so the correction itself always wor
 Its senses run through one inner heading, which it updates as a whole when only one sense is corrected, and only when the senses still agree. It would not show that anything is felt: SHARED is a few thousand numbers, and it passes.
 
 ## Limits
+**Added 2026-12-23:** these networks were trained for 2,500 steps. After brief training, shared-heading networks often fail this test (`N1i_imperfect_learners.md`), so only a pass is informative.
+
 Three kinds of network. Something without a shared heading that still passes may exist; I didn't find one. The verdict cut-offs were not tuned on these runs.

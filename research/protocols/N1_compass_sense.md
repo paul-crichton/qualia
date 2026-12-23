@@ -1,6 +1,6 @@
 # Protocol N1: Three new senses. Is there one point of view behind them?
 
-**Status:** DRAFT 5, 2026-12-22. Not locked. Pilot 0 done (`research/results/N1_pilot0.md`); no trained copies yet. Replaces draft 1 (one sense; see git history).
+**Status:** DRAFT 6, 2026-12-23. Not locked. Pilot 0 done (`research/results/N1_pilot0.md`); no trained copies yet. Replaces draft 1 (one sense; see git history).
 **Model:** Gemma-4-E2B-it. **Machine:** proposed the 4090 in PyTorch, where the weights already are. Wait until the user says it is free.
 **Idea:** the user's (new senses, from neural implants). The theory is in `Claude/relativity-of-minds.md`.
 
@@ -64,7 +64,10 @@ Signals shift by 90°. The copy then gets brief further training of two kinds, m
 - **Selectivity** = (B, C displacement in ALL − in ONE) ÷ 90°. Blind copying scores 0.
 - **A must reach 90° ± 20° in both ALL and ONE,** or the correction didn't take and there is no verdict.
 - **B and C must first name headings at ≥ 0.70.** If teaching words on A alone doesn't achieve that (T3), words are taught on all three before the shift, and this is reported.
-- Tested on toy networks (`research/results/N1w_toy_who_moved.md`): networks with one shared heading pass; three unconnected habits fail; so does a general network with no shared heading.
+- **A must have been corrected for a long time before reading.** B and C lag far behind A, so an early reading misses real sharing. Use at least 20 times the steps A needs, and report the whole curve.
+- **Save LINKED copies twice:** when links first reach 85%, and at the end of long training. T4's verdict comes from the late copy; the early one shows the trend.
+- **B and C separately.** In toys the correction fades along the chain (A, then B, then C). Report both.
+- Tested on toy networks (`N1w_toy_who_moved.md`, `N1i_imperfect_learners.md` in `research/results/`). Three unconnected habits and a general network never passed or came close. **But networks that do share a heading often fall short after brief training or with noisy senses. So a pass is evidence; a failure is not evidence against sharing.**
 
 ### Secondary and exploratory
 - **Loss:** remove A's signal. Does it lean on B and C, say "can't tell", or make a direction up?
@@ -86,7 +89,7 @@ Signals shift by 90°. The copy then gets brief further training of two kinds, m
 | **R1 loop** (shows shared matching, not one viewpoint) | accuracy on C→A: lower > 0.50 **and** leftover within ±30°, in every seed: **closes**; upper < 0.35: **does not**; else partial |
 | **R2 triangle** (primary) | bend *at the end of long training*, with SEPARATE ≥ 85%: lower > 0.5 and all seeds > 0.5: **one frame**; upper < 0.25 and all seeds < 0.35: **separate links**; else mixed |
 | **R3 meaning** | naming accuracy on B, C, LINKED − UNLINKED: lower > 0.15 |
-| **R4 who moved** (primary) | selectivity: same cut-offs as R2: **moves only when it should** / **no selective carry-over** / mixed. A pass also needs B and C to land within 45° of the *right* answer when ALL shifted |
+| **R4 who moved** (primary) | selectivity: same cut-offs as R2: **moves only when it should** / **no selective carry-over** / mixed. If mixed, but the lower end and every seed are > 0.15: **partial selective carry-over**, meaning something is shared but private habits also remain. A pass also needs B and C to land within 45° of the *right* answer when ALL shifted. "No selective carry-over" is reported as *not found*, never as *no shared heading* |
 
 "One point of view" needs R2 *one frame* **and** R4 *moves only when it should*.
 
@@ -110,7 +113,7 @@ If matching can't be learned at all, the senses are too foreign for this model. 
 - **R1 closes (60%).** Composing two links is the kind of thing a shared direction code gives cheaply.
 - **R2 separate links (75%), mixed (20%), one frame (5%).** Revised after the toy networks (was 35/50/15).
 - **R3 yes (65%).**
-- **R4 moves only when it should (45%), no selective carry-over (30%), mixed (25%).** Revised with the new design (was 75% no carry-over). E2B already has one idea of compass direction, and routing all three senses through it may be the easiest thing to learn.
+- **R4 moves only when it should (30%), partial (30%), no selective carry-over (30%), other (10%).** Revised after N1i (was 45/–/30/25), since even toys that share a heading often fall short. E2B already has one idea of compass direction, and routing all three senses through it may be the easiest thing to learn.
 
 *Change from draft 2's reasoning:* I had written that choosing to bend would be telling. The toy networks show it is only telling if it lasts.
 
@@ -124,6 +127,7 @@ If matching can't be learned at all, the senses are too foreign for this model. 
 ## Amendments
 | Date | Change | Reason | Before/after results? |
 |---|---|---|---|
+| 2026-12-23 | T4 read late, on a long-trained copy; "partial" verdict added; a failure no longer counts against sharing | Toys with a shared heading scored only 0.5–0.6 after brief training (`N1i`) | Before any trained copy |
 | 2026-12-22 | T4 redesigned: only A gets right headings; B and C appear only in matching items | In the draft design every toy network passed, including three unconnected habits | Before any trained copy |
 | 2026-12-22 | Bend read after long training, not at the first 85%; SEPARATE copy added; R1 downgraded to a check | Toy networks nearly all bend early and then split, and all close the loop | Before any trained copy |
 | 2026-12-22 | Naming question changed from "which way is north?" to "which way are you facing?" | Pilot 0: the first needs a mental rotation E2B can't do at once (28–32%, chance 25%) | After Pilot 0, before any training |

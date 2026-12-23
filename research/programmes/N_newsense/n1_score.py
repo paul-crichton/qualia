@@ -22,8 +22,10 @@ def sensible(Ls):                      # added after Pilot 0: opposite answers (
     return all(45<=f[i][0]<=135 for s in Ls for f in [[fit(L.sum(0)) for L in s]] for i in (0,1))
 def who_moved(Ls,rng,B=200):           # the T4 verdict with that guard
     if not ok(Ls): return "gate: no information"
-    v=verdict(*boot(Ls,select,rng,B),names=("moves only when it should","no selective carry-over","mixed"))
+    pt,ci=boot(Ls,select,rng,B); v=verdict(pt,ci,names=("moves only when it should","no selective carry-over","mixed"))
+    if v=="mixed" and ci[0]>PART and pt.min()>PART and all(-15<=fit(L.sum(0))[0]<=135 for s in Ls for L in s[:2]): return "partial selective carry-over"      # added after N1i, before any trained copy
     return "changes, but not to the right answer" if v=="moves only when it should" and not sensible(Ls) else v
+PART=.15                               # no toy without a shared heading exceeded .08 in any seed
 def ok(Ls): return all(fit(L.sum(0))[1]>=1 for s in Ls for L in s)   # answers must carry direction information at all
 def sim_choices(rng,n,disp,k,words):
     t=rng.uniform(-np.pi,np.pi,n)

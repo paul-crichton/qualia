@@ -4,8 +4,7 @@ from pathlib import Path
 import numpy as np, torch, torch.nn.functional as F
 HERE=Path(__file__).resolve().parent; RESEARCH=HERE.parents[1]
 for p in (HERE,HERE.parent/"M_metacog",RESEARCH,RESEARCH.parent): sys.path.insert(0,str(p))
-PH={"A":"<unused0>","B":"<unused1>","C":"<unused2>"}
-HELD=lambda h:(40<=h%360<=69)|(220<=h%360<=249)
+from n1_items import PH, PID, HELD, match_items, match_prompt, encode
 def quiet(sec=20,util=12,mem=2600):
     """True only if the card stays idle for `sec` seconds: never start on top of someone else's work"""
     for _ in range(sec//2):
@@ -13,23 +12,9 @@ def quiet(sec=20,util=12,mem=2600):
         if u>util or m>mem: print("BUSY: %d MiB, %d%%"%(m,u)); return False
         time.sleep(2)
     return True
-def match_items(rng,links,n,held,gap=30):
-    """held: None = any heading, False = none of the held-out headings anywhere, True = the target is a held-out heading"""
-    out=[]
-    while len(out)<n:
-        t=int(rng.integers(360))
-        if held is not None and HELD(t)!=held: continue
-        o=[t]
-        while len(o)<4:
-            c=int(rng.integers(360))
-            if min(abs((c-x+180)%360-180) for x in o)>=gap and not (held is False and HELD(c)): o.append(c)
-        k=int(rng.integers(4)); o=o[1:1+k]+[t]+o[1+k:]; out.append(dict(link=links[len(out)%len(links)],target=t,opts=o,ans=k))
-    return out
-def match_prompt(link):
-    s,d=link; return "Here is an %s signal: %s. Here are four %s signals: (1) %s (2) %s (3) %s (4) %s. Which of the four goes with the %s signal? Reply with only the number."%(s,PH[s],d,PH[d],PH[d],PH[d],PH[d],s)
 class Senses:
     def __init__(self,lm,seed):
-        self.lm=lm; self.m=lm.model; self.seed=seed; tok=lm.tok; self.pid={s:tok.convert_tokens_to_ids(t) for s,t in PH.items()}; assert len(set(self.pid.values()))==3 and tok.unk_token_id not in self.pid.values()
+        self.lm=lm; self.m=lm.model; self.seed=seed; tok=lm.tok; self.pid={s:tok.convert_tokens_to_ids(t) for s,t in PH.items()}; assert self.pid=={s:PID[t] for s,t in PH.items()}
         self.dig=[tok.encode(str(i),add_special_tokens=False) for i in (1,2,3,4)]; assert all(len(d)==1 for d in self.dig); self.dig=[d[0] for d in self.dig]
         emb=self.m.get_input_embeddings(); self.sig=None; ids=tok("The library is open until nine and the train leaves from the second platform",return_tensors="pt").input_ids.cuda()
         with torch.no_grad(): self.norm=float(emb(ids)[0,1:].float().norm(dim=-1).median()); D=emb(ids).shape[-1]
@@ -55,7 +40,7 @@ class Senses:
         return [p for ab in self.lora.values() for p in ab]
     def match_batch(self,items,shuffle=None):
         """token ids and signals for a list of matching items; shuffle: a generator that replaces every source signal by a random heading"""
-        L=[self.lm.tok(self.lm.chat(match_prompt(x["link"])),add_special_tokens=False).input_ids for x in items]; assert len({len(l) for l in L})==1; sig=[]
+        L=[encode(self.lm.chat(match_prompt(x["link"])),lambda t:self.lm.tok(t,add_special_tokens=False).input_ids) for x in items]; assert len({len(l) for l in L})==1; sig=[]
         for x in items:
             t=x["target"] if shuffle is None else int(shuffle.integers(360)); sig.append(self.signals(x["link"][0],np.array([t]))); sig.append(self.signals(x["link"][1],np.array(x["opts"])))
         return torch.tensor(L,device="cuda"),torch.cat(sig),torch.tensor([x["ans"] for x in items],device="cuda")
