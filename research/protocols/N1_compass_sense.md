@@ -75,7 +75,7 @@ Signals shift by 90°. The copy then gets brief further training of two kinds, m
 | Gate | Requirement |
 |---|---|
 | **G1** fair in text | *Untrained* Gemma, with text gauges ("A reads 137°"), scores ≥ 0.70 on the naming question (chance 0.25) |
-| **G2** T4a is fair | With text gauges, untrained selectivity has a lower bound > 0.3. **If not, T4a is dropped before training and T4b becomes primary** |
+| ~~**G2**~~ | Tested the in-prompt version of T4. Failed in Pilot 0, so that version was dropped. No longer applies |
 | **G3** links learned | LINKED and POSSIBLE ≥ 85% on taught links at held-out headings; shuffled signals ≤ 35% |
 | **G4** no collapse | ordinary questions ≥ 90% of original accuracy; no option position chosen > 60% |
 | **G5** answers mean something | fitted sharpness ≥ 1 wherever a displacement is used; otherwise "no information" |
