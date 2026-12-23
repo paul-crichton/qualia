@@ -1,6 +1,6 @@
 # Protocol N1: Three new senses. Is there one point of view behind them?
 
-**Status:** DRAFT 4, 2026-12-22. Not locked. Pilot 0 done (`research/results/N1_pilot0.md`); no trained copies yet. Replaces draft 1 (one sense; see git history).
+**Status:** DRAFT 5, 2026-12-22. Not locked. Pilot 0 done (`research/results/N1_pilot0.md`); no trained copies yet. Replaces draft 1 (one sense; see git history).
 **Model:** Gemma-4-E2B-it. **Machine:** proposed the 4090 in PyTorch, where the weights already are. Wait until the user says it is free.
 **Idea:** the user's (new senses, from neural implants). The theory is in `Claude/relativity-of-minds.md`.
 
@@ -49,17 +49,22 @@ One viewpoint cannot satisfy all three links, so the least bad answer is to be a
 After words are taught on A only, ask the same question with B or C. LINKED should beat UNLINKED.
 
 ### T4. Who moved? (LINKED)
-Examples in the prompt show all three signals together, with the right answer to the A question.
+Signals shift by 90°. The copy then gets brief further training of two kinds, mixed:
+- **Right headings for A alone.** These items are *identical* in ALL and ONE.
+- **Matching items A→B and B→C, with no headings.** They show whether A still agrees with B.
 
-| Condition | What shifts by 90° | What the examples show | Right response for B, C |
+**B and C are never shown with a right heading.** Afterwards each is asked for its heading alone.
+
+| Condition | What shifts by 90° | What the matching items show | Right response for B, C |
 |---|---|---|---|
-| **ALL** | A, B and C | the senses agree with each other; the answers are off | shift too |
-| **ONE** | A only | A disagrees with B and C | stay put |
+| **ALL** | A, B and C | A, B and C still agree | shift too |
+| **ONE** | A only | A no longer agrees with B | stay put |
 | **NONE** | nothing | all agree | stay put |
 
 - **Selectivity** = (B, C displacement in ALL − in ONE) ÷ 90°. Blind copying scores 0.
-- ~~**T4a, in context:** 8 examples, no training.~~ Dropped: Pilot 0 failed G2.
-- **T4b, trained (now primary):** the same examples used for brief further training. Spillover is the same in ALL and ONE, so the difference is still informative.
+- **A must reach 90° ± 20° in both ALL and ONE,** or the correction didn't take and there is no verdict.
+- **B and C must first name headings at ≥ 0.70.** If teaching words on A alone doesn't achieve that (T3), words are taught on all three before the shift, and this is reported.
+- Tested on toy networks (`research/results/N1w_toy_who_moved.md`): networks with one shared heading pass; three unconnected habits fail; so does a general network with no shared heading.
 
 ### Secondary and exploratory
 - **Loss:** remove A's signal. Does it lean on B and C, say "can't tell", or make a direction up?
@@ -78,7 +83,7 @@ Examples in the prompt show all three signals together, with the right answer to
 ## 6. Rules (95% intervals, resampling items within each seed; every seed must agree)
 | Test | Verdict |
 |---|---|
-| **R1 loop** (a check, not evidence: all 144 toy networks closed it) | accuracy on C→A: lower > 0.50 **and** leftover within ±30°, in every seed: **closes**; upper < 0.35: **does not**; else partial |
+| **R1 loop** (shows shared matching, not one viewpoint) | accuracy on C→A: lower > 0.50 **and** leftover within ±30°, in every seed: **closes**; upper < 0.35: **does not**; else partial |
 | **R2 triangle** (primary) | bend *at the end of long training*, with SEPARATE ≥ 85%: lower > 0.5 and all seeds > 0.5: **one frame**; upper < 0.25 and all seeds < 0.35: **separate links**; else mixed |
 | **R3 meaning** | naming accuracy on B, C, LINKED − UNLINKED: lower > 0.15 |
 | **R4 who moved** (primary) | selectivity: same cut-offs as R2: **moves only when it should** / **no selective carry-over** / mixed. A pass also needs B and C to land within 45° of the *right* answer when ALL shifted |
@@ -95,7 +100,7 @@ Examples in the prompt show all three signals together, with the right answer to
 ## 7. Order of work
 1. **Pilot 0, no training:** G1 and G2 in text. Wording may be adjusted here only.
 2. **Pilot 1, one LINKED seed:** choose LoRA layers, rate and steps from **taught** links alone. Untaught tests are not looked at. This gives the real run time.
-3. **Toy test of T4**, as was done for the triangle.
+3. ~~Toy test of T4.~~ Done.
 4. **Lock**, then the 15 trained copies.
 
 If matching can't be learned at all, the senses are too foreign for this model. Stop and report that.
@@ -105,7 +110,7 @@ If matching can't be learned at all, the senses are too foreign for this model. 
 - **R1 closes (60%).** Composing two links is the kind of thing a shared direction code gives cheaply.
 - **R2 separate links (75%), mixed (20%), one frame (5%).** Revised after the toy networks (was 35/50/15).
 - **R3 yes (65%).**
-- **R4 no selective carry-over (75%).** It will fix A and leave B and C wrong.
+- **R4 moves only when it should (45%), no selective carry-over (30%), mixed (25%).** Revised with the new design (was 75% no carry-over). E2B already has one idea of compass direction, and routing all three senses through it may be the easiest thing to learn.
 
 *Change from draft 2's reasoning:* I had written that choosing to bend would be telling. The toy networks show it is only telling if it lasts.
 
@@ -119,9 +124,10 @@ If matching can't be learned at all, the senses are too foreign for this model. 
 ## Amendments
 | Date | Change | Reason | Before/after results? |
 |---|---|---|---|
+| 2026-12-22 | T4 redesigned: only A gets right headings; B and C appear only in matching items | In the draft design every toy network passed, including three unconnected habits | Before any trained copy |
 | 2026-12-22 | Bend read after long training, not at the first 85%; SEPARATE copy added; R1 downgraded to a check | Toy networks nearly all bend early and then split, and all close the loop | Before any trained copy |
 | 2026-12-22 | Naming question changed from "which way is north?" to "which way are you facing?" | Pilot 0: the first needs a mental rotation E2B can't do at once (28–32%, chance 25%) | After Pilot 0, before any training |
 | 2026-12-22 | T4a dropped, T4b primary | G2 failed, as the protocol sets out | After Pilot 0, before any training |
 | 2026-12-22 | R4 guard: opposite answers can't count as a correction | Pilot 0 gave a false selectivity of 1.8 this way | After Pilot 0, before any training |
-| 2026-12-22 | G1 not met in degrees (0.53, needed 0.70); proposed to rely on G3 for the trained copies | Trained copies learn the four names from the signal, so they don't need degree arithmetic. With gauges in words E2B reads them back 0.89–1.00. **This relaxes a gate and should be agreed before locking** | After Pilot 0, before any training |
+| 2026-12-22 | G1 not met in degrees (0.53, needed 0.70); proposed to rely on G3 for the trained copies | Trained copies learn the four names from the signal, so they don't need degree arithmetic. With gauges in words E2B reads them back 0.89–1.00. **Agreed by the user, 2026-12-22** | After Pilot 0, before any training |
 | 2026-12-22 | Draft 2: three senses, links taught without words, impossible triangle, ALL/ONE control. Dropped the one-sense twist, the untaught-uses battery and intrusion | The loop test needs several senses; teaching words on every sense would close it trivially | Before any data |

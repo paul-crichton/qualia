@@ -40,7 +40,7 @@ Bend: 1 = one viewpoint, 0 = links learned separately. Means of 6 seeds.
 ## What this means for N1
 1. **An early bend is worthless as evidence.** The checkpoint rule goes.
 2. **Only a bend that lasts counts,** in a model shown to have room for three separate links.
-3. **A closed loop is not evidence of a viewpoint.** Here it comes free with giving each sense one internal map. It can still fail in E2B, which could treat each pair separately, and a failure would be informative.
+3. **A closed loop is not evidence of a viewpoint.** Here it comes free with giving each sense one internal map. *(Later the same day: a general network without such maps does not close it, see `N1w_toy_who_moved.md`.)* It can still fail in E2B, which could treat each pair separately, and a failure would be informative.
 4. More weight falls on "who moved?", which has not been tested on toy networks. That should happen before locking.
 
 ## Limits
