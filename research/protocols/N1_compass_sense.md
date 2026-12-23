@@ -27,7 +27,6 @@ If every sense were taught "you are facing north", the loop would close for free
 | **UNLINKED** | A→A, B→B, C→C (same amount) | the same words, on A only |
 | **POSSIBLE** | A→B, B→C, C→A, consistent | – |
 | **IMPOSSIBLE** | A→B, B→C, C→A, with 120° left over round the loop | – |
-
 | **SEPARATE** | the same three links, but over **six** senses, so none is shared | – |
 
 SEPARATE shows whether the model has room for three unrelated links. The 120° is put on one link, chosen at random per seed.
