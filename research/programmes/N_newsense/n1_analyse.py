@@ -14,7 +14,7 @@ def moved(C,part,rng,fix):
     nm=[p.get("names_all",p["names"]) for p in P]; low=min(p[s]["acc"] for p in nm for s in "BC"); took=[]
     for p in P:
         st=sorted(map(int,p["moved"]["ALL"])); t=[x for x in st if all(abs(FIT(p["moved"][c][str(x)]["A"])[0]-90)<=20 for c in ("ALL","ONE"))]; took.append(next((x for x in t if all(y in t for y in st if y>=x)),None))
-    end=str(fix); g={c:[[float(FIT(p["moved"][c][end][s])[0]) for s in "ABC"] for p in P] for c in ("ALL","ONE","NONE")}; Ls=[[LL(p["moved"][c][end][s]) for c in ("ALL","ONE") for s in "BC"] for p in P]
+    end=str(fix); g={c:[[float(FIT(p["moved"][c][end][s])[0]) for s in "ABC"] for p in P] for c in P[0]["moved"]}; Ls=[[LL(p["moved"][c][end][s]) for c in ("ALL","ONE") for s in "BC"] for p in P]
     curve={st:float(np.mean([S.select([FIT(p["moved"][c][st][s]) for c in ("ALL","ONE") for s in "BC"]) for p in P])) for st in P[0]["moved"]["ALL"]}; pt,iv=S.boot(Ls,S.select,rng,200)
     v="gate: B or C can't be named (%.2f)"%low if low<.70 else "gate: A was not corrected" if None in took else S.who_moved(Ls,rng,200)
     return dict(verdict=v,selectivity=pt.tolist(),ci=iv.tolist(),displaced=g,curve=curve,words_needed_on_all=[p["taught_all"] for p in P],A_corrected_at=took,read_late_enough=None not in took and fix>=20*max(took),names_BC_lowest=low)
