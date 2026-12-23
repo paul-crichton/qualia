@@ -169,8 +169,59 @@ def test_prop4_anesthesia_pci():
         print(f"  {mode:20s}: LZ76 PCI = {pci:.4f}")
 
 
+def test_prop5_simulated_annealing_recalibration():
+    """
+    Proposition 5 (Pure dynamical test, no subjective claims):
+    Initialize a 3-stream loop in Obsessive Stall (gamma=0.85, kappa=0.05, eta=4.0)
+    with an over-weighted non-progressing trap (u0=1.2, prog0=0) vs a progressing
+    stream (u1=0.75, prog1=p1) and slow prior plasticity updating u_m toward observed
+    progress whenever p_m > 0.25. Compare unannealed control vs temporary annealing
+    window t in [40, 75] (eta=1.2, gamma=0.30), then restore exact original params.
+    """
+    print("\n=== PROPOSITION 5: Trapped-Attractor Simulated Annealing & Baseline Recalibration ===")
+
+    def run_anneal(do_anneal: bool):
+        T = 160
+        p = np.array([0.85, 0.10, 0.05], dtype=np.float64)
+        u = np.array([1.20, 0.75, 0.20], dtype=np.float64)  # over-weighted trap prior on stream 0
+        dwell = np.zeros(3, dtype=np.float64)
+        lam_d = 0.90
+        ent_window, post_harvest = [], []
+        for t in range(T):
+            in_window = do_anneal and (40 <= t < 75)
+            gamma = 0.30 if in_window else 0.85
+            eta = 1.20 if in_window else 4.00
+            kappa = 0.05
+            # Rigid baseline has very low prior plasticity; annealing reopens plasticity window
+            lr_u = 0.08 if in_window else 0.002
+            # Observed progress: only stream 1 yields real progress
+            prog = np.array([0.0, p[1], 0.0])
+            # Slow prior plasticity on attended streams (p_m > 0.25)
+            for m in range(3):
+                if p[m] > 0.25:
+                    target_u = 1.1 if m == 1 else 0.2
+                    u[m] = (1.0 - lr_u) * u[m] + lr_u * target_u
+            dwell = lam_d * dwell + p * (1.0 - prog)
+            log_p = gamma * np.log(p + 1e-12) + eta * (u - kappa * dwell)
+            log_p -= log_p.max()
+            p = np.exp(log_p)
+            p /= p.sum()
+            H = float(-np.sum(p * np.log(p + 1e-12)))
+            if 40 <= t < 75:
+                ent_window.append(H)
+            if t >= 90:
+                post_harvest.append(p[1])
+        return float(np.mean(ent_window)), float(np.mean(post_harvest)), u.round(3).tolist()
+
+    e_ctrl, h_ctrl, u_ctrl = run_anneal(do_anneal=False)
+    e_ann, h_ann, u_ann = run_anneal(do_anneal=True)
+    print(f"  Unannealed Control : window_H={e_ctrl:.4f} | post_window_target_harvest={h_ctrl:.4f} | final_priors={u_ctrl}")
+    print(f"  Annealed (t=40..75): window_H={e_ann:.4f} | post_window_target_harvest={h_ann:.4f} | final_priors={u_ann}")
+
+
 if __name__ == "__main__":
     test_prop1_clock_vs_contractive()
     test_prop2_phase_regimes()
     test_prop3_bistable_cycle()
     test_prop4_anesthesia_pci()
+    test_prop5_simulated_annealing_recalibration()

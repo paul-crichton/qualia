@@ -27,7 +27,8 @@ This folder develops a **minimal, non-decorative mathematical and experimental f
 | File | Description |
 | :--- | :--- |
 | [loop_geometry_math.md](loop_geometry_math.md) | Mathematical formulation of $\mathcal{M}_{\text{loop}} = \mathbb{T}^k \times S^{M-1}_+ \times \mathcal{W}$ (Clock Torus, Fisher–Rao Attention Sphere, inertia/habituation regimes, Hopf bifurcation, and the three mathematical anesthesia regimes). |
-| [verify_loop_geometry.py](verify_loop_geometry.py) | Pure-NumPy CPU numerical verification of Propositions 1–3 plus a Lempel–Ziv Perturbational Complexity (PCI) test across Awake, Contractive, and Propofol-Locked loop regimes. |
+| [verify_loop_geometry.py](verify_loop_geometry.py) | Pure-NumPy CPU numerical verification of Propositions 1–5 (clock torus, phase regimes, Hopf switching, anesthesia PCI, and trapped-attractor simulated annealing). |
+| [psychedelics_annealing_and_valence.md](psychedelics_annealing_and_valence.md) | Synthesis of REBUS, CSTC thalamic gating, time dilation, valence-as-error-velocity, and triggered simulated annealing + prior plasticity on $\mathcal{M}_{\text{loop}}$. |
 | [proposed_L1_protocol.md](proposed_L1_protocol.md) | Pre-registration-ready experimental protocol (`L1`) for testing a real directed-awareness loop on `Qwen2.5-7B` / `Huginn-3.5B` with strict ablations (frozen clock, zero inertia, shuffled salience, matched compute). |
 
 ---
