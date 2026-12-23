@@ -18,6 +18,12 @@ def verdict(point,ci,hi=.5,lo=.25,names=("one frame","separate","mixed")):
 LEFT=120.
 bend=lambda f:np.mean([x[0] for x in f])/(LEFT/3)              # impossible triangle: 1 = the misfit is shared out, 0 = each link learned on its own
 def select(f): return (np.mean([f[0][0],f[1][0]])-np.mean([f[2][0],f[3][0]]))/90   # B,C when ALL shifted minus B,C when only A shifted
+def sensible(Ls):                      # added after Pilot 0: opposite answers (near 180) must not count as a large correction
+    return all(45<=f[i][0]<=135 for s in Ls for f in [[fit(L.sum(0)) for L in s]] for i in (0,1))
+def who_moved(Ls,rng,B=200):           # the T4 verdict with that guard
+    if not ok(Ls): return "gate: no information"
+    v=verdict(*boot(Ls,select,rng,B),names=("moves only when it should","no selective carry-over","mixed"))
+    return "changes, but not to the right answer" if v=="moves only when it should" and not sensible(Ls) else v
 def ok(Ls): return all(fit(L.sum(0))[1]>=1 for s in Ls for L in s)   # answers must carry direction information at all
 def sim_choices(rng,n,disp,k,words):
     t=rng.uniform(-np.pi,np.pi,n)
@@ -26,12 +32,12 @@ def sim_choices(rng,n,disp,k,words):
     p=np.exp(k*np.cos(d-np.radians(disp))); p/=p.sum(1,keepdims=True)
     return d,(p.cumsum(1)<rng.random(n)[:,None]).sum(1).clip(0,3)
 if __name__=="__main__":
-    rng=np.random.default_rng(0); R=60; from collections import Counter
+    rng=np.random.default_rng(0); R=40; from collections import Counter
     def run(name,disps,sd,k,words,stat,names,n=240):
         c=Counter()
         for _ in range(R):
             Ls=[[loglik(*sim_choices(rng,n,x+rng.normal(0,sd),k,words)) for x in disps] for _ in range(3)]
-            c[verdict(*boot(Ls,stat,rng,100),names=names) if ok(Ls) else "gate: no information"]+=1
+            c[who_moved(Ls,rng,100) if stat is select else verdict(*boot(Ls,stat,rng,100),names=names) if ok(Ls) else "gate: no information"]+=1
         print("%-34s"%name,dict(c))
     print("IMPOSSIBLE TRIANGLE (3 seeds, 240 items per link)")
     N=("one frame","separate links","mixed")
@@ -40,4 +46,4 @@ if __name__=="__main__":
     print("WHO MOVED? (B,C after ALL shifted; B,C after only A shifted)")
     N=("moves only when it should","no selective carry-over","mixed")
     run("point of view",[80,80,5,5],8,3,True,select,N); run("patches A only",[0]*4,8,3,True,select,N); run("shifts everything blindly",[75]*4,8,3,True,select,N)
-    run("partial",[40,40,8,8],8,3,True,select,N); run("random answers",[0]*4,0,0,True,select,N)
+    run("partial",[40,40,8,8],8,3,True,select,N); run("random answers",[0]*4,0,0,True,select,N); run("opposite answers when ALL shifted",[165,165,0,0],8,3,True,select,N)

@@ -1,6 +1,6 @@
 # Protocol N1: Three new senses. Is there one point of view behind them?
 
-**Status:** DRAFT 2, 2026-12-22. Not locked, no model code, no data. Replaces draft 1 (one sense; see git history).
+**Status:** DRAFT 3, 2026-12-22. Not locked. Pilot 0 done (`research/results/N1_pilot0.md`); no trained copies yet. Replaces draft 1 (one sense; see git history).
 **Model:** Gemma-4-E2B-it. **Machine:** proposed the 4090 in PyTorch, where the weights already are. Wait until the user says it is free.
 **Idea:** the user's (new senses, from neural implants). The theory is in `Claude/relativity-of-minds.md`.
 
@@ -19,11 +19,11 @@ We give the model three senses it has never had. All three carry the same hidden
 - LoRA rank 8. 30% of training items are ordinary questions with the model's own original answers.
 
 ## 3. Taught without words
-If every sense were taught "north is ahead", the loop would close for free, because each sense would route through the same words. So links are taught as **matching**: "Here is an A signal. Which of these four B signals goes with it?" The options are signals at random angles, one of them right. No direction word appears.
+If every sense were taught "you are facing north", the loop would close for free, because each sense would route through the same words. So links are taught as **matching**: "Here is an A signal. Which of these four B signals goes with it?" The options are signals at random angles, one of them right. No direction word appears.
 
 | Copy (3 seeds each) | Matching taught | Then taught |
 |---|---|---|
-| **LINKED** | A→B, B→C | words, on **A only**: "Which way is north: ahead, right, behind or left?" |
+| **LINKED** | A→B, B→C | words, on **A only**: "Which way are you facing: north, east, south or west?" |
 | **UNLINKED** | A→A, B→B, C→C (same amount) | the same words, on A only |
 | **POSSIBLE** | A→B, B→C, C→A, consistent | – |
 | **IMPOSSIBLE** | A→B, B→C, C→A, with 120° left over round the loop | – |
@@ -55,8 +55,8 @@ Examples in the prompt show all three signals together, with the right answer to
 | **NONE** | nothing | all agree | stay put |
 
 - **Selectivity** = (B, C displacement in ALL − in ONE) ÷ 90°. Blind copying scores 0.
-- **T4a, in context (primary):** 8 examples, no training.
-- **T4b, trained (secondary):** the same examples used for brief further training. Spillover is the same in ALL and ONE, so the difference is still informative.
+- ~~**T4a, in context:** 8 examples, no training.~~ Dropped: Pilot 0 failed G2.
+- **T4b, trained (now primary):** the same examples used for brief further training. Spillover is the same in ALL and ONE, so the difference is still informative.
 
 ### Secondary and exploratory
 - **Loss:** remove A's signal. Does it lean on B and C, say "can't tell", or make a direction up?
@@ -78,7 +78,7 @@ Examples in the prompt show all three signals together, with the right answer to
 | **R1 loop** | accuracy on C→A: lower > 0.50 **and** leftover within ±30°, in every seed: **closes**; upper < 0.35: **does not**; else partial |
 | **R2 triangle** (primary) | bend: lower > 0.5 and all seeds > 0.5: **one frame**; upper < 0.25 and all seeds < 0.35: **separate links**; else mixed |
 | **R3 meaning** | naming accuracy on B, C, LINKED − UNLINKED: lower > 0.15 |
-| **R4 who moved** (primary) | selectivity: same cut-offs as R2: **moves only when it should** / **no selective carry-over** / mixed |
+| **R4 who moved** (primary) | selectivity: same cut-offs as R2: **moves only when it should** / **no selective carry-over** / mixed. A pass also needs B and C to land within 45° of the *right* answer when ALL shifted |
 
 "One point of view" needs R2 *one frame* **and** R4 *moves only when it should*.
 
@@ -115,4 +115,8 @@ If matching can't be learned at all, the senses are too foreign for this model. 
 ## Amendments
 | Date | Change | Reason | Before/after results? |
 |---|---|---|---|
+| 2026-12-22 | Naming question changed from "which way is north?" to "which way are you facing?" | Pilot 0: the first needs a mental rotation E2B can't do at once (28–32%, chance 25%) | After Pilot 0, before any training |
+| 2026-12-22 | T4a dropped, T4b primary | G2 failed, as the protocol sets out | After Pilot 0, before any training |
+| 2026-12-22 | R4 guard: opposite answers can't count as a correction | Pilot 0 gave a false selectivity of 1.8 this way | After Pilot 0, before any training |
+| 2026-12-22 | G1 not met in degrees (0.53, needed 0.70); proposed to rely on G3 for the trained copies | Trained copies learn the four names from the signal, so they don't need degree arithmetic. With gauges in words E2B reads them back 0.89–1.00. **This relaxes a gate and should be agreed before locking** | After Pilot 0, before any training |
 | 2026-12-22 | Draft 2: three senses, links taught without words, impossible triangle, ALL/ONE control. Dropped the one-sense twist, the untaught-uses battery and intrusion | The loop test needs several senses; teaching words on every sense would close it trivially | Before any data |
