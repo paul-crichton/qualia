@@ -1,4 +1,4 @@
-# N1 on the Mac: E2B can learn to match two new senses, but not yet without harm to its other abilities
+# N1 on the Mac: E2B can learn to match two new senses without harm to its other abilities, if trained gently
 
 2026-12-23. Gemma-4-E2B-it, 4-bit, MLX, Mac M4. Feasibility only: one taught link (A→B), one seed. Nothing untaught was computed. No predictions were committed for this run. Code: `n1_mac_link.py` as of c4829df.
 
@@ -47,3 +47,21 @@ Pilot 1 had 1e-3 in three of its four settings. Now 3e-4, 1e-4, 3e-4 on the firs
 - **It still fails gate G4,** which needs 0.69 here (90% of 0.77).
 - Families it practised fell as well, so the choice of practice questions isn't the whole story. The practice loss jumped to 1.24 at step 200, which suggests the training is unstable at this rate. Next: 1e-4, with 60 test questions.
 - With 30 questions, 0.40 could be anything from about 0.23 to 0.59.
+
+---
+# Third run: a gentler learning rate works
+2026-12-23. Learning rate 1e-4, everything else about the training as in the second run. 60 ordinary questions this time. Code as of c119095. No predictions committed.
+
+| | 3e-4, protected | **1e-4, protected** |
+|---|---|---|
+| Link A→B, trained headings (192) | 0.99 | **1.00** |
+| Held-out headings (192) | 0.93 | **1.00** |
+| Sense A scrambled | 0.26 / 0.29 | 0.26 / 0.28 |
+| Ordinary questions, before → after | 0.77 → 0.40 (30) | **0.73 → 0.75** (60) |
+| – families it didn't practise | 0.72 → 0.33 | 0.66 → 0.69 |
+| Steps | 350 | **200** |
+
+- **Passes the gates for this one link:** links learned (G3), no collapse (G4).
+- Gentler was also faster: 0.93 at step 100, against 0.61.
+- Some single answers did change ("ukulele" backwards is now wrong in a different way), so the model isn't untouched. Overall accuracy is.
+- One seed, one link, and the 4-bit Mac model. The 4090 uses the full-precision model, so Pilot 1 still makes its own comparison, which already includes this setting.
