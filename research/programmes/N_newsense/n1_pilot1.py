@@ -8,7 +8,7 @@ if not N.quiet(): print("ALLDONE not started: the card is in use"); sys.exit()
 import l0_lesion_feasibility as L0
 from p1_privilege_compute import HF, RunRecorder, log
 SMOKE="--smoke" in sys.argv; LINKS=["AB","BC"]; FAMS=["capital","add","sort","decimal","openbook","logic"]
-CONF=[dict(name="all layers, lr 1e-3",layers=35,lr=1e-3),dict(name="all layers, lr 3e-4",layers=35,lr=3e-4),dict(name="first 15 layers, lr 1e-3",layers=15,lr=1e-3),dict(name="all layers + mlp, lr 1e-3",layers=35,lr=1e-3,mlp=True)]
+CONF=[dict(name="all layers, lr 3e-4",layers=35,lr=3e-4),dict(name="all layers, lr 1e-4",layers=35,lr=1e-4),dict(name="first 15 layers, lr 3e-4",layers=15,lr=3e-4),dict(name="all layers, lr 1e-3",layers=35,lr=1e-3)]   # changed 2026-12-23: 1e-3 failed on the Mac
 rec=RunRecorder(N.RESEARCH/"runs","N1_pilot1"+("_smoke" if SMOKE else ""),N.RESEARCH/"protocols"/"N1_compass_sense.md",dict(conf=CONF,links=LINKS)); t0=time.time()
 lm=HF("E2B"); S=N.Senses(lm,seed=100); log("signal size (typical token norm) %.1f, %d text layers"%(S.norm,len(S.layers)))
 rng=np.random.default_rng(5); it=L0.build(); cap=6 if SMOKE else 40
